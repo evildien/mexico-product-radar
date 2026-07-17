@@ -1,0 +1,511 @@
+{
+  "candidates": [
+    {
+      "slug": "automatic-infrared-soap-dispenser-mx-2026-07-17",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "dispensador jabon automatico",
+        "requiredTitleGroups": [["dispensador"], ["jabon"], ["sensor", "sin contacto"]],
+        "excludedTitleTerms": ["cepillo", "manual"]
+      },
+      "report": {
+        "date": "2026-07-17",
+        "slug": "automatic-infrared-soap-dispenser-mx-2026-07-17",
+        "product": {
+          "zh": "USB-C 红外感应自动洗手机",
+          "es": "Dispensador automático de jabón con sensor infrarrojo y USB-C",
+          "keywords": [
+            "dispensador jabon automatico",
+            "dispensador jabon sensor infrarrojo",
+            "dispensador espuma usb c"
+          ]
+        },
+        "category": "感应清洁小家电",
+        "scenarios": [
+          "厨房和卫生间免接触出液",
+          "儿童洗手和公共区域卫生",
+          "短视频展示感应出液效果"
+        ],
+        "audience": [
+          "家庭清洁用户",
+          "关注卫生的办公室和商户",
+          "偏好免接触体验的人群"
+        ],
+        "platforms": ["TK", "MKD", "TM"],
+        "metrics": {
+          "price": 228.8,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.3,
+          "reviews": null,
+          "discount": null
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "Public pages reviewed on 2026-07-17 did not provide a verifiable single-SKU 30-day sales baseline."
+        },
+        "trend": {
+          "status": "stable",
+          "label": "Mercado Libre Mexico still shows multiple USB/USB-C touchless soap dispensers, but short-term demand still needs FastMoss confirmation.",
+          "evidence": [
+            {
+              "signal": "Mercado Libre Mexico search results still surface multiple automatic soap dispensers with sensor and USB/USB-C charging language, indicating active local supply and price competition.",
+              "title": "Mercado Libre Mexico: dispensador de jabon sensor",
+              "url": "https://listado.mercadolibre.com.mx/dispensador-jabon-sensor",
+              "capturedAt": "2026-07-17",
+              "note": "Used as category demand and price-range evidence; not treated as 7-day sales proof.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": ["demand", "trend", "price"],
+              "geo": "MX",
+              "timeWindow": "2026-07-17 search results",
+              "checkedAt": "2026-07-17T09:40:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "A current Mercado Libre product page names a touchless foam soap dispenser with USB-C and sensor, reinforcing that the candidate form factor is actively merchandised in Mexico.",
+              "title": "Mercado Libre Mexico: Dispensador Automático de Jabón Líquido para Espuma, Sin Contacto USB-C y con Sensor, 350 mL",
+              "url": "https://www.mercadolibre.com.mx/dispensador-automatico-de-jabon-liquido-para-espuma-sin-contacto-usb-c-y-con-sensor-350-ml/p/MLM61381099",
+              "capturedAt": "2026-07-17",
+              "note": "Used to confirm current naming, capacity and charging language on a Mexico marketplace page.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": ["demand", "specification", "price"],
+              "geo": "MX",
+              "timeWindow": "2026-07-17 product page",
+              "checkedAt": "2026-07-17T09:40:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "Infrared no-touch dispensing is easy to demonstrate in short-form video.",
+          "USB-C charging and sensor-controlled dispensing clearly satisfy the powered-and-chipped gate.",
+          "The category has active Mexico marketplace supply, but recent sell-through still needs FastMoss validation."
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "Need to confirm battery pack, pump life, water sealing, foam/liquid compatibility, and lithium shipping paperwork before any buy decision."
+        },
+        "electronics": {
+          "battery": "Built-in rechargeable battery is evidenced by USB-C charging language on the Mexico marketplace page and the use-and-care manual.",
+          "charging": "USB-C 5V charging is stated on the Mercado Libre product page and on the manual.",
+          "chip": "The accessible manual explicitly describes an infrared sensor, adjustable output gears, and control logic that switches discharge timing, which is clear electronic control evidence rather than a hypothetical chip claim."
+        },
+        "risks": [
+          "Pump clogging and foam compatibility can raise return rates.",
+          "Splash resistance claims still need physical verification.",
+          "Low recent sales would make this a watch item instead of an immediate push."
+        ],
+        "nextAction": "Use FastMoss to verify 7-day Mexico sales; only if demand is real should we compare pump consistency, battery life and sealing quality.",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "title": "Mercado Libre Mexico: dispensador jabon sensor",
+            "url": "https://listado.mercadolibre.com.mx/dispensador-jabon-sensor",
+            "capturedAt": "2026-07-17",
+            "note": "Category-level evidence for supply, price range and current marketplace presence.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": ["demand", "trend", "price"],
+            "geo": "MX",
+            "timeWindow": "2026-07-17 search results",
+            "checkedAt": "2026-07-17T09:40:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico: Dispensador Automático de Jabón Líquido para Espuma, Sin Contacto USB-C y con Sensor, 350 mL",
+            "url": "https://www.mercadolibre.com.mx/dispensador-automatico-de-jabon-liquido-para-espuma-sin-contacto-usb-c-y-con-sensor-350-ml/p/MLM61381099",
+            "capturedAt": "2026-07-17",
+            "note": "Confirms current Mexico marketplace wording around USB-C charging, touchless use and sensor control.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": ["specification", "demand", "price"],
+            "geo": "MX",
+            "timeWindow": "2026-07-17 product page",
+            "checkedAt": "2026-07-17T09:40:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Automatic Touchless Soap Dispenser Manual",
+            "url": "https://images.thdstatic.com/catalog/pdfImages/48/48bc255a-ab34-4e60-a974-0d38203b0bf5.pdf",
+            "capturedAt": "2026-07-17",
+            "note": "Manual explicitly describes infrared sensor, adjustable soap output gears, USB-C charging, IPX5 waterproofing and a built-in 1500mAh battery.",
+            "publisher": "The Home Depot",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": ["specification"],
+            "geo": "GLOBAL",
+            "timeWindow": "manual retrieved on 2026-07-17",
+            "checkedAt": "2026-07-17T09:40:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    },
+    {
+      "slug": "rechargeable-pir-motion-light-mx-2026-07-17",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "lampara sensor movimiento",
+        "requiredTitleGroups": [["lampara", "luz"], ["sensor"], ["recargable", "usb"]],
+        "excludedTitleTerms": ["solar", "exterior", "frontal", "senderismo", "ciclismo", "cabeza"]
+      },
+      "report": {
+        "date": "2026-07-17",
+        "slug": "rechargeable-pir-motion-light-mx-2026-07-17",
+        "product": {
+          "zh": "USB-C 充电 PIR 感应灯",
+          "es": "Lámpara LED recargable USB con sensor de movimiento PIR",
+          "keywords": [
+            "lampara sensor movimiento",
+            "luz led recargable sensor",
+            "lampara closet usb c"
+          ]
+        },
+        "category": "感应照明小家电",
+        "scenarios": [
+          "衣柜和橱柜夜间补光",
+          "楼梯和走廊自动亮灯",
+          "磁吸免布线照明"
+        ],
+        "audience": [
+          "租房家庭",
+          "需要免布线照明的人群",
+          "想要低价改善收纳照明的用户"
+        ],
+        "platforms": ["TK", "MKD", "TM"],
+        "metrics": {
+          "price": 129.35,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.4,
+          "reviews": 58,
+          "discount": 35
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "Reviewed public pages on 2026-07-17 did not expose verifiable 30-day unit sales for a single Mexico SKU."
+        },
+        "trend": {
+          "status": "stable",
+          "label": "Rechargeable motion-sensor closet lights remain broadly listed in Mexico and are easy to merchandize, with FastMoss needed for short-term sell-through proof.",
+          "evidence": [
+            {
+              "signal": "Mercado Libre Mexico search results continue to show multiple rechargeable motion-sensor lights and multi-pack offers, indicating saturated but active supply.",
+              "title": "Mercado Libre Mexico: lampara led sensor de movimiento recargable",
+              "url": "https://listado.mercadolibre.com.mx/lampara-led-sensor-de-movimiento-recargable",
+              "capturedAt": "2026-07-17",
+              "note": "Used as demand, price-range and competition evidence rather than recent sales proof.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": ["demand", "trend", "price"],
+              "geo": "MX",
+              "timeWindow": "2026-07-17 search results",
+              "checkedAt": "2026-07-17T09:45:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "A current Mercado Libre catalog page describes a closet light pack with a 500 mAh battery, USB charging and motion-sensor positioning, confirming the powered product form in-market.",
+              "title": "Mercado Libre Mexico: Lámpara LED con Sensor de Movimiento para Clóset de 20cm Pack de 6 Luces Recargables USB",
+              "url": "https://www.mercadolibre.com.mx/lampara-led-con-sensor-de-movimiento-para-closet-de-20cm-pack-de-6-luces-recargables-usb/p/MLM63714061",
+              "capturedAt": "2026-07-17",
+              "note": "Used to confirm battery, USB charging and motion-sensor wording on a Mexico marketplace product page.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": ["demand", "specification", "price"],
+              "geo": "MX",
+              "timeWindow": "2026-07-17 product page",
+              "checkedAt": "2026-07-17T09:45:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "Motion-triggered lighting is easy to demonstrate visually.",
+          "Rechargeable battery plus PIR sensing clearly meets the powered-and-sensor gate.",
+          "Low unit price and multi-pack presentation fit impulse-friendly social commerce, pending FastMoss demand confirmation."
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "Need to confirm battery capacity consistency, sensor angle, delay timing, adhesive quality and magnet retention before promotion."
+        },
+        "electronics": {
+          "battery": "Mercado Libre product text explicitly mentions a 500 mAh rechargeable battery and USB charging.",
+          "charging": "The reviewed product page and manual sources both describe USB or USB-C charging from a 5V source.",
+          "chip": "The manual evidence explicitly states PIR motion sensing and automatic on/off logic based on motion and ambient light, which is direct sensor/control-board evidence."
+        },
+        "risks": [
+          "False triggers or missed triggers can quickly damage reviews.",
+          "Battery life claims may be overstated on low-cost listings.",
+          "Adhesive and magnet durability can drive returns."
+        ],
+        "nextAction": "Confirm 7-day FastMoss sales first; only then compare sensor range, timeout behavior, charging time and mounting reliability.",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "title": "Mercado Libre Mexico: lampara led sensor de movimiento recargable",
+            "url": "https://listado.mercadolibre.com.mx/lampara-led-sensor-de-movimiento-recargable",
+            "capturedAt": "2026-07-17",
+            "note": "Category-level evidence for active Mexico supply and price competition.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": ["demand", "trend", "price"],
+            "geo": "MX",
+            "timeWindow": "2026-07-17 search results",
+            "checkedAt": "2026-07-17T09:45:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico: Lámpara LED con Sensor de Movimiento para Clóset de 20cm Pack de 6 Luces Recargables USB",
+            "url": "https://www.mercadolibre.com.mx/lampara-led-con-sensor-de-movimiento-para-closet-de-20cm-pack-de-6-luces-recargables-usb/p/MLM63714061",
+            "capturedAt": "2026-07-17",
+            "note": "Confirms rechargeable battery, USB charging and motion-sensor wording on a Mexico marketplace page.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": ["specification", "demand", "price"],
+            "geo": "MX",
+            "timeWindow": "2026-07-17 product page",
+            "checkedAt": "2026-07-17T09:45:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "OxyLED Wireless Motion Sensor LED Light User Manual",
+            "url": "https://www.oxyled.com/uploads/T-02plusUserManual.pdf",
+            "capturedAt": "2026-07-17",
+            "note": "Search-cached manual evidence describes motion activation within 3 metres and rechargeable LED motion-sensor light behavior.",
+            "publisher": "OxyLED",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": ["specification"],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed via search cache on 2026-07-17",
+            "checkedAt": "2026-07-17T09:45:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-smart-plug-pack-mx-2026-07-17",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "enchufe inteligente wifi",
+        "requiredTitleGroups": [["enchufe", "contacto", "tomacorrientes"], ["inteligente", "wifi"], ["alexa", "google home"]],
+        "excludedTitleTerms": ["regleta", "extensor"]
+      },
+      "report": {
+        "date": "2026-07-17",
+        "slug": "wifi-smart-plug-pack-mx-2026-07-17",
+        "product": {
+          "zh": "Alexa/Google Home 兼容 Wi‑Fi 智能插座套装",
+          "es": "Paquete de enchufes inteligentes Wi‑Fi compatibles con Alexa y Google Home",
+          "keywords": [
+            "enchufe inteligente wifi",
+            "smart plug alexa mexico",
+            "contacto wifi google home"
+          ]
+        },
+        "category": "智能家居电器",
+        "scenarios": [
+          "远程开关小家电",
+          "定时控制灯具和风扇",
+          "语音控制家居插座"
+        ],
+        "audience": [
+          "Alexa 或 Google Home 用户",
+          "低成本尝试智能家居的人群",
+          "需要远程定时控制的人群"
+        ],
+        "platforms": ["TK", "MKD", "TM"],
+        "metrics": {
+          "price": 163.77,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 5,
+          "reviews": 1,
+          "discount": 38
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "Reviewed public pages on 2026-07-17 did not expose a verifiable single-SKU 30-day sales history."
+        },
+        "trend": {
+          "status": "rising",
+          "label": "Wi‑Fi smart plugs remain heavily merchandized in Mexico with strong marketplace breadth, but category safety and app-dependency risks remain material.",
+          "evidence": [
+            {
+              "signal": "Mercado Libre Mexico search results still show dense smart-plug supply with multiple Alexa/Google Home listings, price dispersion and visible review volume.",
+              "title": "Mercado Libre Mexico: enchufe inteligente google home",
+              "url": "https://listado.mercadolibre.com.mx/enchufe-inteligente-google-home",
+              "capturedAt": "2026-07-17",
+              "note": "Used as category demand, competition and price-range evidence; not treated as recent sales proof.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": ["demand", "trend", "price"],
+              "geo": "MX",
+              "timeWindow": "2026-07-17 search results",
+              "checkedAt": "2026-07-17T09:50:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "A current Mercado Libre product page lists a 2-pack Wi‑Fi smart plug for Alexa and Google Home with 110V and 10A language, confirming the electric-control use case in-market.",
+              "title": "Mercado Libre Mexico: VANOW Enchufe Inteligente Wifi Smart Plug Para Alexa Google Home 2 Pack",
+              "url": "https://www.mercadolibre.com.mx/vanow-enchufe-inteligente-wifi-smart-plug-para-alexa-google-home-2-pack/p/MLM29687612",
+              "capturedAt": "2026-07-17",
+              "note": "Used to confirm current Mexico marketplace positioning around Wi‑Fi control, voice assistant support and electrical rating.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": ["demand", "specification", "price"],
+              "geo": "MX",
+              "timeWindow": "2026-07-17 product page",
+              "checkedAt": "2026-07-17T09:50:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "Remote control, timer and voice-control value propositions are immediately understandable.",
+          "A Wi‑Fi module plus relay/control board clearly satisfies the powered-and-controller gate.",
+          "Marketplace breadth suggests broad awareness, while FastMoss can determine whether current TikTok-linked sell-through is strong enough."
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "Must confirm Mexico plug standard, flame-retardant housing, relay spec, surge behavior, app privacy terms and safety labeling before any push."
+        },
+        "electronics": {
+          "battery": "This is a mains-powered product rather than a battery-powered device; the powered gate is satisfied by direct AC input.",
+          "charging": "The product is specified as a 110V/127V class plug-in device and does not rely on charging.",
+          "chip": "Marketplace and manufacturer documentation explicitly describe Wi‑Fi remote control, app control, timer/schedule functions and voice assistant integration, which require a communication module plus control board/relay rather than a hypothetical chip claim."
+        },
+        "risks": [
+          "Electrical safety and compliance risk is materially higher than for low-voltage gadgets.",
+          "App reliability or cloud outages can generate concentrated support issues.",
+          "If FastMoss demand is weak, the category may be too competitive for a fresh push."
+        ],
+        "nextAction": "Use FastMoss to verify short-term sales first; if demand is real, then review safety labeling, relay thermals, app permissions and after-sales burden.",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "title": "Mercado Libre Mexico: enchufe inteligente google home",
+            "url": "https://listado.mercadolibre.com.mx/enchufe-inteligente-google-home",
+            "capturedAt": "2026-07-17",
+            "note": "Category-level evidence for supply density, price range and review volume.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": ["demand", "trend", "price"],
+            "geo": "MX",
+            "timeWindow": "2026-07-17 search results",
+            "checkedAt": "2026-07-17T09:50:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico: VANOW Enchufe Inteligente Wifi Smart Plug Para Alexa Google Home 2 Pack",
+            "url": "https://www.mercadolibre.com.mx/vanow-enchufe-inteligente-wifi-smart-plug-para-alexa-google-home-2-pack/p/MLM29687612",
+            "capturedAt": "2026-07-17",
+            "note": "Confirms Wi‑Fi, Alexa/Google Home compatibility and 110V/10A class electrical usage on a Mexico marketplace page.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": ["specification", "demand", "price"],
+            "geo": "MX",
+            "timeWindow": "2026-07-17 product page",
+            "checkedAt": "2026-07-17T09:50:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "SONOFF Wi‑Fi Smart Plug User Manual",
+            "url": "https://support.sonoff.tech/s40-usermanual/",
+            "capturedAt": "2026-07-17",
+            "note": "Official manual describes remote control, power monitoring, schedules and voice command control through app-connected Wi‑Fi smart plugs.",
+            "publisher": "SONOFF",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": ["specification"],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-17",
+            "checkedAt": "2026-07-17T09:50:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    }
+  ]
+}

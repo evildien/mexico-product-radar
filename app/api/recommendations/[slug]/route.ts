@@ -1,5 +1,4 @@
-import { env } from "cloudflare:workers";
-import { getRecommendation, type D1DatabaseLike } from "../../../lib/recommendations/repository";
+import { getReport } from "../../../lib/recommendations/server";
 
 export async function GET(
   _request: Request,
@@ -7,8 +6,7 @@ export async function GET(
 ) {
   try {
     const { slug } = await context.params;
-    const runtime = env as unknown as { DB: D1DatabaseLike };
-    const report = await getRecommendation(runtime.DB, slug);
+    const report = await getReport(slug);
     if (!report) return Response.json({ code: "NOT_FOUND", error: "没有找到这条推荐" }, { status: 404 });
     return Response.json({ report });
   } catch (error) {

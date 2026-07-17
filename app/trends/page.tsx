@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { MetricCard } from "../components/metric-card";
 import { SiteHeader } from "../components/site-header";
+import { TrendDashboard } from "../components/trend-dashboard";
+import { STATIC_FASTMOSS_BATCH } from "../lib/fastmoss/static-data";
 import { getAllReports } from "../lib/recommendations/server";
 export const metadata: Metadata = { title: "趋势看板｜墨西哥选品雷达" };
-export default async function TrendsPage(){const reports=await getAllReports();const prices=reports.map(i=>i.metrics.price).filter((v):v is number=>v!==null);const counts=["TK","MKD","TM"].map(platform=>({platform,count:reports.filter(i=>i.platforms.includes(platform as never)).length}));return <><SiteHeader/><main className="shell"><div className="page-heading"><span className="eyebrow">SAVED RECORDS ONLY</span><h1>趋势看板</h1><p>只基于已经保存的公开记录汇总，不估算未公开 GMV。</p></div><div className="metrics trend-metrics"><MetricCard label="累计记录" value={String(reports.length)} accent/><MetricCard label="推荐测试" value={String(reports.filter(i=>i.verdict==="recommend").length)}/><MetricCard label="观察中" value={String(reports.filter(i=>i.verdict==="watch").length)}/><MetricCard label="价格区间" value={prices.length?`MXN ${Math.min(...prices)}–${Math.max(...prices)}`:"未公开"}/></div><section className="panel"><h2>平台覆盖</h2><div className="platform-bars">{counts.map(({platform,count})=><div key={platform}><span>{platform}</span><div><i style={{width:`${reports.length?Math.max(8,(count/reports.length)*100):8}%`}}/></div><strong>{count}</strong></div>)}</div></section><section className="panel"><h2>近期品类</h2><div className="tag-cloud">{[...new Set(reports.map(i=>i.category))].map(category=><span key={category}>{category}</span>)}</div></section></main></>}
+export default async function TrendsPage(){const reports=await getAllReports();return <><SiteHeader/><TrendDashboard reports={reports} fastMossBatch={STATIC_FASTMOSS_BATCH}/></>}

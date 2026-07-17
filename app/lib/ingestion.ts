@@ -48,8 +48,7 @@ export function createIngestionHandler(deps: IngestionDependencies) {
     const origin = deps.publicOrigin ?? new URL(request.url).origin;
     const url = `${origin}/recommendations/${report.slug}`;
     if (!deps.feishuWebhookUrl) {
-      await updateFeishuStatus(deps.db, report.slug, "failed", "飞书机器人尚未配置");
-      return Response.json({ slug: report.slug, url, feishu: "failed" }, { status: 202 });
+      return Response.json({ slug: report.slug, url, feishu: "skipped" }, { status: 201 });
     }
 
     try {

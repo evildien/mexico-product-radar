@@ -1,6 +1,8 @@
 import { env } from "cloudflare:workers";
 import { createIngestionHandler } from "../../lib/ingestion";
-import { listRecommendations, type D1DatabaseLike } from "../../lib/recommendations/repository";
+import { filterRecommendations } from "../../lib/recommendations/filter";
+import { type D1DatabaseLike } from "../../lib/recommendations/repository";
+import { getAllReports } from "../../lib/recommendations/server";
 
 type RuntimeEnv = {
   DB: D1DatabaseLike;
@@ -17,7 +19,7 @@ function runtime(): RuntimeEnv {
 export async function GET(request: Request) {
   const url = new URL(request.url);
   try {
-    const items = await listRecommendations(runtime().DB, {
+    const items = filterRecommendations(await getAllReports(), {
       q: url.searchParams.get("q") ?? undefined,
       platform: url.searchParams.get("platform") ?? undefined,
       verdict: url.searchParams.get("verdict") ?? undefined,

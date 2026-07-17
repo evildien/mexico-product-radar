@@ -2,6 +2,9 @@ import type { MediaLink, RecommendationReport, SourceLink, Verdict } from "../re
 import { assessEvidenceQuality } from "../recommendations/evidence-quality";
 import type { DailyPlatformBrief, PlatformRecommendation } from "../daily-briefs/types";
 import { calculateMonthlyRevenueUsd, formatUsdRange } from "../recommendations/monthly-revenue";
+import type { FastMossHomepageBatch } from "../fastmoss/static-data";
+import { buildTrendSummary } from "../trends/summary";
+import { PLATFORM_DECISION_LABELS, type PlatformDecisionBatch } from "../platform-decisions/types";
 
 export interface StaticRenderOptions { basePath: string }
 
@@ -72,15 +75,16 @@ function evidenceSummary(report: RecommendationReport): string {
 }
 
 function monthlyRevenueCard(report: RecommendationReport): string {
+  const fastMoss = report.fastMossValidation ? `<section class="panel fastmoss-report-detail"><span class="eyebrow">FASTMOSS VERIFIED</span><h2>FastMoss 最终验证</h2><div class="decision-metrics"><div><span>近7日销量</span><strong>${report.fastMossValidation.sales7dTotal}</strong></div><div><span>头部商品销量</span><strong>${report.fastMossValidation.topSales7d}</strong></div><div><span>准确匹配</span><strong>${report.fastMossValidation.matchedCount}条</strong></div></div><p>${escapeHtml(report.fastMossValidation.reason)}</p>${report.fastMossValidation.topProductUrl ? `<a class="decision-link" href="${escapeHtml(report.fastMossValidation.topProductUrl)}" target="_blank" rel="noreferrer">打开 FastMoss 头部商品 →</a>` : ""}</section>` : "";
   const estimate = report.monthlyRevenueEstimate;
   const result = calculateMonthlyRevenueUsd(estimate);
   if (result.status === "unavailable" || !estimate || estimate.status !== "available") {
     const reason = result.status === "unavailable" ? result.reason : "暂无可靠估算";
-    return `<section class="monthly-revenue-card monthly-revenue-card--unavailable"><span>单链接月销售额预估</span><strong>暂无可靠估算</strong><p>${escapeHtml(reason)}</p></section>`;
+    return `${fastMoss}<section class="monthly-revenue-card monthly-revenue-card--unavailable"><span>单链接月销售额预估</span><strong>暂无可靠估算</strong><p>${escapeHtml(reason)}</p></section>`;
   }
   const fx = estimate.unitPriceCurrency === "USD" ? "原价为美元" : `1 USD = ${estimate.mxnPerUsd} MXN`;
   const fxLink = estimate.fxSourceUrl ? `<a href="${escapeHtml(estimate.fxSourceUrl)}" target="_blank" rel="noreferrer">${escapeHtml(estimate.fxPublisher)} · ${escapeHtml(estimate.fxCapturedAt)} ↗</a>` : "";
-  return `<section class="monthly-revenue-card"><span>单链接月销售额预估</span><strong>${escapeHtml(formatUsdRange(result.revenueUsdMin, result.revenueUsdMax))}</strong><div class="monthly-revenue-grid"><small>周期：${escapeHtml(estimate.period)}</small><small>月销量：${escapeHtml(estimate.estimatedMonthlyUnitsMin)}–${escapeHtml(estimate.estimatedMonthlyUnitsMax)}</small><small>可信度：${confidenceLabels[estimate.confidence!]}</small><small>汇率：${escapeHtml(fx)}</small></div><p>${escapeHtml(estimate.method)}</p><div class="monthly-revenue-links"><a href="${escapeHtml(estimate.sourceProductUrl)}" target="_blank" rel="noreferrer">查看商品单链接 ↗</a>${fxLink}</div></section>`;
+  return `${fastMoss}<section class="monthly-revenue-card"><span>单链接月销售额预估</span><strong>${escapeHtml(formatUsdRange(result.revenueUsdMin, result.revenueUsdMax))}</strong><div class="monthly-revenue-grid"><small>周期：${escapeHtml(estimate.period)}</small><small>月销量：${escapeHtml(estimate.estimatedMonthlyUnitsMin)}–${escapeHtml(estimate.estimatedMonthlyUnitsMax)}</small><small>可信度：${confidenceLabels[estimate.confidence!]}</small><small>汇率：${escapeHtml(fx)}</small></div><p>${escapeHtml(estimate.method)}</p><div class="monthly-revenue-links"><a href="${escapeHtml(estimate.sourceProductUrl)}" target="_blank" rel="noreferrer">查看商品单链接 ↗</a>${fxLink}</div></section>`;
 }
 
 function sourceCard(source: SourceLink): string {
@@ -132,14 +136,75 @@ function platformCard(item: PlatformRecommendation, options: StaticRenderOptions
 function dailyBriefSection(brief: DailyPlatformBrief, options: StaticRenderOptions, compact: boolean): string {
   const names = new Map(brief.recommendations.map((item) => [item.report.slug, item.report.product.zh]));
   const ranking = [...brief.ranking].sort((left, right) => left.rank - right.rank).map((item) => `<li><b>TOP ${item.rank}</b><span><strong>${escapeHtml(names.get(item.productSlug))}</strong>${escapeHtml(item.reason)}</span><em>${item.score}</em></li>`).join("");
-  return `<section class="three-platform-brief"><div class="section-heading"><div><span class="eyebrow">THREE-CHANNEL BRIEF</span><h2>今日三平台推荐</h2></div>${compact ? `<a href="${siteHref(options.basePath, `/briefs/${brief.slug}/`)}">查看完整三平台日报 →</a>` : ""}</div><div class="platform-brief-grid">${brief.recommendations.map((item) => platformCard(item, options)).join("")}</div><section class="ranking-panel"><div><span class="eyebrow">TODAY'S RANKING</span><h2>今日三个产品排名</h2><ol>${ranking}</ol></div><aside><span>如果只能测试一个产品</span><h3>${escapeHtml(names.get(brief.priorityPick.productSlug))}</h3><p>${escapeHtml(brief.priorityPick.reason)}</p></aside></section></section>`;
+  const cards = `<div class="platform-brief-grid">${brief.recommendations.map((item) => platformCard(item, options)).join("")}</div>`;
+  const rankingPanel = `<section class="ranking-panel"><div><span class="eyebrow">LATEST THREE-CHANNEL RANKING</span><h2>最近一期三平台排名 · ${escapeHtml(brief.date)}</h2><ol>${ranking}</ol></div><aside><span>如果只能测试一个产品</span><h3>${escapeHtml(names.get(brief.priorityPick.productSlug))}</h3><p>${escapeHtml(brief.priorityPick.reason)}</p></aside></section>`;
+  const content = compact ? `${rankingPanel}<details class="platform-analysis-details"><summary>展开三平台详细打法</summary>${cards}</details>` : `${cards}${rankingPanel}`;
+  return `<section class="three-platform-brief"><div class="section-heading"><div><span class="eyebrow">THREE-CHANNEL BRIEF</span><h2>三平台机会对比</h2></div>${compact ? `<a href="${siteHref(options.basePath, `/briefs/${brief.slug}/`)}">查看完整三平台日报 →</a>` : ""}</div>${content}</section>`;
 }
 
-export function renderDailyBriefHome(brief: DailyPlatformBrief, legacyReports: RecommendationReport[], options: StaticRenderOptions): string {
-  const topSlug = brief.ranking.find((item) => item.rank === 1)?.productSlug;
-  const top = brief.recommendations.find((item) => item.report.slug === topSlug)?.report ?? brief.recommendations[0].report;
-  const html = renderHome([top, ...legacyReports.filter((item) => item.slug !== top.slug)], options);
-  return html.replace('<section class="section-heading">', `${dailyBriefSection(brief, options, true)}<section class="section-heading">`);
+const fastMossVerdictLabels: Record<Verdict, string> = { recommend: "推荐测试", watch: "继续观察", reject: "暂不建议" };
+
+export function renderFastMossValidationSection(batch: FastMossHomepageBatch): string {
+  const [top, ...alternatives] = batch.candidates;
+  if (!top) return `<section class="fastmoss-validation fastmoss-decision"><h1>今天暂无通过验证的候选</h1><p>等待下一轮 FastMoss 数据验证。</p></section>`;
+  const comparison = alternatives.map((candidate) => `<article class="fastmoss-compare-card"><div class="fastmoss-card__heading"><span>TOP ${candidate.rank}</span><b class="fastmoss-verdict fastmoss-verdict--${candidate.verdict}">${fastMossVerdictLabels[candidate.verdict]}</b></div><h3>${escapeHtml(candidate.productZh)}</h3><p>${escapeHtml(candidate.productEs)}</p><div class="compare-metrics"><span>近7日销量 <strong>${candidate.sales7dTotal}</strong></span><span>匹配 <strong>${candidate.matchedCount}条</strong></span></div><p class="fastmoss-reason">${escapeHtml(candidate.reason)}</p><p class="fastmoss-risk"><strong>风险：</strong>${escapeHtml(candidate.risk)}</p>${candidate.topProductUrl ? `<a href="${escapeHtml(candidate.topProductUrl)}" target="_blank" rel="noreferrer">查看验证商品 →</a>` : ""}</article>`).join("");
+  return `<section class="fastmoss-validation fastmoss-decision" aria-labelledby="fastmoss-validation-title"><header class="fastmoss-decision__header"><div><span class="eyebrow">LATEST VERIFIED DECISION</span><p class="decision-freshness">数据日期 <time datetime="${escapeHtml(batch.checkedAt)}">${escapeHtml(batch.date)}</time> · 已完成 FastMoss 验证</p><h1 id="fastmoss-validation-title">今天优先测试：${escapeHtml(top.productZh)}</h1><p class="decision-subtitle">${escapeHtml(top.productEs)}</p></div><b class="verdict verdict--${top.verdict}">${fastMossVerdictLabels[top.verdict]}</b></header><div class="decision-hero-grid"><article class="decision-primary"><div class="decision-metrics"><div><span>近7日销量</span><strong>${top.sales7dTotal}</strong></div><div><span>头部商品销量</span><strong>${top.topSales7d}</strong></div><div><span>准确匹配</span><strong>${top.matchedCount}条</strong></div></div><div class="decision-proof"><span>为什么排第一</span><p>${escapeHtml(top.reason)}</p></div><div class="decision-next"><strong>下一步</strong><p>先复核头部商品的价格、评论和产品形态，再安排样品测试。</p></div>${top.topProductUrl ? `<a class="decision-link" href="${escapeHtml(top.topProductUrl)}" target="_blank" rel="noreferrer">打开 FastMoss 头部商品 →</a>` : ""}</article><aside class="decision-risk"><span>测试前先看风险</span><strong>${escapeHtml(top.risk)}</strong><p>这个风险未验证前，不建议直接放大采购。</p></aside></div><p class="fastmoss-note">仅统计FastMoss搜索前10条中符合标题规则的商品；相似但不同的商品已排除。</p>${comparison ? `<section class="candidate-comparison" aria-labelledby="candidate-comparison-title"><div class="section-heading"><div><span class="eyebrow">SHORTLIST</span><h2 id="candidate-comparison-title">候选对比</h2></div></div><div class="candidate-comparison__grid">${comparison}</div></section>` : ""}</section>`;
+}
+
+export function renderDailyBriefHome(brief: DailyPlatformBrief, legacyReports: RecommendationReport[], options: StaticRenderOptions, fastMossBatch?: FastMossHomepageBatch): string {
+  if (!fastMossBatch) return renderHome([...brief.recommendations.map((item) => item.report), ...legacyReports], options);
+  const reports = [...brief.recommendations.map((item) => item.report), ...legacyReports]
+    .filter((report, index, items) => items.findIndex((item) => item.slug === report.slug) === index)
+    .sort((left, right) => right.date.localeCompare(left.date));
+  const historyReports = reports.length > 1 ? reports.slice(1, 4) : reports;
+  const history = historyReports.map((item) => historyCard(item, options.basePath)).join("");
+  const body = `<main class="shell">${renderFastMossValidationSection(fastMossBatch)}${dailyBriefSection(brief, options, true)}<section class="section-heading"><div><span class="eyebrow">ARCHIVE</span><h2>历史推荐</h2></div><a href="${siteHref(options.basePath, "/archive/")}">查看全部记录 →</a></section><div class="history-grid">${history}</div></main>`;
+  return shell("今日推荐", body, options);
+}
+
+const platformDecisionStatusLabels = {
+  recommend: "建议打样",
+  watch: "继续观察",
+  reject: "暂不推进",
+  pending: "等待数据验证",
+} as const;
+
+function renderPlatformDecisionSection(batch: PlatformDecisionBatch, options: StaticRenderOptions, today: string): string {
+  const isCurrent = batch.date === today;
+  const isFullyValidated = batch.decisions.length === 3
+    && batch.decisions.every((decision) => decision.validation !== null && decision.status !== "pending");
+  const cards = batch.decisions.map((decision) => {
+    const validation = decision.validation;
+    const metrics = !validation
+      ? `<p>FastMoss 尚未完成验证，不能据此判断市场销量。</p>`
+      : validation.matchedCount === 0
+        ? `<p>近 7 日相关销量：数据不足</p>`
+        : `<dl><div><dt>近 7 日相关销量</dt><dd>${validation.sales7dTotal}</dd></div><div><dt>头部商品销量</dt><dd>${validation.topSales7d}</dd></div><div><dt>准确匹配商品数</dt><dd>${validation.matchedCount}</dd></div></dl>`;
+    const externalSignal = decision.channel === "temu-mx" || decision.channel === "mercado-libre-mx"
+      ? `<p>FastMoss 当前提供的是外部市场验证信号，不是该平台官方销量。</p>`
+      : "";
+    const fastMossLink = validation?.topProductUrl
+      ? `<p><a href="${escapeHtml(validation.topProductUrl)}" target="_blank" rel="noreferrer">打开 FastMoss 头部商品</a></p>`
+      : "";
+    const reportLink = validation && decision.status !== "pending"
+      ? `<p><a href="${escapeHtml(siteHref(options.basePath, `/recommendations/${decision.slug}/`))}">查看完整产品分析</a></p>`
+      : "";
+    return `<article class="platform-decision-card"><header class="platform-decision-card__heading"><span>${escapeHtml(PLATFORM_DECISION_LABELS[decision.channel])}</span><b class="status status--${decision.status}">${platformDecisionStatusLabels[decision.status]}</b></header><h3>${escapeHtml(decision.productZh)}</h3><section><h4>为什么建议</h4><p>${escapeHtml(decision.whyRecommended)}</p></section><section><h4>主要风险</h4><p>${escapeHtml(decision.riskZh)}</p></section><section class="next-action"><h4>下一步</h4><p>${escapeHtml(decision.nextAction)}</p></section><details><summary>查看详细依据</summary><p><strong>西语产品名：</strong>${escapeHtml(decision.productEs)}</p>${metrics}${externalSignal}${fastMossLink}${reportLink}</details></article>`;
+  }).join("");
+  return `<section aria-labelledby="platform-decision-title"><header><h1 id="platform-decision-title">${isCurrent ? "今日三平台新品建议" : "最近一期三平台新品建议"}</h1>${isCurrent ? "" : `<p>最近一次有效数据：${escapeHtml(batch.date)}</p>`}<p>${isFullyValidated ? "三个产品均已由 FastMoss 完成外部市场验证。" : "本期候选正在按 FastMoss 外部市场信号逐一验证，缺失数据的产品不会给出打样结论。"}</p><p>对 Temu 和 Mercado Libre 来说，FastMoss 提供的是外部市场验证信号，不是该平台官方销量。</p></header><div class="platform-brief-grid">${cards}</div></section>`;
+}
+
+export function renderPlatformDecisionHome(
+  batch: PlatformDecisionBatch,
+  reports: RecommendationReport[],
+  options: StaticRenderOptions,
+  today = new Date().toISOString().slice(0, 10),
+): string {
+  const [, ...history] = reports;
+  const historyReports = (history.length ? history : reports).slice(0, 3);
+  const historyHtml = historyReports.map((item) => historyCard(item, options.basePath)).join("");
+  const body = `<main class="shell">${renderPlatformDecisionSection(batch, options, today)}<section class="section-heading"><div><span class="eyebrow">ARCHIVE</span><h2>历史推荐</h2></div><a href="${siteHref(options.basePath, "/archive/")}">查看全部记录 →</a></section><div class="history-grid">${historyHtml}</div></main>`;
+  return shell("今日推荐", body, options);
 }
 
 export function renderDailyBriefPage(brief: DailyPlatformBrief, options: StaticRenderOptions): string {
@@ -155,12 +220,17 @@ export function renderArchive(reports: RecommendationReport[], options: StaticRe
   return shell("历史推荐", body, options, true);
 }
 
-export function renderTrends(reports: RecommendationReport[], options: StaticRenderOptions): string {
-  const counts = { TK: 0, AMZ: 0, MKD: 0, TM: 0 };
-  for (const report of reports) for (const platform of report.platforms) counts[platform] += 1;
-  const max = Math.max(1, ...Object.values(counts));
-  const platforms = Object.entries(counts).map(([name, count]) => `<div><span>${name}</span><div><i style="width:${Math.round(count / max * 100)}%"></i></div><b>${count}</b></div>`).join("");
-  const body = `<main class="shell"><div class="page-heading"><span class="eyebrow">TRENDS</span><h1>趋势看板</h1><p>基于已核验推荐记录的渠道信号概览</p></div><div class="metrics trend-metrics">${metric("累计推荐", String(reports.length))}${metric("爬升产品", String(reports.filter((item) => item.trend.status === "rising").length), true)}${metric("推荐测试", String(reports.filter((item) => item.verdict === "recommend").length))}${metric("覆盖平台", String(Object.values(counts).filter(Boolean).length))}</div><section class="panel"><h2>平台出现频次</h2><div class="platform-bars">${platforms}</div></section><section class="panel"><h2>近期关键词</h2><div class="tag-cloud">${reports.flatMap((item) => item.product.keywords).slice(0, 16).map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div></section></main>`;
+export function renderTrends(reports: RecommendationReport[], options: StaticRenderOptions, fastMossBatch: FastMossHomepageBatch): string {
+  const summary = buildTrendSummary(reports);
+  const maxPlatformCount = Math.max(1, ...summary.platforms.map((item) => item.count));
+  const maxSales = Math.max(1, ...fastMossBatch.candidates.map((candidate) => candidate.sales7dTotal));
+  const dateRange = summary.earliestDate && summary.latestDate ? `${summary.earliestDate} 至 ${summary.latestDate}` : "暂无记录";
+  const coverage = summary.hasEnoughHistory ? `目前覆盖 ${dateRange}，可以开始观察重复出现的品类和平台信号。` : `目前仅覆盖 ${summary.dateCount} 个记录日期（${dateRange}），暂不生成长期趋势曲线，避免制造虚假趋势。`;
+  const sales = fastMossBatch.candidates.map((candidate) => `<article class="trend-sales-row"><div class="trend-sales-title"><span>TOP ${candidate.rank}</span><strong>${escapeHtml(candidate.productZh)}</strong><b class="status status--${candidate.verdict}">${verdictLabels[candidate.verdict]}</b></div><div class="trend-sales-bar" aria-label="${escapeHtml(`${candidate.productZh}近7日销量${candidate.sales7dTotal}`)}"><i style="width:${Math.max(4, candidate.sales7dTotal / maxSales * 100)}%"></i></div><div class="trend-sales-values"><span>近7日 <strong>${candidate.sales7dTotal}</strong></span><span>头部商品 <strong>${candidate.topSales7d}</strong></span><span>匹配 <strong>${candidate.matchedCount}条</strong></span></div><p>${escapeHtml(candidate.reason)}</p></article>`).join("");
+  const platforms = summary.platforms.map(({ platform, count }) => `<div><span>${platform}</span><div><i style="width:${count ? Math.max(8, count / maxPlatformCount * 100) : 0}%"></i></div><strong>${count}</strong></div>`).join("");
+  const categories = summary.categories.map(({ category, count }) => `<div><span>${escapeHtml(category)}</span><strong>${count}次</strong></div>`).join("");
+  const timeline = summary.recentReports.map((report) => `<a href="${siteHref(options.basePath, `/recommendations/${report.slug}/`)}"><time datetime="${escapeHtml(report.date)}">${escapeHtml(report.date)}</time><span><strong>${escapeHtml(report.product.zh)}</strong><small>${escapeHtml(report.platforms.join(" / "))} · ${report.trend.status === "rising" ? "上涨信号" : report.trend.status === "hot" ? "热度信号" : "稳定信号"}</small></span><b class="status status--${report.verdict}">${verdictLabels[report.verdict]}</b></a>`).join("");
+  const body = `<main class="shell trend-dashboard"><div class="page-heading"><span class="eyebrow">VERIFIED SIGNALS ONLY</span><h1>趋势与信号</h1><p>只汇总已保存的推荐记录和 FastMoss 真实验证，不估算未公开销量或 GMV。</p></div><div class="metrics trend-metrics">${metric("已收录产品", String(summary.reportCount), true)}${metric("推荐测试", String(summary.recommendCount))}${metric("上涨信号", String(summary.risingCount))}${metric("覆盖日期", `${summary.dateCount}天`)}</div><section class="trend-coverage ${summary.hasEnoughHistory ? "trend-coverage--ready" : "trend-coverage--limited"}" role="status"><strong>${summary.hasEnoughHistory ? "已具备基础历史观察条件" : "当前历史数据仍不足"}</strong><p>${escapeHtml(coverage)}</p></section><div class="trend-dashboard-grid"><section class="panel trend-sales-panel"><div class="trend-panel-heading"><div><span class="eyebrow">FASTMOSS SNAPSHOT · ${escapeHtml(fastMossBatch.date)}</span><h2>近7日真实销量快照</h2></div><time datetime="${escapeHtml(fastMossBatch.checkedAt)}">验证日期 ${escapeHtml(fastMossBatch.date)}</time></div><div class="trend-sales-list">${sales}</div></section><section class="panel"><div class="trend-panel-heading"><div><span class="eyebrow">PLATFORM COVERAGE</span><h2>平台证据覆盖</h2></div></div><div class="platform-bars">${platforms}</div><p class="trend-helper">这里统计产品记录在哪些平台出现，不代表平台成交量。</p></section></div><div class="trend-dashboard-grid trend-dashboard-grid--lower"><section class="panel"><div class="trend-panel-heading"><div><span class="eyebrow">CATEGORY FREQUENCY</span><h2>品类出现频次</h2></div></div><div class="category-frequency">${categories}</div></section><section class="panel"><div class="trend-panel-heading"><div><span class="eyebrow">RECENT EVIDENCE</span><h2>近期推荐记录</h2></div><a href="${siteHref(options.basePath, "/archive/")}">查看全部 →</a></div><div class="trend-timeline">${timeline}</div></section></div></main>`;
   return shell("趋势看板", body, options);
 }
 

@@ -1,0 +1,112 @@
+{
+  "candidates": [
+    {
+      "slug": "automatic-infrared-soap-dispenser-mx-2026-07-16",
+      "collectedBy": "codex-web",
+      "fastMossMatch": { "query": "dispensador jabon automatico", "requiredTitleGroups": [["dispensador"], ["jabon"], ["sensor", "sin contacto"]], "excludedTitleTerms": ["cepillo", "manual"] },
+      "report": {
+        "date": "2026-07-16",
+        "slug": "automatic-infrared-soap-dispenser-mx-2026-07-16",
+        "product": { "zh": "USB-C红外感应自动皂液器", "es": "Dispensador automático de jabón con sensor infrarrojo y USB-C", "keywords": ["dispensador jabon automatico", "dispensador jabon sensor infrarrojo", "dispensador espuma usb c"] },
+        "category": "感应式个人与家居清洁电器",
+        "scenarios": ["厨房洗手免接触出液", "卫生间泡沫洗手", "办公室公共区域卫生管理"],
+        "audience": ["有儿童的家庭", "重视厨房卫生的人群", "小型办公室和商铺"],
+        "platforms": ["TK", "MKD", "TM"],
+        "metrics": { "price": 219, "currency": "MXN", "sold": null, "rating": 4.4, "reviews": null, "discount": null },
+        "monthlyRevenueEstimate": { "status": "unavailable", "sourceProductUrl": null, "period": null, "estimatedMonthlyUnitsMin": null, "estimatedMonthlyUnitsMax": null, "unitPrice": null, "unitPriceCurrency": null, "mxnPerUsd": null, "fxCapturedAt": null, "fxSourceUrl": null, "fxPublisher": null, "method": null, "confidence": null, "sourceUrls": [], "unavailableReason": "公开结果页没有同一商品可复核的近30天销量和成交均价，不能严谨估算月销售额。" },
+        "trend": {
+          "status": "stable",
+          "label": "墨西哥本地供给成熟，免接触演示明确，近期成交需由FastMoss验证",
+          "evidence": [
+            { "signal": "Mercado Libre Mexico结果页可见多款红外感应、USB或USB-C自动皂液器，价格覆盖约MX$178至MX$424，证明本地存在成熟供需。", "title": "Mercado Libre Mexico：dispensador de jabón automático con sensor", "url": "https://listado.mercadolibre.com.mx/dispensador-de-jab%C3%B3n-automatico-con-sensor", "capturedAt": "2026-07-16", "note": "类目供需、价格和竞争证据，不代表单品近期销量", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["demand", "trend", "price"], "geo": "MX", "timeWindow": "2026-07-16结果页检查", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false },
+            { "signal": "公开产品手册明确同类皂液器采用红外传感器、可调出液、USB-C充电和IPX5结构，证明该产品形态同时具备供电与传感控制。", "title": "Automatic Touchless Soap Dispenser Manual", "url": "https://images.thdstatic.com/catalog/pdfImages/48/48bc255a-ab34-4e60-a974-0d38203b0bf5.pdf", "capturedAt": "2026-07-16", "note": "同类结构和电子功能依据，不代表墨西哥候选商品的精确参数", "publisher": "The Home Depot", "grade": "D", "sourceType": "manufacturer-spec", "accessState": "available", "supports": ["specification"], "geo": "GLOBAL", "timeWindow": "截至2026-07-16公开手册", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false }
+          ]
+        },
+        "reasons": ["手靠近后自动出液的动作和结果适合短视频直接演示", "红外传感器、泵和出液档位形成明确电子功能，不是普通手动容器", "USB-C充电和免接触使用价值清楚，但必须验证防水、堵泵与泡沫配比"],
+        "supplyChain": { "purchaseUsdMin": null, "purchaseUsdMax": null, "retailMxnMin": null, "retailMxnMax": null, "logistics": "询价锁定电池容量、USB-C输入、红外感应距离、泵寿命、泡沫/液体适配、IP防水等级和密封运输；带锂电版本需提供UN38.3与MSDS。" },
+        "electronics": { "battery": "内置可充电锂电池；墨西哥同类页面可见500mAh方案，候选精确容量需以样品和规格书确认。", "charging": "USB-C 5V充电，充电口防水结构和充电时长需实测。", "chip": "红外传感器把手部接近信号交给控制板或MCU，控制泵启停、出液档位和待机逻辑；具体芯片型号需供应商BOM确认。" },
+        "risks": ["高黏度皂液或配比不当可能堵泵", "感应误触发、出液量不稳定和进水会提高退货率", "内置锂电池增加运输文件和售后要求"],
+        "nextAction": "先用FastMoss确认近7日销量和头部商品；若需求达标，再比较3种泵体方案的感应距离、单次出液量、连续500次出液、堵泵和淋水表现。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          { "title": "Mercado Libre Mexico：dispensador de jabón automático con sensor", "url": "https://listado.mercadolibre.com.mx/dispensador-de-jab%C3%B3n-automatico-con-sensor", "capturedAt": "2026-07-16", "note": "类目供需、价格和竞争证据，不代表单品近期销量", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["demand", "trend", "price"], "geo": "MX", "timeWindow": "2026-07-16结果页检查", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false },
+          { "title": "Mercado Libre Mexico：USB充电自动皂液器", "url": "https://articulo.mercadolibre.com.mx/MLM-2695307659-dispensador-automatico-de-jabon-con-sensor-sin-contacto-_JM", "capturedAt": "2026-07-16", "note": "在售页面明确500mAh锂电池、USB充电和免接触功能，不作为近期销量", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["specification", "demand"], "geo": "MX", "timeWindow": "截至2026-07-16页面", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false },
+          { "title": "Automatic Touchless Soap Dispenser Manual", "url": "https://images.thdstatic.com/catalog/pdfImages/48/48bc255a-ab34-4e60-a974-0d38203b0bf5.pdf", "capturedAt": "2026-07-16", "note": "同类红外传感器与USB-C结构依据，不代表候选精确参数", "publisher": "The Home Depot", "grade": "D", "sourceType": "manufacturer-spec", "accessState": "available", "supports": ["specification"], "geo": "GLOBAL", "timeWindow": "截至2026-07-16公开手册", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false }
+        ]
+      }
+    },
+    {
+      "slug": "rechargeable-pir-motion-light-mx-2026-07-16",
+      "collectedBy": "codex-web",
+      "fastMossMatch": { "query": "lampara sensor movimiento", "requiredTitleGroups": [["lampara", "luz"], ["sensor"], ["recargable", "usb"]], "excludedTitleTerms": ["solar", "exterior", "frontal", "senderismo", "ciclismo", "cabeza"] },
+      "report": {
+        "date": "2026-07-16",
+        "slug": "rechargeable-pir-motion-light-mx-2026-07-16",
+        "product": { "zh": "USB-C充电式PIR人体感应灯", "es": "Lámpara LED recargable USB-C con sensor de movimiento PIR", "keywords": ["lampara sensor movimiento", "luz led recargable sensor", "lampara closet usb c"] },
+        "category": "感应照明电器",
+        "scenarios": ["衣柜开门和靠近照明", "走廊与楼梯夜间照明", "厨房橱柜和储物间补光"],
+        "audience": ["租房家庭", "有老人和儿童的家庭", "需要免布线照明的用户"],
+        "platforms": ["TK", "MKD", "TM"],
+        "metrics": { "price": 69.99, "currency": "MXN", "sold": null, "rating": 4.4, "reviews": 17, "discount": null },
+        "monthlyRevenueEstimate": { "status": "unavailable", "sourceProductUrl": null, "period": null, "estimatedMonthlyUnitsMin": null, "estimatedMonthlyUnitsMax": null, "unitPrice": null, "unitPriceCurrency": null, "mxnPerUsd": null, "fxCapturedAt": null, "fxSourceUrl": null, "fxPublisher": null, "method": null, "confidence": null, "sourceUrls": [], "unavailableReason": "公开页面没有可复核的近30天单链接销量，评分和累计评价不能替代月销量。" },
+        "trend": {
+          "status": "stable",
+          "label": "免布线与自动亮灭需求清楚，规格同质化明显，等待近期销量验证",
+          "evidence": [
+            { "signal": "墨西哥在售页面显示USB充电、600mAh电池、3米感应、暗环境自动亮灯和25秒自动熄灭，并有4.4分与17条评价。", "title": "Mercado Libre Mexico：USB充电人体感应灯", "url": "https://articulo.mercadolibre.com.mx/MLM-1950339883-lampara-led-con-sensores-de-movimiento-recargables-usb-_JM", "capturedAt": "2026-07-16", "note": "本地规格、价格和评价证据，不作为近7日销量", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["demand", "price", "rating", "specification"], "geo": "MX", "timeWindow": "截至2026-07-16页面", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false },
+            { "signal": "公开说明书明确同类灯具使用PIR红外技术检测人体热量与移动，并通过Micro USB给内置电池充电。", "title": "OxyLED Wireless Motion Sensor LED Light Manual", "url": "https://www.oxyled.com/uploads/T-02plusUserManual.pdf", "capturedAt": "2026-07-16", "note": "同类PIR传感与供电结构依据，不代表墨西哥候选精确参数", "publisher": "OxyLED", "grade": "D", "sourceType": "manufacturer-spec", "accessState": "available", "supports": ["specification"], "geo": "GLOBAL", "timeWindow": "截至2026-07-16公开手册", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false }
+          ]
+        },
+        "reasons": ["走近自动亮、离开自动灭形成无需语言解释的演示闭环", "PIR传感器、光敏判断和延时控制构成明确芯片控制功能", "免布线和磁吸安装降低使用门槛，但必须核验误触发、续航和胶贴强度"],
+        "supplyChain": { "purchaseUsdMin": null, "purchaseUsdMax": null, "retailMxnMin": null, "retailMxnMax": null, "logistics": "询价锁定电池容量、USB-C接口、PIR距离与角度、光敏阈值、延时、LED数量、色温、亮度档位、磁铁和背胶强度；锂电池需UN38.3与MSDS。" },
+        "electronics": { "battery": "内置可充电锂电池；墨西哥参考页面为600mAh，具体候选需以铭牌和容量测试确认。", "charging": "USB或USB-C 5V充电；优先选择USB-C版本并实测充电时长和续航。", "chip": "PIR红外传感器检测移动，光敏传感器判断环境亮度，控制板或MCU负责自动亮灯、约25秒延时熄灭和档位切换。" },
+        "risks": ["PIR误触发或漏检会直接破坏核心体验", "电池容量和续航虚标可能导致集中差评", "磁吸、背胶和充电口耐久度不足会增加退货"],
+        "nextAction": "先用FastMoss核验近7日成交；若达标，再比较不同长度和电池方案的3米感应、暗光阈值、延时、连续亮灯续航、磁吸和背胶耐久。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          { "title": "Mercado Libre Mexico：USB充电人体感应灯", "url": "https://articulo.mercadolibre.com.mx/MLM-1950339883-lampara-led-con-sensores-de-movimiento-recargables-usb-_JM", "capturedAt": "2026-07-16", "note": "本地规格、价格和评价证据，不作为近7日销量", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["demand", "price", "rating", "specification"], "geo": "MX", "timeWindow": "截至2026-07-16页面", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false },
+          { "title": "Mercado Libre Mexico：30cm 60LED人体感应灯", "url": "https://articulo.mercadolibre.com.mx/MLM-2384202830-30cm-lampara-60-led-barra-luz-sensor-movimiento-casa-bano-_JM", "capturedAt": "2026-07-16", "note": "同类在售页面明确USB-C、感应距离、延时和亮度档位，不作为候选精确参数", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["specification", "demand"], "geo": "MX", "timeWindow": "截至2026-07-16页面", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false },
+          { "title": "OxyLED Wireless Motion Sensor LED Light Manual", "url": "https://www.oxyled.com/uploads/T-02plusUserManual.pdf", "capturedAt": "2026-07-16", "note": "同类PIR与内置充电电池结构依据，不代表候选精确参数", "publisher": "OxyLED", "grade": "D", "sourceType": "manufacturer-spec", "accessState": "available", "supports": ["specification"], "geo": "GLOBAL", "timeWindow": "截至2026-07-16公开手册", "checkedAt": "2026-07-16T21:15:00+08:00", "isEstimated": false }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-smart-plug-pack-mx-2026-07-16",
+      "collectedBy": "codex-web",
+      "fastMossMatch": { "query": "enchufe inteligente wifi", "requiredTitleGroups": [["enchufe", "contacto", "tomacorrientes"], ["inteligente", "wifi"], ["alexa", "google home"]], "excludedTitleTerms": ["regleta", "extensor"] },
+      "report": {
+        "date": "2026-07-16",
+        "slug": "wifi-smart-plug-pack-mx-2026-07-16",
+        "product": { "zh": "Alexa/Google Home兼容Wi-Fi智能插座套装", "es": "Paquete de enchufes inteligentes Wi-Fi compatibles con Alexa y Google Home", "keywords": ["enchufe inteligente wifi", "smart plug alexa mexico", "contacto wifi google home"] },
+        "category": "智能家居电器",
+        "scenarios": ["远程开关灯具和小家电", "定时控制风扇或咖啡机", "离家后检查设备断电"],
+        "audience": ["Alexa和Google Home用户", "租房家庭", "希望低成本入门智能家居的人群"],
+        "platforms": ["TK", "MKD", "TM"],
+        "metrics": { "price": 229, "currency": "MXN", "sold": null, "rating": 4.8, "reviews": null, "discount": 23 },
+        "monthlyRevenueEstimate": { "status": "unavailable", "sourceProductUrl": null, "period": null, "estimatedMonthlyUnitsMin": null, "estimatedMonthlyUnitsMax": null, "unitPrice": null, "unitPriceCurrency": null, "mxnPerUsd": null, "fxCapturedAt": null, "fxSourceUrl": null, "fxPublisher": null, "method": null, "confidence": null, "sourceUrls": [], "unavailableReason": "公开结果页没有同一商品可复核的近30天销量，不能根据类目排名估算单链接月销售额。" },
+        "trend": {
+          "status": "rising",
+          "label": "智能家居需求上升，但电气安全与App稳定性构成硬门槛",
+          "evidence": [
+            { "signal": "墨西哥结果页可见单只及三只套装、较高评分和多个品牌，表明智能插座已形成成熟本地供给。", "title": "Mercado Libre Mexico：enchufes inteligentes Wi-Fi", "url": "https://listado.mercadolibre.com.mx/enchufes-inteligentes-wifi", "capturedAt": "2026-07-16", "note": "类目需求、价格和竞争代理，不代表单品销量", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["demand", "trend", "price"], "geo": "MX", "timeWindow": "2026-07-16结果页检查", "checkedAt": "2026-07-16T21:00:00+08:00", "isEstimated": false },
+            { "signal": "2026年墨西哥科技消费观察将智能灯泡、插座、门锁和传感器列为优先智能家居类别。", "title": "2026年墨西哥消费者优先购买的五类科技产品", "url": "https://www.americanindustrialmagazine.com/blogs/mercadotecnia/las-5-categorias-de-tecnologia-que-el-consumidor-mexicano-esta-priorizando-en-2026-y-por-que-ninguna-es-un-capricho", "capturedAt": "2026-07-16", "note": "行业媒体趋势观察，不是单品成交数据", "publisher": "American Industrial Magazine", "grade": "C", "sourceType": "independent-trend", "accessState": "available", "supports": ["demand", "trend"], "geo": "MX", "timeWindow": "2026年", "checkedAt": "2026-07-16T21:00:00+08:00", "isEstimated": true }
+          ]
+        },
+        "reasons": ["无需改造线路即可让普通电器获得定时和远程控制，价值容易理解", "三只套装可覆盖多个房间并提高客单价", "需求证据较好，但只有通过电气认证、负载和App稳定性检查后才可进入推荐"],
+        "supplyChain": { "purchaseUsdMin": null, "purchaseUsdMax": null, "retailMxnMin": null, "retailMxnMax": null, "logistics": "询价需锁定墨西哥插头制式、额定电压/电流、阻燃外壳、继电器规格、过载保护、Wi-Fi模组、App平台、隐私政策和适用的NOM合规材料。" },
+        "electronics": { "battery": "通常无电池，由市电供电。", "charging": "直接接入墨西哥家用交流电，必须核对额定电压、频率和最大负载。", "chip": "包含Wi-Fi模组、MCU和继电器控制；兼容性通常依赖2.4GHz网络及第三方App，具体芯片型号、固件和云服务需核验。" },
+        "risks": ["市电产品若缺少适用认证、阻燃材料或过载保护，存在安全和下架风险", "App、云服务或Alexa/Google Home兼容性不稳定会造成集中售后", "虚标最大电流或继电器温升过高可能损坏设备", "第三方App的数据权限和隐私条款需审查"],
+        "nextAction": "先用FastMoss确认近期成交；即使销量达标，也必须先让合规人员确认NOM与标签要求，再进行满载温升、通断寿命、断网恢复和App权限测试。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          { "title": "Mercado Libre Mexico：enchufes inteligentes Wi-Fi", "url": "https://listado.mercadolibre.com.mx/enchufes-inteligentes-wifi", "capturedAt": "2026-07-16", "note": "类目需求、价格和竞争代理，不代表单品销量", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["demand", "trend", "price"], "geo": "MX", "timeWindow": "2026-07-16结果页检查", "checkedAt": "2026-07-16T21:00:00+08:00", "isEstimated": false },
+          { "title": "Mercado Libre Mexico：Alexa和Google Home兼容智能插座", "url": "https://www.mercadolibre.com.mx/enchufe-inteligente-wifi-smart-plug-para-alexa-google-home-blanco/p/MLM42817497", "capturedAt": "2026-07-16", "note": "用于确认本地在售功能组合，不代表近7日销量或精确规格", "publisher": "Mercado Libre", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["specification", "demand"], "geo": "MX", "timeWindow": "截至2026-07-16页面", "checkedAt": "2026-07-16T21:00:00+08:00", "isEstimated": false },
+          { "title": "2026年墨西哥消费者优先购买的五类科技产品", "url": "https://www.americanindustrialmagazine.com/blogs/mercadotecnia/las-5-categorias-de-tecnologia-que-el-consumidor-mexicano-esta-priorizando-en-2026-y-por-que-ninguna-es-un-capricho", "capturedAt": "2026-07-16", "note": "行业媒体趋势观察，不是单品成交数据", "publisher": "American Industrial Magazine", "grade": "C", "sourceType": "independent-trend", "accessState": "available", "supports": ["demand", "trend"], "geo": "MX", "timeWindow": "2026年", "checkedAt": "2026-07-16T21:00:00+08:00", "isEstimated": true }
+        ]
+      }
+    }
+  ]
+}

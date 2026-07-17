@@ -106,6 +106,15 @@ export interface RecommendationReport {
   risks: string[];
   nextAction: string;
   verdict: Verdict;
+  fastMossValidation?: {
+    checkedAt: string;
+    verdict: Verdict;
+    reason: string;
+    sales7dTotal: number;
+    topSales7d: number;
+    matchedCount: number;
+    topProductUrl?: string;
+  };
   media: MediaLink[];
   sources: SourceLink[];
 }

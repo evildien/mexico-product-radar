@@ -30,7 +30,7 @@
               "publisher": "TikTok Shop",
               "grade": "A",
               "sourceType": "official-platform",
-              "accessState": "available",
+              "accessState": "blocked",
               "supports": ["specification"],
               "geo": "MX",
               "timeWindow": "2026-07-13商品页快照",
@@ -80,7 +80,7 @@
           { "type": "video", "title": "TikTok mini printer 话题页（已排除）", "url": "https://www.tiktok.com/tag/miniprinter", "note": "话题页不是具体视频，不能作为可验证视频素材", "accessState": "invalid", "direct": false, "checkedAt": "2026-07-13T22:30:00+08:00", "sourceTitle": "TikTok" }
         ],
         "sources": [
-          { "title": "TikTok Shop Mexico 商品页", "url": "https://shop.tiktok.com/mx/pdp/1733969391467529225", "capturedAt": "2026-07-13", "note": "墨西哥站在售与功能；不支持销量结论", "publisher": "TikTok Shop", "grade": "A", "sourceType": "official-platform", "accessState": "available", "supports": ["specification"], "geo": "MX", "timeWindow": "2026-07-13商品页快照", "checkedAt": "2026-07-13T22:30:00+08:00", "isEstimated": false },
+          { "title": "TikTok Shop Mexico 商品页", "url": "https://shop.tiktok.com/mx/pdp/1733969391467529225", "capturedAt": "2026-07-13", "note": "墨西哥站在售与功能；不支持销量结论", "publisher": "TikTok Shop", "grade": "A", "sourceType": "official-platform", "accessState": "blocked", "supports": ["specification"], "geo": "MX", "timeWindow": "2026-07-13商品页快照", "checkedAt": "2026-07-13T22:30:00+08:00", "isEstimated": false },
           { "title": "Google Trends Mexico：impresora de etiquetas", "url": "https://trends.google.com/trends/explore?geo=MX&q=impresora%20de%20etiquetas", "capturedAt": "2026-07-13", "note": "墨西哥搜索兴趣代理，不等于平台成交", "publisher": "Google", "grade": "C", "sourceType": "independent-trend", "accessState": "available", "supports": ["demand", "trend"], "geo": "MX", "timeWindow": "用户可切换过去90天/12个月", "checkedAt": "2026-07-13T22:30:00+08:00", "isEstimated": false },
           { "title": "Brother PT-N25BT 官方蓝牙连接指南", "url": "https://support.brother.com/g/s/es/htmldoc/ptouch/n10/usen/html/GUID-33B318AA-ACFC-45F7-99DB-F699F84C1B38_1.html", "capturedAt": "2026-07-13", "note": "同类标签机蓝牙与App连接结构参考", "publisher": "Brother", "grade": "D", "sourceType": "manufacturer-spec", "accessState": "available", "supports": ["specification"], "geo": "GLOBAL", "timeWindow": "当前官方指南", "checkedAt": "2026-07-13T22:30:00+08:00", "isEstimated": false }
         ]

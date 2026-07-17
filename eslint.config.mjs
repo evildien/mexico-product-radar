@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     ".worktrees/**",
     "dist/**",
     "dist-pages/**",
+    "work/**",
     "outputs/**",
     "out/**",
     "build/**",

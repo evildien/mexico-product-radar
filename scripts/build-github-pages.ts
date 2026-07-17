@@ -3,7 +3,11 @@ import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { STATIC_REPORTS } from "../app/lib/recommendations/static-data";
 import { STATIC_DAILY_BRIEFS } from "../app/lib/daily-briefs/static-data";
-import { renderArchive, renderDailyBriefHome, renderDailyBriefPage, renderHome, renderRecommendation, renderTrends, siteHref } from "../app/lib/static-site/render";
+import { STATIC_FASTMOSS_BATCH } from "../app/lib/fastmoss/static-data";
+import { STATIC_FASTMOSS_REPORTS } from "../app/lib/fastmoss/history-data";
+import { mergeStaticReports } from "../app/lib/recommendations/all-static";
+import { STATIC_PLATFORM_DECISION_BATCH } from "../app/lib/platform-decisions/static-data";
+import { renderArchive, renderDailyBriefPage, renderPlatformDecisionHome, renderRecommendation, renderTrends, siteHref } from "../app/lib/static-site/render";
 
 async function writePage(outputDir: string, path: string, content: string): Promise<void> {
   const target = resolve(outputDir, path);
@@ -36,14 +40,12 @@ export async function buildGitHubPages(
 
   const options = { basePath };
   const files = [".nojekyll", "assets/styles.css", "assets/site.js"];
-  const dailyReports = STATIC_DAILY_BRIEFS.flatMap((brief) => brief.recommendations.map((item) => item.report));
-  const reports = [...dailyReports, ...STATIC_REPORTS].filter((report, index, items) => items.findIndex((item) => item.slug === report.slug) === index);
-  const latestBrief = STATIC_DAILY_BRIEFS[0];
-  await writePage(outputDir, "index.html", latestBrief ? renderDailyBriefHome(latestBrief, STATIC_REPORTS, options) : renderHome(STATIC_REPORTS, options));
+  const reports = mergeStaticReports(STATIC_REPORTS, STATIC_DAILY_BRIEFS, STATIC_FASTMOSS_REPORTS);
+  await writePage(outputDir, "index.html", renderPlatformDecisionHome(STATIC_PLATFORM_DECISION_BATCH, reports, options));
   files.push("index.html");
   await writePage(outputDir, "archive/index.html", renderArchive(reports, options));
   files.push("archive/index.html");
-  await writePage(outputDir, "trends/index.html", renderTrends(reports, options));
+  await writePage(outputDir, "trends/index.html", renderTrends(reports, options, STATIC_FASTMOSS_BATCH));
   files.push("trends/index.html");
 
   for (const report of reports) {

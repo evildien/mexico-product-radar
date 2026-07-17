@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGitHubPages } from "../scripts/build-github-pages";
+import { STATIC_FASTMOSS_REPORTS } from "../app/lib/fastmoss/history-data";
+import { STATIC_PLATFORM_DECISION_BATCH } from "../app/lib/platform-decisions/static-data";
 
 describe("GitHub Pages build", () => {
   it("writes the home, archive, trends, detail, assets, and 404 pages", async () => {
@@ -12,7 +14,32 @@ describe("GitHub Pages build", () => {
     expect(files).toContain("archive/index.html");
     expect(files).toContain("trends/index.html");
     expect(files).toContain("recommendations/mini-thermal-printer-2026-07-13/index.html");
+    expect(files).toContain(`recommendations/${STATIC_FASTMOSS_REPORTS[0].slug}/index.html`);
     expect(files).toContain("assets/styles.css");
+    const home = await readFile(join(output, "index.html"), "utf8");
+    expect(home.match(/class="platform-decision-card"/g)).toHaveLength(3);
+    for (const decision of STATIC_PLATFORM_DECISION_BATCH.decisions) expect(home).toContain(decision.productZh);
+    expect(home.match(/<span>TikTok Mexico<\/span>/g)).toHaveLength(1);
+    expect(home.match(/<span>Temu Mexico<\/span>/g)).toHaveLength(1);
+    expect(home.match(/<span>Mercado Libre Mexico<\/span>/g)).toHaveLength(1);
+    expect(home).not.toContain("fastmoss-decision");
+    expect(home).not.toContain("ranking-panel");
+    expect(home).not.toContain("LATEST VERIFIED DECISION");
+    expect(home).not.toContain("LATEST THREE-CHANNEL RANKING");
+    expect(home).not.toContain('class="printer"');
+    const trends = await readFile(join(output, "trends/index.html"), "utf8");
+    expect(trends).toContain("趋势与信号");
+    expect(trends).toContain("暂不生成长期趋势曲线");
+    expect(trends).toContain("近7日真实销量快照");
+    expect(trends).toContain("平台证据覆盖");
+    expect(trends).toContain("/mexico-product-radar/recommendations/");
+    expect(trends).not.toContain("<svg");
+    expect(trends).toContain(STATIC_FASTMOSS_REPORTS[0].product.zh);
+    const archive = await readFile(join(output, "archive/index.html"), "utf8");
+    expect(archive).toContain(STATIC_FASTMOSS_REPORTS[0].product.zh);
+    const fastMossDetail = await readFile(join(output, `recommendations/${STATIC_FASTMOSS_REPORTS[0].slug}/index.html`), "utf8");
+    expect(fastMossDetail).toContain("FastMoss 最终验证");
+    expect(fastMossDetail).toContain(String(STATIC_FASTMOSS_REPORTS[0].fastMossValidation?.sales7dTotal));
     const siteScript = await readFile(join(output, "assets/site.js"), "utf8");
     expect(siteScript).toContain('temu.value = "TM"');
     expect(siteScript).not.toContain('amazon.value = "AMZ"');

@@ -62,8 +62,22 @@ describe("validateReport", () => {
   });
 
   it("requires an unavailable reason instead of a fabricated amount", () => {
-    const report = makeReport() as ReturnType<typeof makeReport> & { monthlyRevenueEstimate: Record<string, unknown> };
-    report.monthlyRevenueEstimate = { status: "unavailable", unavailableReason: "" };
+    const report = makeReport();
+    Object.assign(report, { monthlyRevenueEstimate: { status: "unavailable", unavailableReason: "" } });
     expect(() => validateReport(report)).toThrow(/无法估算原因/);
+  });
+
+  it("rejects malformed FastMoss evidence on an external report", () => {
+    const report = makeReport();
+    Object.assign(report, { fastMossValidation: {
+      checkedAt: "2026-07-17T08:00:00.000Z",
+      verdict: "recommend",
+      reason: "测试非法销量类型",
+      sales7dTotal: "350",
+      topSales7d: 292,
+      matchedCount: 2,
+    } });
+
+    expect(() => validateReport(report)).toThrow(/FastMoss 近7日销量/);
   });
 });

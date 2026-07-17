@@ -66,6 +66,18 @@ function validateMonthlyRevenueEstimate(value: unknown): void {
   value.sourceUrls.forEach((url, index) => requireHttps(url, `月销售额来源${index + 1}`));
 }
 
+function validateFastMossSummary(value: unknown): void {
+  if (!isObject(value)) throw new Error("FastMoss 验证格式无效");
+  requireString(value.checkedAt, "FastMoss 核查时间");
+  if (Number.isNaN(Date.parse(value.checkedAt))) throw new Error("FastMoss 核查时间无效");
+  if (!(value.verdict === "recommend" || value.verdict === "watch" || value.verdict === "reject")) throw new Error("FastMoss 结论无效");
+  requireString(value.reason, "FastMoss 判断原因");
+  requireFiniteNumber(value.sales7dTotal, "FastMoss 近7日销量");
+  requireFiniteNumber(value.topSales7d, "FastMoss 头部商品销量");
+  if (!Number.isInteger(value.matchedCount) || (value.matchedCount as number) < 0) throw new Error("FastMoss 匹配数无效");
+  if (value.topProductUrl !== undefined) requireHttps(value.topProductUrl, "FastMoss 头部商品链接");
+}
+
 function isGenericMediaPage(value: string): boolean {
   const url = new URL(value);
   return url.pathname === "/results"
@@ -104,6 +116,7 @@ export function validateReport(value: unknown): RecommendationReport {
   if (!isObject(value.metrics)) throw new Error("基础数据不能为空");
   requireString(value.metrics.currency, "价格币种");
   if (value.monthlyRevenueEstimate !== undefined) validateMonthlyRevenueEstimate(value.monthlyRevenueEstimate);
+  if (value.fastMossValidation !== undefined) validateFastMossSummary(value.fastMossValidation);
 
   if (!isObject(value.trend)) throw new Error("趋势判断不能为空");
   if (!(["hot", "rising", "stable"] as unknown[]).includes(value.trend.status)) throw new Error("趋势状态无效");

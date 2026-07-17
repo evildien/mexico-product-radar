@@ -12,9 +12,29 @@ Drizzle support.
 
 ```bash
 npm install
-npm run dev
 npm run build
+npm run db:setup:local
+npm run dev
 ```
+
+The local app runs at `http://localhost:3000/`. Port `5173` may be used by a
+different project on the same machine. Run `npm run db:setup:local` after a
+fresh local database is created so the recommendation API has its table.
+Local recommendation writes use the ignored `.dev.vars` file with
+`INGEST_TOKEN=local-dev-token`; Feishu is intentionally disabled for now.
+
+To check whether the URLs recorded in the reports are reachable, run
+`npm run data:verify`. This command validates the report JSON first, then sends
+one bounded HTTP request per unique source/media URL. `reachable` means only
+that the URL returned a successful HTTP response and did not end on an obvious
+login, captcha, or account-verification path; it does not prove price,
+sales, demand, or trend claims. Sources already marked `blocked`, `invalid`, or
+`unverified` remain audit results and do not make the command fail. Use
+`npm run data:verify -- --strict` as a release gate; it fails when a source
+marked `available` cannot be reached.
+Use `npm run data:verify -- --json --out work/source-verification/latest.json` to
+save a structured audit file. The output path is created when needed; without
+`--out`, no audit file is written.
 
 This starter does not use `wrangler.jsonc`.
 

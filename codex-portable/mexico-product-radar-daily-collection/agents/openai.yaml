@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mexico Product Radar Daily"
+  short_description: "Daily Mexico product collection and FastMoss validation"
+  default_prompt: "Use $mexico-product-radar-daily-collection to run today's verified Mexico product collection and homepage refresh."

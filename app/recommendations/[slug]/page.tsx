@@ -12,6 +12,7 @@ export default async function RecommendationPage({ params }: { params: Promise<{
   return <><SiteHeader/><main className="shell detail-shell">
     <Link href="/archive" className="back-link">← 返回历史记录</Link>
     <div className="page-heading"><span className="eyebrow">{report.date} · {report.platforms.join(" / ")}</span><h1>{report.product.zh}</h1><p>{report.product.es} · {report.product.keywords.join(" · ")}</p></div>
+    {report.fastMossValidation && <section className="panel fastmoss-report-detail"><span className="eyebrow">FASTMOSS VERIFIED</span><h2>FastMoss 最终验证</h2><div className="decision-metrics"><div><span>近7日销量</span><strong>{report.fastMossValidation.sales7dTotal}</strong></div><div><span>头部商品销量</span><strong>{report.fastMossValidation.topSales7d}</strong></div><div><span>准确匹配</span><strong>{report.fastMossValidation.matchedCount}条</strong></div></div><p>{report.fastMossValidation.reason}</p>{report.fastMossValidation.topProductUrl && <a className="decision-link" href={report.fastMossValidation.topProductUrl} target="_blank" rel="noreferrer">打开 FastMoss 头部商品 →</a>}</section>}
     <MonthlyRevenueCard report={report}/>
     <div className="detail-grid">
       <section className="panel"><h2>趋势证据</h2>{report.trend.evidence.map(item=><a className="evidence" key={item.url} href={item.url} target="_blank" rel="noreferrer"><strong>{item.signal}</strong><small>{item.title} · {item.capturedAt} ↗</small></a>)}</section>
