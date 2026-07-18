@@ -28,9 +28,9 @@ function compactMetric(value?: string): number {
 }
 
 export function parseFastMossVideoRow(row: RawFastMossVideoRow): FastMossVideoCandidate {
-  const metric = (label: string) => row.text.match(new RegExp(`${label}\\s*(?:MX\\$)?\\s*([\\d,.]+\\s*(?:亿|万|K|M)?)`, "i"))?.[1];
-  const author = row.text.match(/(?:^|\n)\s*(@[\p{L}\p{N}_.-]+)/u)?.[1];
-  const duration = row.text.match(/(?:^|\n)\s*(\d+)\s*s\s*(?=\n|$)/i)?.[1];
+  const metric = (label: string) => row.text.match(new RegExp(`${label}\\s*[:：]?\\s*(?:MX\\$)?\\s*([\\d,.]+\\s*(?:亿|万|K|M)?)`, "i"))?.[1];
+  const author = row.text.match(/(?:^|[^\p{L}\p{N}_.-])(@[\p{L}\p{N}_.-]+)/u)?.[1];
+  const duration = row.text.match(/(?<!\d)(\d{1,4})\s*s(?![\p{L}\p{N}])/iu)?.[1];
   const publishedAt = row.text.match(/(?:^|\s)(\d{4}-\d{2}-\d{2})(?=\s|$)/)?.[1];
 
   return {

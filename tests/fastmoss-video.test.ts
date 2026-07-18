@@ -27,6 +27,21 @@ describe("FastMoss video parsing", () => {
     });
   });
 
+  it("parses flexible labels and inline author and duration tokens", () => {
+    expect(parseFastMossVideoRow({
+      sourceUrl: "video-inline",
+      thumbnailUrl: "",
+      text: "创作者 @seller-one · 时长 10s · 2026-06-13\n播放量： 1,234\n销量: 2K\n销售额：MX$1.5万",
+    })).toMatchObject({
+      author: "@seller-one",
+      durationSeconds: 10,
+      plays: 1234,
+      sales: 2000,
+      salesAmountMxn: 15000,
+      publishedAt: "2026-06-13",
+    });
+  });
+
   it("supports 亿, 万, K, and M metric suffixes and defaults missing metrics to zero", () => {
     const parsed = parseFastMossVideoRow({
       sourceUrl: "video-2",
