@@ -1,6 +1,20 @@
 import { resolve } from "node:path";
 import type { MediaLink } from "../app/lib/recommendations/types";
 
+const LOCAL_FASTMOSS_VIDEO = /^\/media\/fastmoss-videos\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
+
+export function isFastMossVideo(item: MediaLink): boolean {
+  if (item.type !== "video") return false;
+  if (LOCAL_FASTMOSS_VIDEO.test(item.url)) return true;
+  if (!item.sourceUrl) return false;
+  try {
+    const sourceUrl = new URL(item.sourceUrl);
+    return sourceUrl.hostname === "www.fastmoss.com" && sourceUrl.pathname.startsWith("/zh/media-source/video/");
+  } catch {
+    return false;
+  }
+}
+
 export interface RawFastMossVideoRow {
   sourceUrl: string;
   thumbnailUrl: string;
@@ -65,5 +79,5 @@ export function buildFastMossVideoPaths(root: string, date: string, slug: string
 }
 
 export function mergeFastMossVideo(media: MediaLink[], video: MediaLink): MediaLink[] {
-  return [...media.filter((item) => !(item.type === "video" && item.sourceTitle === "FastMoss")), video];
+  return [...media.filter((item) => !isFastMossVideo(item)), video];
 }

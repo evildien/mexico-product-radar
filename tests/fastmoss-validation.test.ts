@@ -485,6 +485,32 @@ describe("FastMoss candidate validation", () => {
     expect(cleared).toBe(true);
   });
 
+  it("ignores a hidden password input and continues through the visible login entry", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    let tick: (() => void) | undefined;
+    let clicks = 0;
+    const loginEntry = {
+      textContent: "登录/注册",
+      getClientRects: () => [{}],
+      click: () => { clicks += 1; },
+    };
+    runInNewContext(source, {
+      window: {},
+      document: {
+        body: { innerText: "您当前是游客身份" },
+        querySelector: (selector: string) => selector === "input[type='password']"
+          ? { getClientRects: () => [] }
+          : null,
+        querySelectorAll: (selector: string) => selector === "div, span" ? [loginEntry] : [],
+      },
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => {},
+    });
+
+    tick?.();
+    expect(clicks).toBe(1);
+  });
+
   it("ignores hidden login entries but still clicks a visible entry", async () => {
     const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
     const runEntry = (visible: boolean) => {

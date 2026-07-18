@@ -102,12 +102,49 @@ describe("FastMoss video paths", () => {
 describe("FastMoss media merging", () => {
   it("replaces only existing FastMoss videos and is idempotent", () => {
     const image: MediaLink = { type: "image", title: "普通图片", url: "/image.jpg", sourceTitle: "FastMoss" };
-    const oldFastMoss: MediaLink = { type: "video", title: "旧视频", url: "/old.mp4", sourceTitle: "FastMoss" };
+    const oldFastMoss: MediaLink = {
+      type: "video",
+      title: "旧视频",
+      url: "https://cdn.example.com/old.mp4",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/old",
+      sourceTitle: "FastMoss",
+    };
     const otherVideo: MediaLink = { type: "video", title: "其他视频", url: "/other.mp4", sourceTitle: "Other" };
-    const nextFastMoss: MediaLink = { type: "video", title: "FastMoss", url: "/new.mp4", sourceTitle: "FastMoss" };
+    const nextFastMoss: MediaLink = {
+      type: "video",
+      title: "FastMoss",
+      url: "https://cdn.example.com/new.mp4",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/new",
+      sourceTitle: "FastMoss",
+    };
 
     const merged = mergeFastMossVideo([image, oldFastMoss, otherVideo], nextFastMoss);
     expect(merged).toEqual([image, otherVideo, nextFastMoss]);
     expect(mergeFastMossVideo(merged, nextFastMoss)).toEqual(merged);
+  });
+
+  it("replaces FastMoss videos identified by controlled paths or source URLs regardless of display title", () => {
+    const localVideo: MediaLink = {
+      type: "video",
+      title: "旧本地视频",
+      url: "/media/fastmoss-videos/2026-07-17/rechargeable-pir-light.mp4",
+      sourceTitle: "FastMoss 视频详情",
+    };
+    const sourceVideo: MediaLink = {
+      type: "video",
+      title: "旧来源视频",
+      url: "https://cdn.example.com/reference.mp4",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/old",
+      sourceTitle: "第三方展示标题",
+    };
+    const nextVideo: MediaLink = {
+      type: "video",
+      title: "新视频",
+      url: "/media/fastmoss-videos/2026-07-17/rechargeable-pir-light.mp4",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/new",
+      sourceTitle: "FastMoss",
+    };
+
+    expect(mergeFastMossVideo([localVideo, sourceVideo], nextVideo)).toEqual([nextVideo]);
   });
 });

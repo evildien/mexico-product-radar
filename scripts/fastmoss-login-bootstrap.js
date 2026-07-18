@@ -29,7 +29,10 @@
       stop();
       return;
     }
-    if (document.querySelector("input[type='password']")) {
+    const passwordInput = document.querySelector("input[type='password']");
+    const passwordVisible = passwordInput
+      && (typeof passwordInput.getClientRects !== "function" || passwordInput.getClientRects().length > 0);
+    if (passwordVisible) {
       stableLoggedInTicks = 0;
       return;
     }

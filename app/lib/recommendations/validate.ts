@@ -147,6 +147,9 @@ export function validateReport(value: unknown): RecommendationReport {
     const isLocalFastMossVideo = typeof item.url === "string" && LOCAL_FASTMOSS_VIDEO.test(item.url);
     if (isLocalFastMossVideo) {
       if (item.type !== "video") throw new Error(`素材${index + 1}本地 FastMoss 素材必须是视频`);
+      const expectedUrl = `/media/fastmoss-videos/${value.date}/${value.slug}.mp4`;
+      if (item.url !== expectedUrl) throw new Error(`素材${index + 1}本地 FastMoss 视频与当前报告不匹配`);
+      if (item.sourceUrl === undefined) throw new Error(`素材${index + 1}本地 FastMoss 视频缺少来源链接`);
     } else {
       requireHttps(item.url, `素材${index + 1}链接`);
     }

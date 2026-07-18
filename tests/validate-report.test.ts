@@ -25,8 +25,8 @@ describe("validateReport", () => {
     const report = makeReport({
       media: [{
         type: "video",
-        title: "Rechargeable PIR light",
-        url: "/media/fastmoss-videos/2026-07-17/rechargeable-pir-light.mp4",
+        title: "Mini thermal printer",
+        url: "/media/fastmoss-videos/2026-07-13/mini-thermal-printer.mp4",
         thumbnailUrl: "https://cdn.example.com/rechargeable-pir-light.jpg",
         sourceUrl: "https://www.fastmoss.com/zh/media-source/video/123456",
         author: "FastMoss creator",
@@ -43,6 +43,23 @@ describe("validateReport", () => {
     });
 
     expect(() => validateReport(report)).not.toThrow();
+  });
+
+  it.each([
+    ["missing source URL", "/media/fastmoss-videos/2026-07-13/mini-thermal-printer.mp4", undefined],
+    ["wrong report date", "/media/fastmoss-videos/2026-07-12/mini-thermal-printer.mp4", "https://www.fastmoss.com/zh/media-source/video/1"],
+    ["wrong product slug", "/media/fastmoss-videos/2026-07-13/other-product.mp4", "https://www.fastmoss.com/zh/media-source/video/1"],
+  ])("rejects a local FastMoss video with %s", (_case, url, sourceUrl) => {
+    const report = makeReport({
+      media: [{
+        type: "video",
+        title: "Unbound local video",
+        url,
+        ...(sourceUrl ? { sourceUrl } : {}),
+      }],
+    });
+
+    expect(() => validateReport(report)).toThrow(/FastMoss/);
   });
 
   it.each([

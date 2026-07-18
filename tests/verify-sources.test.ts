@@ -9,7 +9,7 @@ describe("source verification", () => {
   it("skips local media while collecting report source candidates", async () => {
     const root = await mkdtemp(join(tmpdir(), "source-verification-"));
     const reportsDir = join(root, "data", "recommendations");
-    const localVideoUrl = "/media/fastmoss-videos/2026-07-17/rechargeable-pir-light.mp4";
+    const localVideoUrl = "/media/fastmoss-videos/2026-07-13/mini-thermal-printer.mp4";
     const imageUrl = "https://cdn.example.com/rechargeable-pir-light.jpg";
     const report = makeReport({
       media: [
@@ -17,6 +17,7 @@ describe("source verification", () => {
           type: "video",
           title: "FastMoss video",
           url: localVideoUrl,
+          sourceUrl: "https://www.fastmoss.com/zh/media-source/video/reference",
           accessState: "available",
           direct: true,
           checkedAt: "2026-07-17T08:00:00.000Z",

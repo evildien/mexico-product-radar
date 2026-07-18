@@ -69,8 +69,8 @@ describe("import web research", () => {
     };
     pkg.candidates[0].report.media = [video, {
       ...video,
-      url: "/media/fastmoss-videos/2026-07-13/mini-thermal-printer-copy.mp4",
       sourceUrl: "https://www.fastmoss.com/zh/media-source/video/two",
+      sourceTitle: "FastMoss 视频详情",
     }];
 
     expect(() => validateWebResearchPackage(pkg)).toThrow("最多一条 FastMoss 视频");
