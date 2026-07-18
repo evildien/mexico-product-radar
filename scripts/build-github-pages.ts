@@ -22,6 +22,15 @@ function assertSafeOutput(root: string, outputDir: string): void {
   if (target === project || target === dirname(project) || target.length < 8) {
     throw new Error("拒绝清理不安全的静态站输出目录");
   }
+  const videoSource = resolve(root, "public/media/fastmoss-videos");
+  const targetFromVideoSource = relative(videoSource, target);
+  const videoSourceFromTarget = relative(target, videoSource);
+  if (
+    (!isAbsolute(targetFromVideoSource) && !targetFromVideoSource.startsWith(".."))
+    || (!isAbsolute(videoSourceFromTarget) && !videoSourceFromTarget.startsWith(".."))
+  ) {
+    throw new Error("静态站输出目录不得与 FastMoss 视频源目录重叠");
+  }
 }
 
 export async function copyFastMossVideos(root: string, outputDir: string): Promise<void> {

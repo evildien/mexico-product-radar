@@ -28,6 +28,42 @@ describe("GitHub Pages build", () => {
     await expect(copyFastMossVideos(root, output)).resolves.toBeUndefined();
   });
 
+  it("rejects the FastMoss video source as the build output without deleting videos", async () => {
+    const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
+    const source = join(root, "public/media/fastmoss-videos");
+    const video = join(source, "2026-07-18/test-video.mp4");
+    await mkdir(join(source, "2026-07-18"), { recursive: true });
+    await writeFile(video, "video-content");
+
+    await expect(buildGitHubPages(root, source, "/mexico-product-radar"))
+      .rejects.toThrow("静态站输出目录不得与 FastMoss 视频源目录重叠");
+    expect(await readFile(video, "utf8")).toBe("video-content");
+  });
+
+  it("rejects a build output inside the FastMoss video source without deleting videos", async () => {
+    const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
+    const source = join(root, "public/media/fastmoss-videos");
+    const video = join(source, "2026-07-18/test-video.mp4");
+    await mkdir(join(source, "2026-07-18"), { recursive: true });
+    await writeFile(video, "video-content");
+
+    await expect(buildGitHubPages(root, join(source, "build"), "/mexico-product-radar"))
+      .rejects.toThrow("静态站输出目录不得与 FastMoss 视频源目录重叠");
+    expect(await readFile(video, "utf8")).toBe("video-content");
+  });
+
+  it("rejects a build output containing the FastMoss video source without deleting videos", async () => {
+    const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
+    const source = join(root, "public/media/fastmoss-videos");
+    const video = join(source, "2026-07-18/test-video.mp4");
+    await mkdir(join(source, "2026-07-18"), { recursive: true });
+    await writeFile(video, "video-content");
+
+    await expect(buildGitHubPages(root, join(root, "public/media"), "/mexico-product-radar"))
+      .rejects.toThrow("静态站输出目录不得与 FastMoss 视频源目录重叠");
+    expect(await readFile(video, "utf8")).toBe("video-content");
+  });
+
   it("includes local FastMoss videos in the static build output", async () => {
     const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
     const output = await mkdtemp(join(tmpdir(), "mx-radar-pages-"));
