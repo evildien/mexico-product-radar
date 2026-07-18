@@ -511,6 +511,36 @@ describe("FastMoss candidate validation", () => {
     expect(clicks).toBe(1);
   });
 
+  it("waits when any password input is visible even if the first one is hidden", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    let tick: (() => void) | undefined;
+    let clicks = 0;
+    const hiddenPassword = { getClientRects: () => [] };
+    const visiblePassword = { getClientRects: () => [{}] };
+    const loginEntry = {
+      textContent: "登录/注册",
+      getClientRects: () => [{}],
+      click: () => { clicks += 1; },
+    };
+    runInNewContext(source, {
+      window: {},
+      document: {
+        body: { innerText: "您当前是游客身份" },
+        querySelector: (selector: string) => selector === "input[type='password']" ? hiddenPassword : null,
+        querySelectorAll: (selector: string) => {
+          if (selector === "input[type='password']") return [hiddenPassword, visiblePassword];
+          if (selector === "div, span") return [loginEntry];
+          return [];
+        },
+      },
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => {},
+    });
+
+    tick?.();
+    expect(clicks).toBe(0);
+  });
+
   it("ignores hidden login entries but still clicks a visible entry", async () => {
     const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
     const runEntry = (visible: boolean) => {

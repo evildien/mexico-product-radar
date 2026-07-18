@@ -29,9 +29,13 @@
       stop();
       return;
     }
-    const passwordInput = document.querySelector("input[type='password']");
-    const passwordVisible = passwordInput
-      && (typeof passwordInput.getClientRects !== "function" || passwordInput.getClientRects().length > 0);
+    const passwordInputs = Array.from(document.querySelectorAll("input[type='password']"));
+    if (passwordInputs.length === 0) {
+      const passwordInput = document.querySelector("input[type='password']");
+      if (passwordInput) passwordInputs.push(passwordInput);
+    }
+    const passwordVisible = passwordInputs.some((passwordInput) =>
+      typeof passwordInput.getClientRects !== "function" || passwordInput.getClientRects().length > 0);
     if (passwordVisible) {
       stableLoggedInTicks = 0;
       return;
