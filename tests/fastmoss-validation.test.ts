@@ -249,7 +249,7 @@ describe("FastMoss candidate validation", () => {
     expect(source).toContain('if (!browserBootstrapped || args[0] === "auth")');
   });
 
-  it("opens button, phone tab, and password login in order before stopping stably", async () => {
+  it("always selects the phone tab before password login, including a reopened dialog", async () => {
     const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
     const clicks: string[] = [];
     let phase = 0;
@@ -268,8 +268,8 @@ describe("FastMoss candidate validation", () => {
       },
       querySelectorAll: (selector: string) => {
         if (selector === "button" && phase === 0) return [node("登录", 1)];
-        if (selector === "[role='tab']" && phase === 1) return [node("手机号登录/注册", 2)];
-        if (selector === "span" && phase === 2) return [node("密码登录", 3)];
+        if (selector === "[role='tab']" && (phase === 1 || phase === 2)) return [node("手机号登录/注册", 2)];
+        if (selector === "span" && (phase === 1 || phase === 2)) return [node("密码登录", 3)];
         if (selector === "div, span" && phase === 0) return [{ textContent: "登录/注册" }];
         return [];
       },
@@ -283,15 +283,50 @@ describe("FastMoss candidate validation", () => {
     });
     tick?.();
     tick?.();
+    expect(clicks).toEqual(["登录", "手机号登录/注册"]);
     tick?.();
     tick?.();
     expect(clicks).toEqual(["登录", "手机号登录/注册", "密码登录"]);
 
-    phase = 4;
-    document.body.innerText = "";
-    for (let count = 0; count < 3; count += 1) tick?.();
+    phase = 0;
+    tick?.();
+    tick?.();
+    tick?.();
+    expect(clicks).toEqual([
+      "登录", "手机号登录/注册", "密码登录",
+      "登录", "手机号登录/注册", "密码登录",
+    ]);
     expect(cleared).toBe(false);
-    for (let count = 0; count < 10; count += 1) tick?.();
+  });
+
+  it("requires eight truly consecutive stable ticks before stopping", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    let passwordVisible = false;
+    let tick: (() => void) | undefined;
+    let cleared = false;
+    const document = {
+      body: { innerText: "" },
+      querySelector: (selector: string) => {
+        if (selector === "input[type='password']") return passwordVisible ? {} : null;
+        if (selector === "input.ant-input[role='combobox']") return {};
+        return null;
+      },
+      querySelectorAll: () => [],
+    };
+
+    runInNewContext(source, {
+      window: {},
+      document,
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => { cleared = true; },
+    });
+    for (let count = 0; count < 7; count += 1) tick?.();
+    passwordVisible = true;
+    tick?.();
+    passwordVisible = false;
+    tick?.();
+    expect(cleared).toBe(false);
+    for (let count = 0; count < 7; count += 1) tick?.();
     expect(cleared).toBe(true);
   });
 

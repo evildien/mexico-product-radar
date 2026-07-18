@@ -12,8 +12,12 @@
   };
 
   let stableLoggedInTicks = 0;
+  let phoneLoginSelected = false;
   const timer = setInterval(() => {
-    if (document.querySelector("input[type='password']")) return;
+    if (document.querySelector("input[type='password']")) {
+      stableLoggedInTicks = 0;
+      return;
+    }
 
     const searchVisible = document.querySelector("input.ant-input[role='combobox']");
     const guestVisible = (document.body.innerText || "").includes("\u60a8\u5f53\u524d\u662f\u6e38\u5ba2\u8eab\u4efd");
@@ -22,27 +26,50 @@
     const phoneTab = exactText("[role='tab']", "\u624b\u673a\u53f7\u767b\u5f55/\u6ce8\u518c");
     const passwordLogin = exactText("span", "\u5bc6\u7801\u767b\u5f55");
     const loginButton = exactText("button", "\u767b\u5f55");
-    const loginUiVisible = guestVisible || loginEntryVisible || phoneTab || passwordLogin || loginButton;
+    const noticeButton = exactText("button", "\u660e\u767d\u4e86");
 
-    if (searchVisible && !loginUiVisible) {
+    if (noticeButton) {
+      stableLoggedInTicks = 0;
+      noticeButton.click();
+      return;
+    }
+    if (!phoneTab && !passwordLogin && loginButton) {
+      stableLoggedInTicks = 0;
+      phoneLoginSelected = false;
+      loginButton.click();
+      return;
+    }
+    if (phoneTab && !phoneLoginSelected) {
+      stableLoggedInTicks = 0;
+      phoneLoginSelected = true;
+      phoneTab.click();
+      return;
+    }
+    if (phoneLoginSelected && passwordLogin) {
+      stableLoggedInTicks = 0;
+      passwordLogin.click();
+      return;
+    }
+    if (!phoneTab && !passwordLogin && loginEntryVisible) {
+      stableLoggedInTicks = 0;
+      phoneLoginSelected = false;
+      clickExactText("div, span", "\u767b\u5f55/\u6ce8\u518c");
+      return;
+    }
+    if (guestVisible || phoneTab || passwordLogin || loginButton) {
+      stableLoggedInTicks = 0;
+      return;
+    }
+    if (phoneLoginSelected) {
+      stableLoggedInTicks = 0;
+      phoneLoginSelected = false;
+      return;
+    }
+    if (searchVisible) {
       stableLoggedInTicks += 1;
       if (stableLoggedInTicks >= 8) clearInterval(timer);
       return;
     }
     stableLoggedInTicks = 0;
-    clickExactText("button", "\u660e\u767d\u4e86");
-    if (!phoneTab && !passwordLogin && loginButton) {
-      loginButton.click();
-      return;
-    }
-    if (passwordLogin) {
-      passwordLogin.click();
-      return;
-    }
-    if (phoneTab) {
-      phoneTab.click();
-      return;
-    }
-    clickExactText("div, span", "\u767b\u5f55/\u6ce8\u518c");
   }, 250);
 })();
