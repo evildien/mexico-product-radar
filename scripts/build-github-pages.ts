@@ -1,4 +1,5 @@
-import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { STATIC_REPORTS } from "../app/lib/recommendations/static-data";
@@ -23,6 +24,13 @@ function assertSafeOutput(root: string, outputDir: string): void {
   }
 }
 
+export async function copyFastMossVideos(root: string, outputDir: string): Promise<void> {
+  const source = resolve(root, "public/media/fastmoss-videos");
+  if (existsSync(source)) {
+    await cp(source, resolve(outputDir, "media/fastmoss-videos"), { recursive: true });
+  }
+}
+
 export async function buildGitHubPages(
   root: string,
   outputDir: string,
@@ -37,6 +45,7 @@ export async function buildGitHubPages(
   await writeFile(resolve(outputDir, "assets/styles.css"), css, "utf8");
   await copyFile(resolve(root, "public/github-pages.js"), resolve(outputDir, "assets/site.js"));
   await writeFile(resolve(outputDir, ".nojekyll"), "", "utf8");
+  await copyFastMossVideos(root, outputDir);
 
   const options = { basePath };
   const files = [".nojekyll", "assets/styles.css", "assets/site.js"];

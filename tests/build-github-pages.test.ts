@@ -1,12 +1,47 @@
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildGitHubPages } from "../scripts/build-github-pages";
+import { buildGitHubPages, copyFastMossVideos } from "../scripts/build-github-pages";
 import { STATIC_FASTMOSS_REPORTS } from "../app/lib/fastmoss/history-data";
 import { STATIC_PLATFORM_DECISION_BATCH } from "../app/lib/platform-decisions/static-data";
 
 describe("GitHub Pages build", () => {
+  it("copies nested local FastMoss videos and sidecars", async () => {
+    const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
+    const output = await mkdtemp(join(tmpdir(), "mx-radar-pages-"));
+    const source = join(root, "public/media/fastmoss-videos/2026-07-18");
+    await mkdir(source, { recursive: true });
+    await writeFile(join(source, "test-video.mp4"), "video-content");
+    await writeFile(join(source, "test-video.source.json"), '{"source":"FastMoss"}');
+
+    await copyFastMossVideos(root, output);
+
+    expect(await readFile(join(output, "media/fastmoss-videos/2026-07-18/test-video.mp4"), "utf8")).toBe("video-content");
+    expect(await readFile(join(output, "media/fastmoss-videos/2026-07-18/test-video.source.json"), "utf8")).toBe('{"source":"FastMoss"}');
+  });
+
+  it("returns safely when the local FastMoss video directory does not exist", async () => {
+    const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
+    const output = await mkdtemp(join(tmpdir(), "mx-radar-pages-"));
+
+    await expect(copyFastMossVideos(root, output)).resolves.toBeUndefined();
+  });
+
+  it("includes local FastMoss videos in the static build output", async () => {
+    const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
+    const output = await mkdtemp(join(tmpdir(), "mx-radar-pages-"));
+    await mkdir(join(root, "app"), { recursive: true });
+    await mkdir(join(root, "public/media/fastmoss-videos/2026-07-18"), { recursive: true });
+    await writeFile(join(root, "app/globals.css"), "body {}", "utf8");
+    await writeFile(join(root, "public/github-pages.js"), "", "utf8");
+    await writeFile(join(root, "public/media/fastmoss-videos/2026-07-18/test-video.mp4"), "video-content");
+
+    await buildGitHubPages(root, output, "/mexico-product-radar");
+
+    expect(await readFile(join(output, "media/fastmoss-videos/2026-07-18/test-video.mp4"), "utf8")).toBe("video-content");
+  });
+
   it("writes the home, archive, trends, detail, assets, and 404 pages", async () => {
     const output = await mkdtemp(join(tmpdir(), "mx-radar-pages-"));
     const files = await buildGitHubPages(process.cwd(), output, "/mexico-product-radar");

@@ -48,3 +48,6 @@ next-env.d.ts
 /outputs/
 /work/
 /.codegraph/
+
+public/media/fastmoss-videos/*
+!public/media/fastmoss-videos/.gitkeep
