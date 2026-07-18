@@ -4,6 +4,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { mergeFastMossVideo } from "./fastmoss-video";
+import { collectFastMossReferenceVideo, type FastMossBrowserRunner } from "./fastmoss-video-browser";
 import { titleMatchesFastMossProfile, validateWebResearchPackage, type FastMossMatchProfile, type WebResearchCandidate } from "./import-web-research";
 
 export interface RawFastMossRow {
@@ -128,14 +130,12 @@ function runBrowser(args: string[], input?: string): Promise<string> {
     const timer = setTimeout(() => {
       child.kill();
       finish(new Error(`FastMoss 浏览器命令超时：${args[0]}`));
-    }, 45_000);
+    }, args[0] === "download" ? 120_000 : 45_000);
     child.on("error", (error) => finish(error));
     child.on("exit", (code) => finish(code === 0 ? undefined : new Error(stderr.trim() || stdout.trim() || `FastMoss 浏览器命令失败：${args[0]}`)));
     child.stdin.end(input);
   });
 }
-
-export type FastMossBrowserRunner = (args: string[], input?: string) => string | Promise<string>;
 
 async function searchPageReady(run: FastMossBrowserRunner): Promise<boolean> {
   await run(["open", "https://www.fastmoss.com/zh/e-commerce/search"]);
@@ -217,7 +217,22 @@ export async function validateFastMossCandidate(candidate: WebResearchCandidate)
   };
 }
 
-export async function validateFastMossPackage(root: string, inputFile: string, replace = false): Promise<string> {
+export interface FastMossPackageDependencies {
+  validateCandidate: typeof validateFastMossCandidate;
+  collectVideo: typeof collectFastMossReferenceVideo;
+}
+
+export const defaultDependencies: FastMossPackageDependencies = {
+  validateCandidate: validateFastMossCandidate,
+  collectVideo: collectFastMossReferenceVideo,
+};
+
+export async function validateFastMossPackage(
+  root: string,
+  inputFile: string,
+  replace = false,
+  dependencies: FastMossPackageDependencies = defaultDependencies,
+): Promise<string> {
   const inputPath = isAbsolute(inputFile) ? inputFile : resolve(root, inputFile);
   const pkg = validateWebResearchPackage(JSON.parse(await readFile(inputPath, "utf8")));
   const date = pkg.candidates[0].report.date;
@@ -225,9 +240,24 @@ export async function validateFastMossPackage(root: string, inputFile: string, r
   if (!replace && existsSync(outputPath)) throw new Error(`FastMoss 验证文件已存在，未覆盖：${relative(root, outputPath)}；如需替换请使用 --replace`);
 
   const candidates = [];
-  for (const candidate of pkg.candidates) candidates.push(await validateFastMossCandidate(candidate));
+  for (const candidate of pkg.candidates) {
+    const validated = await dependencies.validateCandidate(candidate);
+    const video = await dependencies.collectVideo({
+      root,
+      date: validated.report.date,
+      slug: validated.slug,
+      productMatches: validated.fastMossValidation.matches,
+      checkedAt: validated.fastMossValidation.checkedAt,
+      run: runBrowser,
+    });
+    candidates.push(video === null ? validated : {
+      ...validated,
+      report: { ...validated.report, media: mergeFastMossVideo(validated.report.media, video) },
+    });
+  }
+  const validatedPackage = validateWebResearchPackage({ candidates });
   await mkdir(dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, `${JSON.stringify({ candidates }, null, 2)}\n`, "utf8");
+  await writeFile(outputPath, `${JSON.stringify({ candidates: validatedPackage.candidates }, null, 2)}\n`, "utf8");
   return outputPath;
 }
 

@@ -1,8 +1,17 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { assessFastMossMatches, ensureFastMossSearchPage, filterFastMossMatches, parseFastMossRow, validateFastMossPackage } from "../scripts/validate-fastmoss";
+import {
+  assessFastMossMatches,
+  defaultDependencies,
+  ensureFastMossSearchPage,
+  filterFastMossMatches,
+  parseFastMossRow,
+  validateFastMossCandidate,
+  validateFastMossPackage,
+} from "../scripts/validate-fastmoss";
+import { collectFastMossReferenceVideo } from "../scripts/fastmoss-video-browser";
 import { makeReport } from "./fixtures/report";
 
 const roots: string[] = [];
@@ -26,6 +35,96 @@ const row = {
 };
 
 describe("FastMoss candidate validation", () => {
+  it("uses the real validation and video collection functions by default", () => {
+    expect(defaultDependencies).toEqual({
+      validateCandidate: validateFastMossCandidate,
+      collectVideo: collectFastMossReferenceVideo,
+    });
+  });
+
+  it("attaches one complete FastMoss video after validating a candidate", async () => {
+    const root = await mkdtemp(join(tmpdir(), "fastmoss-validation-"));
+    roots.push(root);
+    const input = join(root, "input.json");
+    const candidate = {
+      slug: "mini-thermal-printer",
+      report: makeReport(),
+      collectedBy: "codex-web" as const,
+      fastMossMatch: {
+        query: "impresora termica portatil",
+        requiredTitleGroups: [["impresora"], ["termica", "thermal"]],
+        excludedTitleTerms: ["papel"],
+      },
+    };
+    const match = {
+      title: "Mini impresora termica portatil",
+      productUrl: "https://www.fastmoss.com/zh/e-commerce/detail/1735529017550472848",
+      storeName: "Top Finds",
+      storeUrl: "https://www.fastmoss.com/zh/shop-marketing/detail/7494467968709133968",
+      priceMxn: 278,
+      rating: 4.8,
+      creatorOrderRate: 12,
+      sales7d: 52,
+      gmv7dMxn: 14_456,
+      totalSales: 227,
+      totalGmvMxn: 63_106,
+      relatedCreators: 16,
+    };
+    const checkedAt = "2026-07-18T10:00:00.000Z";
+    const video = {
+      type: "video" as const,
+      title: "FastMoss 最佳参考视频",
+      url: "/media/fastmoss-videos/2026-07-13/mini-thermal-printer.mp4",
+      thumbnailUrl: "https://cdn.example.com/reference.jpg",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/reference",
+      author: "@reference",
+      durationSeconds: 18,
+      plays: 12_345,
+      sales: 52,
+      salesAmountMxn: 14_456,
+      publishedAt: "2026-07-17",
+      note: "按带货销量优先、播放量辅助自动选择",
+      accessState: "available" as const,
+      direct: true,
+      checkedAt,
+      sourceTitle: "FastMoss",
+    };
+    await writeFile(input, JSON.stringify({ candidates: [candidate] }), "utf8");
+
+    const output = await validateFastMossPackage(root, input, false, {
+      validateCandidate: async (value) => ({
+        ...value,
+        fastMossValidation: {
+          source: "fastmoss",
+          market: "MX",
+          query: value.fastMossMatch.query,
+          checkedAt,
+          sourceUrl: "https://www.fastmoss.com/zh/e-commerce/search",
+          verdict: "watch",
+          reason: "固定验证结果",
+          sales7dTotal: 52,
+          topSales7d: 52,
+          matches: [match],
+        },
+      }),
+      collectVideo: async (options) => {
+        expect(options).toEqual({
+          root,
+          date: "2026-07-13",
+          slug: "mini-thermal-printer",
+          productMatches: [match],
+          checkedAt,
+          run: expect.any(Function),
+        });
+        return video;
+      },
+    });
+
+    const saved = JSON.parse(await readFile(output, "utf8"));
+    expect(saved.candidates[0].report.media).toEqual([candidate.report.media[0], video]);
+    expect(saved.candidates[0].report.media.filter((item: typeof video) => item.type === "video" && item.sourceTitle === "FastMoss")).toHaveLength(1);
+  });
+
   it("keeps a valid saved session without requesting credentials", async () => {
     const calls: string[][] = [];
     await ensureFastMossSearchPage((args, input) => {

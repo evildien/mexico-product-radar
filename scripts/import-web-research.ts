@@ -129,6 +129,9 @@ export function validateWebResearchPackage(value: unknown): WebResearchPackage {
 
     const fastMossMatch = validateFastMossMatchProfile(candidate.fastMossMatch, `候选${index + 1}`);
     const report = validateReport(candidate.report);
+    if (report.media.filter((item) => item.type === "video" && item.sourceTitle === "FastMoss").length > 1) {
+      throw new Error(`候选${index + 1}每个商品最多一条 FastMoss 视频`);
+    }
     if (report.slug !== candidate.slug) throw new Error(`候选${index + 1}的 slug 与 report.slug 不一致`);
     validateElectricChipScope(report, `候选${index + 1}`);
     const sources = [...report.sources, ...report.trend.evidence];

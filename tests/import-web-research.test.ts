@@ -55,6 +55,27 @@ describe("import web research", () => {
     expect(result.candidates[0].fastMossValidation).toMatchObject({ source: "fastmoss", verdict: "watch", sales7dTotal: 93 });
   });
 
+  it("rejects more than one FastMoss video for a product", () => {
+    const pkg = validPackage();
+    const video = {
+      type: "video" as const,
+      title: "FastMoss 参考视频",
+      url: "/media/fastmoss-videos/2026-07-13/mini-thermal-printer.mp4",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/one",
+      accessState: "available" as const,
+      direct: true,
+      checkedAt: "2026-07-18T10:00:00.000Z",
+      sourceTitle: "FastMoss",
+    };
+    pkg.candidates[0].report.media = [video, {
+      ...video,
+      url: "/media/fastmoss-videos/2026-07-13/mini-thermal-printer-copy.mp4",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/two",
+    }];
+
+    expect(() => validateWebResearchPackage(pkg)).toThrow("最多一条 FastMoss 视频");
+  });
+
   it("rejects malformed FastMoss product rows", () => {
     const pkg = validPackage();
     Object.assign(pkg.candidates[0], {
