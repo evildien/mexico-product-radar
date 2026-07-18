@@ -100,11 +100,13 @@ function browserCommand(): string {
 }
 
 let browserBootstrapped = false;
+const fastMossLoggedOutScript = `(document.body.innerText || "").includes("您当前是游客身份")
+  || Array.from(document.querySelectorAll("div, span")).some((element) => element.textContent?.trim() === "登录/注册")`;
 
 function runBrowser(args: string[], input?: string): Promise<string> {
   const loginBootstrapPath = resolve(dirname(fileURLToPath(import.meta.url)), "fastmoss-login-bootstrap.js");
   const launchArgs = ["--session", "fastmoss-validation", "--headed"];
-  if (!browserBootstrapped) launchArgs.push("--init-script", loginBootstrapPath);
+  if (!browserBootstrapped || args[0] === "auth") launchArgs.push("--init-script", loginBootstrapPath);
   const browserArgs = [...launchArgs, ...args];
   return new Promise((resolveResult, reject) => {
     const child = spawn(browserCommand(), browserArgs, { windowsHide: true });
@@ -143,7 +145,7 @@ async function searchPageReady(run: FastMossBrowserRunner): Promise<boolean> {
   await run(["press", "Escape"]);
   await run(["wait", "300"]);
   const searchVisible = await run(["eval", "--stdin"], `!!document.querySelector("input.ant-input[role='combobox']")`) === "true";
-  const loggedOut = await run(["eval", "--stdin"], `Array.from(document.querySelectorAll("[onclick]")).some((element) => element.textContent?.trim() === "登录/注册")`) === "true";
+  const loggedOut = await run(["eval", "--stdin"], fastMossLoggedOutScript) === "true";
   return searchVisible && !loggedOut;
 }
 
@@ -154,7 +156,7 @@ export async function ensureFastMossSearchPage(run: FastMossBrowserRunner = runB
 
   const currentUrl = await run(["get", "url"]);
   const loginVisible = await run(["eval", "--stdin"], `!!document.querySelector("input[type='password']")`) === "true";
-  const loginEntryVisible = await run(["eval", "--stdin"], `Array.from(document.querySelectorAll("[onclick]")).some((element) => element.textContent?.trim() === "登录/注册")`) === "true";
+  const loginEntryVisible = await run(["eval", "--stdin"], fastMossLoggedOutScript) === "true";
   if (!loginVisible && !loginEntryVisible && !/(?:login|sign-in|signin|auth)/i.test(currentUrl)) {
     throw new Error("FastMoss 搜索页结构已变化，已停止自动登录和数据写入。");
   }

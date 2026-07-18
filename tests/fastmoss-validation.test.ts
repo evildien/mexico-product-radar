@@ -1,6 +1,7 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   assessFastMossMatches,
@@ -16,6 +17,12 @@ import { makeReport } from "./fixtures/report";
 
 const roots: string[] = [];
 afterEach(async () => { await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true }))); });
+
+function isLoggedOutProbe(input?: string): boolean {
+  return Boolean(input?.includes("document.body.innerText")
+    && input.includes('querySelectorAll("div, span")')
+    && input.includes("登录/注册"));
+}
 
 const row = {
   cells: [
@@ -175,7 +182,9 @@ describe("FastMoss candidate validation", () => {
     const calls: string[][] = [];
     await ensureFastMossSearchPage((args, input) => {
       calls.push(args);
-      if (args[0] === "eval") return input?.includes("登录/注册") ? "false" : "true";
+      if (args[0] === "eval" && input?.includes("role='combobox'")) return "true";
+      if (args[0] === "eval" && isLoggedOutProbe(input)) return "false";
+      if (args[0] === "eval") return "false";
       return "";
     });
 
@@ -189,7 +198,7 @@ describe("FastMoss candidate validation", () => {
       calls.push(args);
       if (args[0] === "auth" && args[1] === "login") { loggedIn = true; return ""; }
       if (args[0] === "eval" && input?.includes("role='combobox'")) return String(loggedIn);
-      if (args[0] === "eval" && input?.includes("登录/注册")) return String(!loggedIn);
+      if (args[0] === "eval" && isLoggedOutProbe(input)) return String(!loggedIn);
       if (args[0] === "eval") return "true";
       if (args[0] === "get") return "https://www.fastmoss.com/zh/e-commerce/search";
       return "";
@@ -210,7 +219,7 @@ describe("FastMoss candidate validation", () => {
       calls.push(args);
       if (args[0] === "auth") { loggedIn = true; return ""; }
       if (args[0] === "eval" && input?.includes("role='combobox'")) return "true";
-      if (args[0] === "eval" && input?.includes("登录/注册")) return String(!loggedIn);
+      if (args[0] === "eval" && isLoggedOutProbe(input)) return String(!loggedIn);
       if (args[0] === "eval") return "false";
       if (args[0] === "get") return "https://www.fastmoss.com/zh/e-commerce/search";
       return "";
@@ -226,11 +235,64 @@ describe("FastMoss candidate validation", () => {
 
   it("explains the one-time setup when no secure credential profile exists", async () => {
     await expect(ensureFastMossSearchPage((args, input) => {
-      if (args[0] === "eval") return input?.includes("role='combobox'") ? "false" : "true";
+      if (args[0] === "eval" && input?.includes("role='combobox'")) return "false";
+      if (args[0] === "eval" && isLoggedOutProbe(input)) return "true";
+      if (args[0] === "eval") return "false";
       if (args[0] === "get") return "https://www.fastmoss.com/zh/login";
       if (args[0] === "auth") throw new Error("profile not found");
       return "";
     })).rejects.toThrow("fastmoss:setup-auth");
+  });
+
+  it("reruns the login bootstrap when auth reloads its saved URL", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/validate-fastmoss.ts"), "utf8");
+    expect(source).toContain('if (!browserBootstrapped || args[0] === "auth")');
+  });
+
+  it("opens button, phone tab, and password login in order before stopping stably", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    const clicks: string[] = [];
+    let phase = 0;
+    let tick: (() => void) | undefined;
+    let cleared = false;
+    const node = (label: string, next: number) => ({
+      textContent: label,
+      click: () => { clicks.push(label); phase = next; },
+    });
+    const document = {
+      body: { innerText: "您当前是游客身份，登录/注册后可继续进行搜索" },
+      querySelector: (selector: string) => {
+        if (selector === "input[type='password']") return phase === 3 ? {} : null;
+        if (selector === "input.ant-input[role='combobox']") return {};
+        return null;
+      },
+      querySelectorAll: (selector: string) => {
+        if (selector === "button" && phase === 0) return [node("登录", 1)];
+        if (selector === "[role='tab']" && phase === 1) return [node("手机号登录/注册", 2)];
+        if (selector === "span" && phase === 2) return [node("密码登录", 3)];
+        if (selector === "div, span" && phase === 0) return [{ textContent: "登录/注册" }];
+        return [];
+      },
+    };
+
+    runInNewContext(source, {
+      window: {},
+      document,
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => { cleared = true; },
+    });
+    tick?.();
+    tick?.();
+    tick?.();
+    tick?.();
+    expect(clicks).toEqual(["登录", "手机号登录/注册", "密码登录"]);
+
+    phase = 4;
+    document.body.innerText = "";
+    for (let count = 0; count < 3; count += 1) tick?.();
+    expect(cleared).toBe(false);
+    for (let count = 0; count < 10; count += 1) tick?.();
+    expect(cleared).toBe(true);
   });
 
   it("does not overwrite an existing FastMoss validation without --replace", async () => {
