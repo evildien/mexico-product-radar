@@ -5,7 +5,7 @@
   }
 
   const exactText = (selector, label) => Array.from(document.querySelectorAll(selector))
-      .filter((candidate) => candidate.textContent?.trim() === label)
+      .filter((candidate) => candidate.textContent?.trim() === label && candidate.getClientRects().length > 0)
       .at(-1);
 
   const clickExactText = (selector, label) => {

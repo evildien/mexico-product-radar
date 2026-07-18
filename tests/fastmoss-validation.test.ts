@@ -298,6 +298,7 @@ describe("FastMoss candidate validation", () => {
     let cleared = false;
     const node = (label: string, next: number) => ({
       textContent: label,
+      getClientRects: () => [{}],
       click: () => { clicks.push(label); phase = next; },
     });
     const document = {
@@ -421,6 +422,67 @@ describe("FastMoss candidate validation", () => {
 
     expect(runStuck(true, false)).toBe(true);
     expect(runStuck(false, true)).toBe(true);
+  });
+
+  it("ignores hidden login, phone, and password controls", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    const clicks: string[] = [];
+    let phase = 0;
+    let tick: (() => void) | undefined;
+    const node = (label: string, id: string, visible: boolean, next: number) => ({
+      textContent: label,
+      getClientRects: () => visible ? [{}] : [],
+      click: () => { clicks.push(id); phase = next; },
+    });
+    runInNewContext(source, {
+      window: {},
+      document: {
+        body: { innerText: "您当前是游客身份" },
+        querySelector: (selector: string) => selector === "input[type='password']" && phase === 3 ? {} : null,
+        querySelectorAll: (selector: string) => {
+          if (selector === "button" && phase === 0) return [
+            node("登录", "visible-login", true, 1),
+            node("登录", "hidden-login", false, 1),
+          ];
+          if (selector === "[role='tab']" && (phase === 1 || phase === 2)) return [
+            node("手机号登录/注册", "visible-phone", true, 2),
+            node("手机号登录/注册", "hidden-phone", false, 2),
+          ];
+          if (selector === "span" && (phase === 1 || phase === 2)) return [
+            node("密码登录", "visible-password", true, 3),
+            node("密码登录", "hidden-password", false, 3),
+          ];
+          return [];
+        },
+      },
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => {},
+    });
+    tick?.();
+    tick?.();
+    tick?.();
+    expect(clicks).toEqual(["visible-login", "visible-phone", "visible-password"]);
+
+    let hiddenClicks = 0;
+    let stableTick: (() => void) | undefined;
+    let cleared = false;
+    runInNewContext(source, {
+      window: {},
+      document: {
+        body: { innerText: "" },
+        querySelector: (selector: string) => selector === "input.ant-input[role='combobox']" ? {} : null,
+        querySelectorAll: (selector: string) => selector === "button" ? [{
+          textContent: "登录",
+          getClientRects: () => [],
+          click: () => { hiddenClicks += 1; },
+        }] : [],
+      },
+      setInterval: (callback: () => void) => { stableTick = callback; return 1; },
+      clearInterval: () => { cleared = true; },
+    });
+    for (let count = 0; count < 8; count += 1) stableTick?.();
+    expect(hiddenClicks).toBe(0);
+    expect(cleared).toBe(true);
   });
 
   it("does not overwrite an existing FastMoss validation without --replace", async () => {
