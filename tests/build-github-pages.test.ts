@@ -1,6 +1,6 @@
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGitHubPages, copyFastMossVideos } from "../scripts/build-github-pages";
 import { STATIC_FASTMOSS_REPORTS } from "../app/lib/fastmoss/history-data";
@@ -50,6 +50,19 @@ describe("GitHub Pages build", () => {
     await expect(buildGitHubPages(root, join(source, "build"), "/mexico-product-radar"))
       .rejects.toThrow("静态站输出目录不得与 FastMoss 视频源目录重叠");
     expect(await readFile(video, "utf8")).toBe("video-content");
+  });
+
+  it("rejects a two-dot-prefixed build directory inside the FastMoss video source without deleting files", async () => {
+    const root = await mkdtemp(join(tmpdir(), "mx-radar-root-"));
+    const source = join(root, "public/media/fastmoss-videos");
+    const output = resolve(source, "..build");
+    const existing = join(output, "existing.txt");
+    await mkdir(output, { recursive: true });
+    await writeFile(existing, "keep-content");
+
+    await expect(buildGitHubPages(root, output, "/mexico-product-radar"))
+      .rejects.toThrow("静态站输出目录不得与 FastMoss 视频源目录重叠");
+    expect(await readFile(existing, "utf8")).toBe("keep-content");
   });
 
   it("rejects a build output containing the FastMoss video source without deleting videos", async () => {

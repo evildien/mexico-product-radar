@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { STATIC_REPORTS } from "../app/lib/recommendations/static-data";
 import { STATIC_DAILY_BRIEFS } from "../app/lib/daily-briefs/static-data";
@@ -16,6 +16,11 @@ async function writePage(outputDir: string, path: string, content: string): Prom
   await writeFile(target, content, "utf8");
 }
 
+function isSameOrWithin(parent: string, child: string): boolean {
+  const path = relative(parent, child);
+  return path === "" || (path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path));
+}
+
 function assertSafeOutput(root: string, outputDir: string): void {
   const target = resolve(outputDir);
   const project = resolve(root);
@@ -23,12 +28,7 @@ function assertSafeOutput(root: string, outputDir: string): void {
     throw new Error("拒绝清理不安全的静态站输出目录");
   }
   const videoSource = resolve(root, "public/media/fastmoss-videos");
-  const targetFromVideoSource = relative(videoSource, target);
-  const videoSourceFromTarget = relative(target, videoSource);
-  if (
-    (!isAbsolute(targetFromVideoSource) && !targetFromVideoSource.startsWith(".."))
-    || (!isAbsolute(videoSourceFromTarget) && !videoSourceFromTarget.startsWith(".."))
-  ) {
+  if (isSameOrWithin(videoSource, target) || isSameOrWithin(target, videoSource)) {
     throw new Error("静态站输出目录不得与 FastMoss 视频源目录重叠");
   }
 }
