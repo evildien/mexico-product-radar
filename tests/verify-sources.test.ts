@@ -1,10 +1,54 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { checkSource, writeAuditFile } from "../scripts/verify-sources";
+import { checkSource, collectSourceCandidates, writeAuditFile } from "../scripts/verify-sources";
+import { makeReport } from "./fixtures/report";
 
 describe("source verification", () => {
+  it("skips local media while collecting report source candidates", async () => {
+    const root = await mkdtemp(join(tmpdir(), "source-verification-"));
+    const reportsDir = join(root, "data", "recommendations");
+    const localVideoUrl = "/media/fastmoss-videos/2026-07-17/rechargeable-pir-light.mp4";
+    const imageUrl = "https://cdn.example.com/rechargeable-pir-light.jpg";
+    const report = makeReport({
+      media: [
+        {
+          type: "video",
+          title: "FastMoss video",
+          url: localVideoUrl,
+          accessState: "available",
+          direct: true,
+          checkedAt: "2026-07-17T08:00:00.000Z",
+          sourceTitle: "FastMoss 视频详情",
+        },
+        {
+          type: "image",
+          title: "HTTPS image",
+          url: imageUrl,
+          accessState: "available",
+          direct: true,
+          checkedAt: "2026-07-17T08:00:00.000Z",
+          sourceTitle: "HTTPS image source",
+        },
+      ],
+    });
+
+    try {
+      await mkdir(reportsDir, { recursive: true });
+      await writeFile(join(reportsDir, "report.json"), JSON.stringify(report), "utf8");
+
+      const candidates = await collectSourceCandidates(root);
+      const urls = candidates.map((candidate) => candidate.url);
+
+      expect(urls).not.toContain(localVideoUrl);
+      expect(urls).toContain(imageUrl);
+      expect(urls).toContain(report.sources[0].url);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("marks a successful response as reachable", async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(new Response("ok", { status: 200 }));
     await expect(checkSource({ url: "https://example.com", accessState: "available" }, fetchMock)).resolves.toMatchObject({

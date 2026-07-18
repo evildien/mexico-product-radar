@@ -45,7 +45,9 @@ function addCandidate(candidates: Map<string, SourceCandidate>, source: SourceLi
 function collectReportSources(candidates: Map<string, SourceCandidate>, report: RecommendationReport): void {
   report.sources.forEach((source) => addCandidate(candidates, source));
   report.trend.evidence.forEach((source) => addCandidate(candidates, source));
-  report.media.forEach((media) => addCandidate(candidates, media));
+  report.media.forEach((media) => {
+    if (!media.url.startsWith("/")) addCandidate(candidates, media);
+  });
 }
 
 export async function collectSourceCandidates(root: string): Promise<SourceCandidate[]> {
