@@ -520,6 +520,44 @@ describe("FastMoss candidate validation", () => {
     expect(visible.result()).toEqual({ clicks: 1, cleared: false });
   });
 
+  it("dismisses a visible onboarding overlay before continuing login", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    const clicks: string[] = [];
+    let phase = 0;
+    let tick: (() => void) | undefined;
+    const node = (label: string, id: string, visible: boolean, next: number) => ({
+      textContent: label,
+      getClientRects: () => visible ? [{}] : [],
+      click: () => { clicks.push(id); phase = next; },
+    });
+    runInNewContext(source, {
+      window: {},
+      document: {
+        body: { innerText: "您当前是游客身份" },
+        querySelector: (selector: string) => selector === "input[type='password']" && phase === 4 ? {} : null,
+        querySelectorAll: (selector: string) => {
+          if (selector === "button, div, span" && phase === 0) return [
+            node("明白了", "visible-notice", true, 1),
+            node("明白了", "hidden-notice", false, 1),
+          ];
+          if (selector === "button" && (phase === 0 || phase === 1)) return [node("登录", "login", true, 2)];
+          if (selector === "[role='tab']" && phase === 2) return [node("手机号登录/注册", "phone", true, 3)];
+          if (selector === "span" && phase === 3) return [node("密码登录", "password", true, 4)];
+          return [];
+        },
+      },
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => {},
+    });
+
+    tick?.();
+    expect(clicks).toEqual(["visible-notice"]);
+    tick?.();
+    tick?.();
+    tick?.();
+    expect(clicks).toEqual(["visible-notice", "login", "phone", "password"]);
+  });
+
   it("does not overwrite an existing FastMoss validation without --replace", async () => {
     const root = await mkdtemp(join(tmpdir(), "fastmoss-validation-"));
     roots.push(root);

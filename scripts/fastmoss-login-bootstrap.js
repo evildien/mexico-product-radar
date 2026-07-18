@@ -40,7 +40,7 @@
     const phoneTab = exactText("[role='tab']", "\u624b\u673a\u53f7\u767b\u5f55/\u6ce8\u518c");
     const passwordLogin = exactText("span", "\u5bc6\u7801\u767b\u5f55");
     const loginButton = exactText("button", "\u767b\u5f55");
-    const noticeButton = exactText("button", "\u660e\u767d\u4e86");
+    const noticeButton = exactText("button, div, span", "\u660e\u767d\u4e86");
 
     if (noticeButton) {
       stableLoggedInTicks = 0;
