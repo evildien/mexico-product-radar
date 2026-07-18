@@ -94,15 +94,40 @@ function sourceCard(source: SourceLink): string {
   return `<a class="source-card source-card--${source.accessState ?? "legacy"}" href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer"><div><span class="source-badges"><b>${grade}</b><b>${status}</b><b>${escapeHtml(source.isEstimated ? "第三方估算" : source.grade === "A" ? "官方" : "参考/推断")}</b></span><strong>${escapeHtml(source.title)}</strong><span>${escapeHtml(source.note ?? "查看原始来源")}</span><small>${escapeHtml(source.publisher ?? "发布方未记录")} · 覆盖：${escapeHtml(supports)} · ${escapeHtml(source.geo ?? "地区未记录")}</small><small>最后核查：${escapeHtml(source.checkedAt ?? source.capturedAt)} ↗</small></div></a>`;
 }
 
-function mediaCard(item: MediaLink): string {
-  const usable = item.accessState === "available" && item.direct === true;
-  if (!usable) {
-    const label = item.type === "video" ? "当前暂无可验证视频" : "当前暂无可验证图片";
-    return `<div class="media-unavailable"><span class="media-icon">!</span><div><strong>${label}</strong><small>${escapeHtml(item.note ?? item.title)}</small></div></div>`;
+const LOCAL_FASTMOSS_VIDEO = /^\/media\/fastmoss-videos\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
+
+function isHttpsUrl(value: string | undefined): value is string {
+  if (!value) return false;
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
   }
-  const thumbnail = item.type === "image" && item.thumbnailUrl
+}
+
+function mediaCard(item: MediaLink, basePath: string): string {
+  const usable = item.accessState === "available" && item.direct === true;
+  if (item.type === "video" && usable && LOCAL_FASTMOSS_VIDEO.test(item.url)) {
+    const poster = item.thumbnailUrl ? ` poster="${escapeHtml(item.thumbnailUrl)}"` : "";
+    const author = item.author ? `<small>作者：${escapeHtml(item.author)}</small>` : "";
+    const duration = item.durationSeconds !== undefined ? `<small>时长：${escapeHtml(item.durationSeconds)} 秒</small>` : "";
+    const plays = item.plays !== undefined ? `<small>播放量：${escapeHtml(item.plays)}</small>` : "";
+    const sales = item.sales !== undefined ? `<small>带货销量：${escapeHtml(item.sales)}</small>` : "";
+    const note = item.note ? `<small>${escapeHtml(item.note)}</small>` : "";
+    const source = item.sourceUrl ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noreferrer">查看 FastMoss 来源</a>` : "";
+    return `<article class="media-video"><video controls preload="metadata" playsinline${poster}><source src="${escapeHtml(siteHref(basePath, item.url))}" type="video/mp4"></video><div class="media-video__body"><strong>${escapeHtml(item.title)}</strong>${author}${duration}${plays}${sales}${note}${source}</div></article>`;
+  }
+  if (!usable || item.type === "video") {
+    const label = item.type === "video" ? "当前暂无可验证视频" : "当前暂无可验证图片";
+    const sourceUrl = item.sourceUrl ?? item.url;
+    const showSource = item.type === "video" && isHttpsUrl(sourceUrl);
+    const thumbnail = showSource && item.thumbnailUrl ? `<img class="media-icon" src="${escapeHtml(item.thumbnailUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">` : `<span class="media-icon">!</span>`;
+    const source = showSource ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">${item.sourceUrl ? "查看 FastMoss 来源" : "查看视频来源"}</a>` : "";
+    return `<div class="media-unavailable">${thumbnail}<div class="media-video__body"><strong>${label}</strong><small>${escapeHtml(item.note ?? item.title)}</small>${source}</div></div>`;
+  }
+  const thumbnail = item.thumbnailUrl
     ? `<img src="${escapeHtml(item.thumbnailUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">`
-    : `<span class="media-icon">${item.type === "video" ? "▶" : "▧"}</span>`;
+    : `<span class="media-icon">▧</span>`;
   return `<a class="media-card" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${thumbnail}<div><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.note ?? "打开素材来源")}</small><small>${escapeHtml(item.sourceTitle ?? "来源未记录")} · 最后核查：${escapeHtml(item.checkedAt ?? "未记录")}</small></div><b>↗</b></a>`;
 }
 
@@ -236,7 +261,7 @@ export function renderTrends(reports: RecommendationReport[], options: StaticRen
 
 export function renderRecommendation(report: RecommendationReport, options: StaticRenderOptions): string {
   const evidence = report.trend.evidence.map((item) => `<a class="evidence" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer"><strong>${escapeHtml(item.signal)}</strong><small>${escapeHtml(item.title)} · ${escapeHtml(item.capturedAt)} ↗</small></a>`).join("");
-  const media = report.media.map(mediaCard).join("");
+  const media = report.media.map((item) => mediaCard(item, options.basePath)).join("");
   const sources = report.sources.map(sourceCard).join("");
   const body = `<main class="shell detail-shell"><a href="${siteHref(options.basePath, "/archive/")}" class="back-link">← 返回历史记录</a><div class="page-heading"><span class="eyebrow">${escapeHtml(report.date)} · ${escapeHtml(report.platforms.join(" / "))}</span><h1>${escapeHtml(report.product.zh)}</h1><p>${escapeHtml(report.product.es)} · ${escapeHtml(report.product.keywords.join(" · "))}</p></div>${evidenceSummary(report)}${monthlyRevenueCard(report)}<div class="detail-grid"><section class="panel"><h2>趋势证据</h2>${evidence}</section><section class="panel"><h2>带电带芯片依据</h2><dl><div><dt>电池</dt><dd>${escapeHtml(report.electronics.battery)}</dd></div><div><dt>充电</dt><dd>${escapeHtml(report.electronics.charging)}</dd></div><div><dt>芯片</dt><dd>${escapeHtml(report.electronics.chip)}</dd></div></dl></section><section class="panel"><h2>推荐理由</h2><ol>${report.reasons.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol></section><section class="panel"><h2>供应链与售价</h2><dl><div><dt>参考采购</dt><dd>${range("US$", report.supplyChain.purchaseUsdMin, report.supplyChain.purchaseUsdMax)}</dd></div><div><dt>建议零售</dt><dd>${range("MXN", report.supplyChain.retailMxnMin, report.supplyChain.retailMxnMax)}</dd></div></dl><p>${escapeHtml(report.supplyChain.logistics ?? "物流参数需向供应商复核")}</p></section><section class="panel panel--risk"><h2>主要风险</h2><ul>${report.risks.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></section><section class="panel panel--action"><h2>下一步</h2><p>${escapeHtml(report.nextAction)}</p></section></div><section class="detail-section"><div class="section-heading"><div><span class="eyebrow">MEDIA</span><h2>图片与视频</h2></div></div><div class="media-list">${media}</div></section><section class="detail-section"><div class="section-heading"><div><span class="eyebrow">SOURCES</span><h2>数据来源</h2></div></div><div class="source-list">${sources}</div></section></main>`;
   return shell(report.product.zh, body, options);

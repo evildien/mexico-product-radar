@@ -84,5 +84,39 @@ it("embeds verified image thumbnails and explains unavailable videos", () => {
   const html = renderRecommendation(report, { basePath: "/mexico-product-radar" });
   expect(html).toContain('<img src="https://example.com/product.jpg"');
   expect(html).toContain("当前暂无可验证视频");
-  expect(html).not.toContain('href="https://www.youtube.com/results?search_query=product"');
+  expect(html).toContain('href="https://www.youtube.com/results?search_query=product"');
+  expect(html).not.toContain("<video");
+});
+
+it("plays a local FastMoss video with the static base path and escaped context", () => {
+  const report = makeReport({
+    media: [{
+      type: "video",
+      title: "演示 <灯具>",
+      url: "/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4",
+      thumbnailUrl: "https://cdn.example.com/poster.jpg?size=1&crop=<portrait>",
+      sourceUrl: "https://www.fastmoss.com/zh/media-source/video/123?label=<source>&mode=\"full\"",
+      author: "达人 <A>",
+      durationSeconds: 18,
+      plays: 123456,
+      sales: 789,
+      note: "场景 <真实> & 可核验",
+      accessState: "available",
+      direct: true,
+    }],
+  });
+
+  const html = renderRecommendation(report, { basePath: "/mexico-product-radar" });
+  expect(html).toContain('<article class="media-video">');
+  expect(html).toContain('<video controls preload="metadata" playsinline poster="https://cdn.example.com/poster.jpg?size=1&amp;crop=&lt;portrait&gt;">');
+  expect(html).toContain('<source src="/mexico-product-radar/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4" type="video/mp4">');
+  expect(html).toContain("演示 &lt;灯具&gt;");
+  expect(html).toContain("达人 &lt;A&gt;");
+  expect(html).toContain("18 秒");
+  expect(html).toContain("播放量：123456");
+  expect(html).toContain("带货销量：789");
+  expect(html).toContain("场景 &lt;真实&gt; &amp; 可核验");
+  expect(html).toContain('href="https://www.fastmoss.com/zh/media-source/video/123?label=&lt;source&gt;&amp;mode=&quot;full&quot;"');
+  expect(html).toContain("查看 FastMoss 来源");
+  expect(html).not.toContain("autoplay");
 });
