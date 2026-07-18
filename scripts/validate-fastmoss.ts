@@ -100,8 +100,10 @@ function browserCommand(): string {
 }
 
 let browserBootstrapped = false;
-const fastMossLoggedOutScript = `(document.body.innerText || "").includes("您当前是游客身份")
-  || Array.from(document.querySelectorAll("div, span")).some((element) => element.textContent?.trim() === "登录/注册")`;
+const LOGIN_STATE_SCRIPT = `(document.body.innerText || "").includes("您当前是游客身份")
+  || Array.from(document.querySelectorAll("div, span")).some((element) =>
+    element.textContent?.trim() === "登录/注册" && element.getClientRects().length > 0)`;
+const CAPTCHA_SCRIPT = `!!document.querySelector("iframe[src*='captcha'], [class*='captcha'], [id*='captcha']")`;
 
 function runBrowser(args: string[], input?: string): Promise<string> {
   const loginBootstrapPath = resolve(dirname(fileURLToPath(import.meta.url)), "fastmoss-login-bootstrap.js");
@@ -145,8 +147,16 @@ async function searchPageReady(run: FastMossBrowserRunner): Promise<boolean> {
   await run(["press", "Escape"]);
   await run(["wait", "300"]);
   const searchVisible = await run(["eval", "--stdin"], `!!document.querySelector("input.ant-input[role='combobox']")`) === "true";
-  const loggedOut = await run(["eval", "--stdin"], fastMossLoggedOutScript) === "true";
+  const loggedOut = await run(["eval", "--stdin"], LOGIN_STATE_SCRIPT) === "true";
   return searchVisible && !loggedOut;
+}
+
+async function fastMossCaptchaVisible(run: FastMossBrowserRunner): Promise<boolean> {
+  try {
+    return await run(["eval", "--stdin"], CAPTCHA_SCRIPT) === "true";
+  } catch {
+    return false;
+  }
 }
 
 export async function ensureFastMossSearchPage(run: FastMossBrowserRunner = runBrowser): Promise<void> {
@@ -156,7 +166,7 @@ export async function ensureFastMossSearchPage(run: FastMossBrowserRunner = runB
 
   const currentUrl = await run(["get", "url"]);
   const loginVisible = await run(["eval", "--stdin"], `!!document.querySelector("input[type='password']")`) === "true";
-  const loginEntryVisible = await run(["eval", "--stdin"], fastMossLoggedOutScript) === "true";
+  const loginEntryVisible = await run(["eval", "--stdin"], LOGIN_STATE_SCRIPT) === "true";
   if (!loginVisible && !loginEntryVisible && !/(?:login|sign-in|signin|auth)/i.test(currentUrl)) {
     throw new Error("FastMoss 搜索页结构已变化，已停止自动登录和数据写入。");
   }
@@ -168,13 +178,22 @@ export async function ensureFastMossSearchPage(run: FastMossBrowserRunner = runB
       "--password-selector", "#password",
       "--submit-selector", ".ant-modal button.ant-btn-primary",
     ]);
-  } catch {
-    throw new Error("FastMoss 登录已失效且本机尚未配置安全凭据。请先运行 npm.cmd run fastmoss:setup-auth；不要把密码发到聊天或写入项目文件。");
+  } catch (error) {
+    if (await fastMossCaptchaVisible(run)) {
+      throw new Error("FastMoss 出现验证码，请在打开的浏览器中手动完成；系统不会绕过验证码。");
+    }
+    const message = error instanceof Error ? error.message : "";
+    if (/(?:profile|credential).*?(?:missing|not found)|(?:missing|not found).*?(?:profile|credential)/i.test(message)) {
+      throw new Error("FastMoss 登录已失效且本机尚未配置安全凭据。请先运行 npm.cmd run fastmoss:setup-auth；不要把密码发到聊天或写入项目文件。");
+    }
+    if (/(?:selector|#phone|#password).*?(?:timeout|timed out)|(?:timeout|timed out).*?(?:selector|#phone|#password)/i.test(message)) {
+      throw new Error("FastMoss 登录页面未准备好或结构已变化，请稍后重试。");
+    }
+    throw new Error("FastMoss 自动登录失败，请稍后重试或手动检查登录状态。");
   }
 
   if (await searchPageReady(run)) return;
-  const captchaVisible = await run(["eval", "--stdin"], `!!document.querySelector("iframe[src*='captcha'], [class*='captcha'], [id*='captcha']")`) === "true";
-  if (captchaVisible) throw new Error("FastMoss 出现验证码，请在打开的浏览器中手动完成；系统不会绕过验证码。");
+  if (await fastMossCaptchaVisible(run)) throw new Error("FastMoss 出现验证码，请在打开的浏览器中手动完成；系统不会绕过验证码。");
   throw new Error("FastMoss 自动登录后仍未进入商品搜索页；可能需要人工确认、账号验证或页面结构已变化。");
 }
 

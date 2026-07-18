@@ -244,6 +244,47 @@ describe("FastMoss candidate validation", () => {
     })).rejects.toThrow("fastmoss:setup-auth");
   });
 
+  it("classifies a login selector timeout as an unready login page", async () => {
+    await expect(ensureFastMossSearchPage((args, input) => {
+      if (args[0] === "eval" && input?.includes("role='combobox'")) return "false";
+      if (args[0] === "eval" && isLoggedOutProbe(input)) return "true";
+      if (args[0] === "eval") return "false";
+      if (args[0] === "get") return "https://www.fastmoss.com/zh/e-commerce/search";
+      if (args[0] === "auth") throw new Error("Timeout waiting for selector #phone");
+      return "";
+    })).rejects.toThrow("登录页面未准备好");
+  });
+
+  it("reports a captcha before classifying the auth error", async () => {
+    await expect(ensureFastMossSearchPage((args, input) => {
+      if (args[0] === "eval" && input?.includes("role='combobox'")) return "false";
+      if (args[0] === "eval" && isLoggedOutProbe(input)) return "true";
+      if (args[0] === "eval" && input?.includes("captcha")) return "true";
+      if (args[0] === "eval") return "false";
+      if (args[0] === "get") return "https://www.fastmoss.com/zh/e-commerce/search";
+      if (args[0] === "auth") throw new Error("Timeout waiting for selector #phone");
+      return "";
+    })).rejects.toThrow("手动完成");
+  });
+
+  it("counts only visible exact login entries as logged out", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/validate-fastmoss.ts"), "utf8");
+    const loginStateScript = source.match(/const LOGIN_STATE_SCRIPT = `([\s\S]*?)`;/)?.[1];
+    expect(loginStateScript).toBeDefined();
+    const evaluate = (visible: boolean) => runInNewContext(loginStateScript!, {
+      document: {
+        body: { innerText: "" },
+        querySelectorAll: () => [{
+          textContent: "登录/注册",
+          getClientRects: () => visible ? [{}] : [],
+        }],
+      },
+    });
+
+    expect(evaluate(false)).toBe(false);
+    expect(evaluate(true)).toBe(true);
+  });
+
   it("reruns the login bootstrap when auth reloads its saved URL", async () => {
     const source = await readFile(join(process.cwd(), "scripts/validate-fastmoss.ts"), "utf8");
     expect(source).toContain('if (!browserBootstrapped || args[0] === "auth")');
@@ -328,6 +369,58 @@ describe("FastMoss candidate validation", () => {
     expect(cleared).toBe(false);
     for (let count = 0; count < 7; count += 1) tick?.();
     expect(cleared).toBe(true);
+  });
+
+  it("keeps only one bootstrap timer across repeated injection", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    const timers = new Map<number, () => void>();
+    let nextTimer = 1;
+    const context = {
+      window: {},
+      document: {
+        body: { innerText: "" },
+        querySelector: () => null,
+        querySelectorAll: () => [],
+      },
+      setInterval: (callback: () => void) => {
+        const timer = nextTimer;
+        nextTimer += 1;
+        timers.set(timer, callback);
+        return timer;
+      },
+      clearInterval: (timer: number) => { timers.delete(timer); },
+    };
+
+    runInNewContext(source, context);
+    runInNewContext(source, context);
+    expect(timers.size).toBe(1);
+  });
+
+  it("stops password-stuck and guest-stuck bootstrap timers at the total tick limit", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    const runStuck = (passwordVisible: boolean, guestVisible: boolean) => {
+      let tick: (() => void) | undefined;
+      let cleared = false;
+      runInNewContext(source, {
+        window: {},
+        document: {
+          body: { innerText: guestVisible ? "您当前是游客身份" : "" },
+          querySelector: (selector: string) => {
+            if (selector === "input[type='password']") return passwordVisible ? {} : null;
+            if (selector === "input.ant-input[role='combobox']") return {};
+            return null;
+          },
+          querySelectorAll: () => [],
+        },
+        setInterval: (callback: () => void) => { tick = callback; return 1; },
+        clearInterval: () => { cleared = true; },
+      });
+      for (let count = 0; count < 300; count += 1) tick?.();
+      return cleared;
+    };
+
+    expect(runStuck(true, false)).toBe(true);
+    expect(runStuck(false, true)).toBe(true);
   });
 
   it("does not overwrite an existing FastMoss validation without --replace", async () => {

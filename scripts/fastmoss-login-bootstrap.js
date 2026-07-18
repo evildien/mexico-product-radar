@@ -1,5 +1,8 @@
 (() => {
   window.__fastMossLoginBootstrap = true;
+  if (window.__fastMossLoginBootstrapTimer !== undefined) {
+    clearInterval(window.__fastMossLoginBootstrapTimer);
+  }
 
   const exactText = (selector, label) => Array.from(document.querySelectorAll(selector))
       .filter((candidate) => candidate.textContent?.trim() === label)
@@ -13,7 +16,19 @@
 
   let stableLoggedInTicks = 0;
   let phoneLoginSelected = false;
-  const timer = setInterval(() => {
+  let totalTicks = 0;
+  let timer;
+  const stop = () => {
+    if (window.__fastMossLoginBootstrapTimer !== timer) return;
+    clearInterval(timer);
+    delete window.__fastMossLoginBootstrapTimer;
+  };
+  timer = setInterval(() => {
+    totalTicks += 1;
+    if (totalTicks >= 240) {
+      stop();
+      return;
+    }
     if (document.querySelector("input[type='password']")) {
       stableLoggedInTicks = 0;
       return;
@@ -67,9 +82,10 @@
     }
     if (searchVisible) {
       stableLoggedInTicks += 1;
-      if (stableLoggedInTicks >= 8) clearInterval(timer);
+      if (stableLoggedInTicks >= 8) stop();
       return;
     }
     stableLoggedInTicks = 0;
   }, 250);
+  window.__fastMossLoginBootstrapTimer = timer;
 })();
