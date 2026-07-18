@@ -125,6 +125,52 @@ describe("FastMoss candidate validation", () => {
     expect(saved.candidates[0].report.media.filter((item: typeof video) => item.type === "video" && item.sourceTitle === "FastMoss")).toHaveLength(1);
   });
 
+  it("uses the original candidate identity for video paths", async () => {
+    const root = await mkdtemp(join(tmpdir(), "fastmoss-validation-"));
+    roots.push(root);
+    const input = join(root, "input.json");
+    const report = makeReport();
+    const candidate = {
+      slug: report.slug,
+      report,
+      collectedBy: "codex-web" as const,
+      fastMossMatch: {
+        query: "impresora termica portatil",
+        requiredTitleGroups: [["impresora"], ["termica", "thermal"]],
+        excludedTitleTerms: ["papel"],
+      },
+    };
+    const sentinel = new Error("stop after capturing video identity");
+    let captured: { date: string; slug: string } | undefined;
+    await writeFile(input, JSON.stringify({ candidates: [candidate] }), "utf8");
+
+    await expect(validateFastMossPackage(root, input, false, {
+      validateCandidate: async (value) => ({
+        ...value,
+        slug: "rewritten-slug",
+        report: { ...value.report, date: "2026-01-01", slug: "rewritten-slug" },
+        fastMossValidation: {
+          source: "fastmoss",
+          market: "MX",
+          query: value.fastMossMatch.query,
+          checkedAt: "2026-07-18T10:00:00.000Z",
+          sourceUrl: "https://www.fastmoss.com/zh/e-commerce/search",
+          verdict: "watch",
+          reason: "固定验证结果",
+          sales7dTotal: 0,
+          topSales7d: 0,
+          matches: [],
+        },
+      }),
+      collectVideo: async ({ date, slug }) => {
+        captured = { date, slug };
+        throw sentinel;
+      },
+    })).rejects.toBe(sentinel);
+
+    expect(captured).toEqual({ date: report.date, slug: report.slug });
+  });
+
   it("keeps a valid saved session without requesting credentials", async () => {
     const calls: string[][] = [];
     await ensureFastMossSearchPage((args, input) => {

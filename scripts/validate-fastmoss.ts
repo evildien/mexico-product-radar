@@ -244,8 +244,8 @@ export async function validateFastMossPackage(
     const validated = await dependencies.validateCandidate(candidate);
     const video = await dependencies.collectVideo({
       root,
-      date: validated.report.date,
-      slug: validated.slug,
+      date: candidate.report.date,
+      slug: candidate.report.slug,
       productMatches: validated.fastMossValidation.matches,
       checkedAt: validated.fastMossValidation.checkedAt,
       run: runBrowser,
