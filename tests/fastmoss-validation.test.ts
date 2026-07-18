@@ -312,7 +312,7 @@ describe("FastMoss candidate validation", () => {
         if (selector === "button" && phase === 0) return [node("登录", 1)];
         if (selector === "[role='tab']" && (phase === 1 || phase === 2)) return [node("手机号登录/注册", 2)];
         if (selector === "span" && (phase === 1 || phase === 2)) return [node("密码登录", 3)];
-        if (selector === "div, span" && phase === 0) return [{ textContent: "登录/注册" }];
+        if (selector === "div, span" && phase === 0) return [{ textContent: "登录/注册", getClientRects: () => [{}] }];
         return [];
       },
     };
@@ -483,6 +483,41 @@ describe("FastMoss candidate validation", () => {
     for (let count = 0; count < 8; count += 1) stableTick?.();
     expect(hiddenClicks).toBe(0);
     expect(cleared).toBe(true);
+  });
+
+  it("ignores hidden login entries but still clicks a visible entry", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    const runEntry = (visible: boolean) => {
+      let tick: (() => void) | undefined;
+      let clicks = 0;
+      let cleared = false;
+      runInNewContext(source, {
+        window: {},
+        document: {
+          body: { innerText: "" },
+          querySelector: (selector: string) => selector === "input.ant-input[role='combobox']" ? {} : null,
+          querySelectorAll: (selector: string) => selector === "div, span" ? [{
+            textContent: "登录/注册",
+            getClientRects: () => visible ? [{}] : [],
+            click: () => { clicks += 1; },
+          }] : [],
+        },
+        setInterval: (callback: () => void) => { tick = callback; return 1; },
+        clearInterval: () => { cleared = true; },
+      });
+      return {
+        tick: () => tick?.(),
+        result: () => ({ clicks, cleared }),
+      };
+    };
+
+    const hidden = runEntry(false);
+    for (let count = 0; count < 8; count += 1) hidden.tick();
+    expect(hidden.result()).toEqual({ clicks: 0, cleared: true });
+
+    const visible = runEntry(true);
+    visible.tick();
+    expect(visible.result()).toEqual({ clicks: 1, cleared: false });
   });
 
   it("does not overwrite an existing FastMoss validation without --replace", async () => {

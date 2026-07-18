@@ -36,8 +36,7 @@
 
     const searchVisible = document.querySelector("input.ant-input[role='combobox']");
     const guestVisible = (document.body.innerText || "").includes("\u60a8\u5f53\u524d\u662f\u6e38\u5ba2\u8eab\u4efd");
-    const loginEntryVisible = Array.from(document.querySelectorAll("div, span"))
-      .some((element) => element.textContent?.trim() === "\u767b\u5f55/\u6ce8\u518c");
+    const loginEntryVisible = Boolean(exactText("div, span", "\u767b\u5f55/\u6ce8\u518c"));
     const phoneTab = exactText("[role='tab']", "\u624b\u673a\u53f7\u767b\u5f55/\u6ce8\u518c");
     const passwordLogin = exactText("span", "\u5bc6\u7801\u767b\u5f55");
     const loginButton = exactText("button", "\u767b\u5f55");
