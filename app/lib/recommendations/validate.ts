@@ -1,5 +1,7 @@
 import { isPlatform, type RecommendationReport, type SourceLink } from "./types";
 
+const LOCAL_FASTMOSS_VIDEO = /^\/media\/fastmoss-videos\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
+
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -142,11 +144,32 @@ export function validateReport(value: unknown): RecommendationReport {
     if (!isObject(item)) throw new Error(`素材${index + 1}格式无效`);
     if (!(["image", "video"] as unknown[]).includes(item.type)) throw new Error(`素材${index + 1}类型无效`);
     requireString(item.title, `素材${index + 1}标题`);
-    requireHttps(item.url, `素材${index + 1}链接`);
+    const isLocalFastMossVideo = typeof item.url === "string" && LOCAL_FASTMOSS_VIDEO.test(item.url);
+    if (isLocalFastMossVideo) {
+      if (item.type !== "video") throw new Error(`素材${index + 1}本地 FastMoss 素材必须是视频`);
+    } else {
+      requireHttps(item.url, `素材${index + 1}链接`);
+    }
     if (item.thumbnailUrl !== undefined) requireHttps(item.thumbnailUrl, `素材${index + 1}缩略图`);
+    if (item.sourceUrl !== undefined) {
+      requireHttps(item.sourceUrl, `素材${index + 1} FastMoss 来源链接`);
+      const sourceUrl = new URL(item.sourceUrl as string);
+      if (sourceUrl.hostname !== "www.fastmoss.com" || !sourceUrl.pathname.startsWith("/zh/media-source/video/")) {
+        throw new Error(`素材${index + 1} FastMoss 来源链接无效`);
+      }
+    }
+    if (item.author !== undefined) requireString(item.author, `素材${index + 1}作者`);
+    if (item.durationSeconds !== undefined) requireFiniteNumber(item.durationSeconds, `素材${index + 1}时长`);
+    if (item.plays !== undefined) requireFiniteNumber(item.plays, `素材${index + 1}播放量`);
+    if (item.sales !== undefined) requireFiniteNumber(item.sales, `素材${index + 1}销量`);
+    if (item.salesAmountMxn !== undefined) requireFiniteNumber(item.salesAmountMxn, `素材${index + 1}销售额`);
+    if (item.publishedAt !== undefined) {
+      requireString(item.publishedAt, `素材${index + 1}发布日期`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(item.publishedAt)) throw new Error(`素材${index + 1}发布日期必须使用 YYYY-MM-DD`);
+    }
     if (item.accessState === "available") {
       if (item.direct !== true) throw new Error(`素材${index + 1}可访问时必须是具体媒体页`);
-      if (isGenericMediaPage(item.url as string)) throw new Error("搜索或标签页不能作为直接媒体");
+      if (!isLocalFastMossVideo && isGenericMediaPage(item.url as string)) throw new Error("搜索或标签页不能作为直接媒体");
       requireString(item.checkedAt, `素材${index + 1}最后核查时间`);
       requireString(item.sourceTitle, `素材${index + 1}来源`);
     }

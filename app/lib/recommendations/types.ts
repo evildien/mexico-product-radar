@@ -57,6 +57,13 @@ export interface MediaLink {
   title: string;
   url: string;
   thumbnailUrl?: string;
+  sourceUrl?: string;
+  author?: string;
+  durationSeconds?: number;
+  plays?: number;
+  sales?: number;
+  salesAmountMxn?: number;
+  publishedAt?: string;
   note?: string;
   accessState?: SourceAccessState;
   direct?: boolean;

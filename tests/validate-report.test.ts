@@ -21,6 +21,87 @@ describe("validateReport", () => {
     expect(() => validateReport(report)).toThrow(/HTTPS/);
   });
 
+  it("accepts an audited local FastMoss video", () => {
+    const report = makeReport({
+      media: [{
+        type: "video",
+        title: "Rechargeable PIR light",
+        url: "/media/fastmoss-videos/2026-07-17/rechargeable-pir-light.mp4",
+        thumbnailUrl: "https://cdn.example.com/rechargeable-pir-light.jpg",
+        sourceUrl: "https://www.fastmoss.com/zh/media-source/video/123456",
+        author: "FastMoss creator",
+        durationSeconds: 10,
+        plays: 77900,
+        sales: 212,
+        salesAmountMxn: 13600,
+        publishedAt: "2026-06-13",
+        accessState: "available",
+        direct: true,
+        checkedAt: "2026-07-17T08:00:00.000Z",
+        sourceTitle: "FastMoss 视频详情",
+      }],
+    });
+
+    expect(() => validateReport(report)).not.toThrow();
+  });
+
+  it.each([
+    "/media/fastmoss-videos/../../secret.mp4",
+    "/uploads/video.mp4",
+    "/media/fastmoss-videos/2026-07-17/video.webm",
+  ])("rejects a non-whitelisted local media path: %s", (url) => {
+    const report = makeReport({
+      media: [{ type: "video", title: "Unsafe local video", url }],
+    });
+
+    expect(() => validateReport(report)).toThrow();
+  });
+
+  it("rejects a FastMoss source URL hosted elsewhere", () => {
+    const report = makeReport({
+      media: [{
+        type: "video",
+        title: "Spoofed FastMoss video",
+        url: "/media/fastmoss-videos/2026-07-17/video.mp4",
+        sourceUrl: "https://example.com/zh/media-source/video/1",
+      }],
+    });
+
+    expect(() => validateReport(report)).toThrow(/FastMoss/);
+  });
+
+  it.each(["durationSeconds", "plays", "sales", "salesAmountMxn"] as const)(
+    "rejects a negative FastMoss video metric: %s",
+    (field) => {
+      const report = makeReport({
+        media: [{
+          type: "video",
+          title: "FastMoss video",
+          url: "/media/fastmoss-videos/2026-07-17/video.mp4",
+          [field]: -1,
+        }],
+      });
+
+      expect(() => validateReport(report)).toThrow();
+    },
+  );
+
+  it.each([
+    ["empty author", { author: "" }],
+    ["invalid publication date", { publishedAt: "2026/06/13" }],
+  ])("rejects invalid FastMoss video metadata: %s", (_name, metadata) => {
+    const report = makeReport({
+      media: [{
+        type: "video",
+        title: "FastMoss video",
+        url: "/media/fastmoss-videos/2026-07-17/video.mp4",
+        ...metadata,
+      }],
+    });
+
+    expect(() => validateReport(report)).toThrow();
+  });
+
   it("requires at least two trend signals", () => {
     const report = makeReport({
       trend: { ...makeReport().trend, evidence: [makeReport().trend.evidence[0]] },
