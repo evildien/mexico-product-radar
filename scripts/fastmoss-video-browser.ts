@@ -1,4 +1,4 @@
-import { mkdir, open, unlink } from "node:fs/promises";
+import { mkdir, open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import type { MediaLink } from "../app/lib/recommendations/types";
 import {
@@ -79,10 +79,30 @@ async function validMp4(filePath: string): Promise<boolean> {
   try {
     file = await open(filePath, "r");
     const stat = await file.stat();
-    if (stat.size <= 12) return false;
-    const header = Buffer.alloc(8);
-    const { bytesRead } = await file.read(header, 0, header.length, 0);
-    return bytesRead === 8 && header.subarray(4, 8).equals(Buffer.from("ftyp"));
+    const required = new Set(["ftyp", "moov", "mdat"]);
+    let position = 0;
+    while (position < stat.size) {
+      const header = Buffer.alloc(8);
+      if ((await file.read(header, 0, 8, position)).bytesRead !== 8) return false;
+      const size32 = header.readUInt32BE();
+      const type = header.toString("ascii", 4, 8);
+      let boxSize = size32;
+      let headerSize = 8;
+      if (size32 === 1) {
+        const extended = Buffer.alloc(8);
+        if ((await file.read(extended, 0, 8, position + 8)).bytesRead !== 8) return false;
+        const size64 = extended.readBigUInt64BE();
+        if (size64 > BigInt(Number.MAX_SAFE_INTEGER)) return false;
+        boxSize = Number(size64);
+        headerSize = 16;
+      } else if (size32 === 0) {
+        boxSize = stat.size - position;
+      }
+      if (boxSize < headerSize || position + boxSize > stat.size) return false;
+      required.delete(type);
+      position += boxSize;
+    }
+    return position === stat.size && required.size === 0;
   } catch {
     return false;
   } finally {
@@ -94,13 +114,58 @@ async function validMp4(filePath: string): Promise<boolean> {
   }
 }
 
-async function removeInvalid(filePath: string): Promise<void> {
-  if (await validMp4(filePath)) return;
+async function removeFile(filePath: string): Promise<void> {
   try {
     await unlink(filePath);
   } catch {
-    // Missing or inaccessible partial files do not block recommendations.
+    // Missing cleanup targets do not block recommendations.
   }
+}
+
+async function sourceMatches(filePath: string, sourceUrl: string): Promise<boolean> {
+  try {
+    const value = JSON.parse(await readFile(filePath, "utf8")) as { sourceUrl?: unknown };
+    return value.sourceUrl === sourceUrl;
+  } catch {
+    return false;
+  }
+}
+
+async function moveIfPresent(from: string, to: string): Promise<boolean> {
+  try {
+    await rename(from, to);
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
+  }
+}
+
+async function replaceVideo(videoPart: string, filePath: string, sourcePart: string, sourcePath: string): Promise<void> {
+  const videoBackup = `${filePath}.bak`;
+  const sourceBackup = `${sourcePath}.bak`;
+  await removeFile(videoBackup);
+  await removeFile(sourceBackup);
+  let oldVideo = false;
+  let oldSource = false;
+  let newVideo = false;
+  let newSource = false;
+  try {
+    oldVideo = await moveIfPresent(filePath, videoBackup);
+    oldSource = await moveIfPresent(sourcePath, sourceBackup);
+    await rename(videoPart, filePath);
+    newVideo = true;
+    await rename(sourcePart, sourcePath);
+    newSource = true;
+  } catch (error) {
+    if (newSource) await removeFile(sourcePath);
+    if (newVideo) await removeFile(filePath);
+    if (oldVideo) await rename(videoBackup, filePath);
+    if (oldSource) await rename(sourceBackup, sourcePath);
+    throw error;
+  }
+  await removeFile(videoBackup);
+  await removeFile(sourceBackup);
 }
 
 function rawRows(value: unknown): RawFastMossVideoRow[] {
@@ -129,6 +194,8 @@ export async function collectFastMossReferenceVideo({
 
   let best: FastMossVideoCandidate | null = null;
   let filePath = "";
+  let videoPart = "";
+  let sourcePart = "";
   try {
     await run(["open", `${product.productUrl.split("#")[0]}#related_videos`]);
     await run(["wait", "500"]);
@@ -138,20 +205,32 @@ export async function collectFastMossReferenceVideo({
 
     const paths = buildFastMossVideoPaths(root, date, slug);
     filePath = paths.filePath;
+    const sourcePath = `${filePath}.source.json`;
+    videoPart = `${filePath}.part`;
+    sourcePart = `${sourcePath}.part`;
     await mkdir(dirname(filePath), { recursive: true });
-    if (await validMp4(filePath)) return media(best, checkedAt, true, paths.publicUrl);
-    await removeInvalid(filePath);
+    if (await validMp4(filePath) && await sourceMatches(sourcePath, best.sourceUrl)) {
+      return media(best, checkedAt, true, paths.publicUrl);
+    }
+    await removeFile(videoPart);
+    await removeFile(sourcePart);
 
     await run(["open", best.sourceUrl]);
     await run(["wait", "1500"]);
     const marked = await run(["eval", "--stdin"], DOWNLOAD_CONTROL_SCRIPT);
     if (marked !== "true") return media(best, checkedAt, false);
 
-    await run(["download", "[data-codex-fastmoss-download='true']", filePath]);
-    if (await validMp4(filePath)) return media(best, checkedAt, true, paths.publicUrl);
-    await removeInvalid(filePath);
+    await run(["download", "[data-codex-fastmoss-download='true']", videoPart]);
+    if (!await validMp4(videoPart)) {
+      await removeFile(videoPart);
+      return media(best, checkedAt, false);
+    }
+    await writeFile(sourcePart, `${JSON.stringify({ sourceUrl: best.sourceUrl })}\n`, "utf8");
+    await replaceVideo(videoPart, filePath, sourcePart, sourcePath);
+    return media(best, checkedAt, true, paths.publicUrl);
   } catch {
-    if (filePath) await removeInvalid(filePath);
+    if (videoPart) await removeFile(videoPart);
+    if (sourcePart) await removeFile(sourcePart);
   }
 
   return best ? media(best, checkedAt, false) : null;

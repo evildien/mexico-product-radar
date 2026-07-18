@@ -7,7 +7,24 @@ import {
   type FastMossBrowserRunner,
 } from "../scripts/fastmoss-video-browser";
 
-const MP4 = Buffer.from([0, 0, 0, 16, 102, 116, 121, 112, 105, 115, 111, 109, 0, 0, 0, 0]);
+function box(type: string, payload = Buffer.alloc(0)): Buffer {
+  const result = Buffer.alloc(8 + payload.length);
+  result.writeUInt32BE(result.length);
+  result.write(type, 4, 4, "ascii");
+  payload.copy(result, 8);
+  return result;
+}
+
+const MP4 = Buffer.concat([
+  box("ftyp", Buffer.from("isom0000")),
+  box("moov"),
+  box("mdat", Buffer.from([1, 2, 3, 4])),
+]);
+const OLD_MP4 = Buffer.concat([
+  box("ftyp", Buffer.from("isom0000")),
+  box("moov"),
+  box("mdat", Buffer.from([9, 8, 7, 6])),
+]);
 const roots: string[] = [];
 const checkedAt = "2026-07-18T08:00:00.000Z";
 
@@ -97,8 +114,12 @@ describe("collectFastMossReferenceVideo", () => {
       ["open", "https://www.fastmoss.com/zh/media-source/video/best"],
       ["wait", "1500"],
       ["eval", "--stdin"],
-      ["download", "[data-codex-fastmoss-download='true']", join(root, "public/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4")],
+      ["download", "[data-codex-fastmoss-download='true']", join(root, "public/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4.part")],
     ]);
+    const filePath = join(root, "public/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4");
+    expect(await readFile(filePath)).toEqual(MP4);
+    await expect(readFile(`${filePath}.part`)).rejects.toMatchObject({ code: "ENOENT" });
+    await expect(readFile(`${filePath}.source.json`, "utf8")).resolves.toBe(`${JSON.stringify({ sourceUrl: rows()[1].sourceUrl })}\n`);
   });
 
   it("reuses an existing valid MP4 without downloading again", async () => {
@@ -106,6 +127,7 @@ describe("collectFastMossReferenceVideo", () => {
     const filePath = join(root, "public/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4");
     await mkdir(dirname(filePath), { recursive: true });
     await writeFile(filePath, MP4);
+    await writeFile(`${filePath}.source.json`, `${JSON.stringify({ sourceUrl: rows()[1].sourceUrl })}\n`);
     const calls: string[][] = [];
     const run: FastMossBrowserRunner = async (args, input) => {
       calls.push(args);
@@ -160,6 +182,80 @@ describe("collectFastMossReferenceVideo", () => {
 
     expect(result).toMatchObject({ accessState: "unverified", direct: false });
     await expect(readFile(filePath)).rejects.toMatchObject({ code: "ENOENT" });
+    await expect(readFile(`${filePath}.part`)).rejects.toMatchObject({ code: "ENOENT" });
+  });
+
+  it("does not reuse a truncated file that only contains ftyp", async () => {
+    const root = await tempRoot();
+    const filePath = join(root, "public/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4");
+    await mkdir(dirname(filePath), { recursive: true });
+    await writeFile(filePath, box("ftyp", Buffer.from("isom0000")));
+    await writeFile(`${filePath}.source.json`, `${JSON.stringify({ sourceUrl: rows()[1].sourceUrl })}\n`);
+    let downloads = 0;
+    const run: FastMossBrowserRunner = async (args, input) => {
+      if (args[0] === "eval" && input?.includes("/media-source/video/")) return JSON.stringify(rows());
+      if (args[0] === "eval") return "true";
+      if (args[0] === "download") {
+        downloads += 1;
+        await writeFile(args[2], MP4);
+      }
+      return "";
+    };
+
+    const result = await collectFastMossReferenceVideo(options(root, run));
+
+    expect(downloads).toBe(1);
+    expect(result).toMatchObject({ accessState: "available", direct: true });
+    expect(await readFile(filePath)).toEqual(MP4);
+  });
+
+  it("downloads again and updates the sidecar when the selected source changes", async () => {
+    const root = await tempRoot();
+    const filePath = join(root, "public/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4");
+    await mkdir(dirname(filePath), { recursive: true });
+    await writeFile(filePath, OLD_MP4);
+    await writeFile(`${filePath}.source.json`, `${JSON.stringify({ sourceUrl: "https://www.fastmoss.com/zh/media-source/video/old" })}\n`);
+    let downloads = 0;
+    const run: FastMossBrowserRunner = async (args, input) => {
+      if (args[0] === "eval" && input?.includes("/media-source/video/")) return JSON.stringify(rows());
+      if (args[0] === "eval") return "true";
+      if (args[0] === "download") {
+        downloads += 1;
+        await writeFile(args[2], MP4);
+      }
+      return "";
+    };
+
+    await collectFastMossReferenceVideo(options(root, run));
+
+    expect(downloads).toBe(1);
+    expect(await readFile(filePath)).toEqual(MP4);
+    await expect(readFile(`${filePath}.source.json`, "utf8")).resolves.toBe(`${JSON.stringify({ sourceUrl: rows()[1].sourceUrl })}\n`);
+  });
+
+  it("keeps the old final file and sidecar when a replacement download fails", async () => {
+    const root = await tempRoot();
+    const filePath = join(root, "public/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4");
+    const oldSource = "https://www.fastmoss.com/zh/media-source/video/old";
+    await mkdir(dirname(filePath), { recursive: true });
+    await writeFile(filePath, OLD_MP4);
+    await writeFile(`${filePath}.source.json`, `${JSON.stringify({ sourceUrl: oldSource })}\n`);
+    const run: FastMossBrowserRunner = async (args, input) => {
+      if (args[0] === "eval" && input?.includes("/media-source/video/")) return JSON.stringify(rows());
+      if (args[0] === "eval") return "true";
+      if (args[0] === "download") {
+        await writeFile(args[2], box("ftyp", Buffer.from("isom0000")));
+        throw new Error("download failed");
+      }
+      return "";
+    };
+
+    const result = await collectFastMossReferenceVideo(options(root, run));
+
+    expect(result).toMatchObject({ sourceUrl: rows()[1].sourceUrl, accessState: "unverified", direct: false });
+    expect(await readFile(filePath)).toEqual(OLD_MP4);
+    await expect(readFile(`${filePath}.source.json`, "utf8")).resolves.toBe(`${JSON.stringify({ sourceUrl: oldSource })}\n`);
+    await expect(readFile(`${filePath}.part`)).rejects.toMatchObject({ code: "ENOENT" });
   });
 
   it("returns null without candidates or discovered videos", async () => {
