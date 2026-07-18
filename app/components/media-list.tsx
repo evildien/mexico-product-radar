@@ -18,13 +18,15 @@ export function MediaList({ media }: { media: MediaLink[] }) {
       return <article className="media-video" key={item.url}>
         <video controls preload="metadata" playsInline poster={item.thumbnailUrl}>
           <source src={item.url} type="video/mp4" />
+          当前浏览器无法播放该视频。
         </video>
         <div className="media-video__body">
           <strong>{item.title}</strong>
           {item.author && <small>作者：{item.author}</small>}
           {item.durationSeconds !== undefined && <small>时长：{item.durationSeconds} 秒</small>}
-          {item.plays !== undefined && <small>播放量：{item.plays}</small>}
-          {item.sales !== undefined && <small>带货销量：{item.sales}</small>}
+          {item.publishedAt && <small>发布 {item.publishedAt}</small>}
+          {item.plays !== undefined && <small>播放量 {item.plays.toLocaleString("zh-CN")}</small>}
+          {item.sales !== undefined && <small>带货销量 {item.sales.toLocaleString("zh-CN")}</small>}
           {item.note && <small>{item.note}</small>}
           {item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">查看 FastMoss 来源</a>}
         </div>

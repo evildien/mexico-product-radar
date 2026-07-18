@@ -13,7 +13,8 @@ describe("MediaList", () => {
       author: "FastMoss 达人",
       durationSeconds: 18,
       plays: 123456,
-      sales: 789,
+      sales: 212,
+      publishedAt: "2026-06-13",
       note: "验证真实使用场景",
       accessState: "available",
       direct: true,
@@ -22,11 +23,13 @@ describe("MediaList", () => {
     expect(html).toContain('<article class="media-video">');
     expect(html).toContain('<video controls="" preload="metadata" playsInline="" poster="https://cdn.example.com/poster.jpg">');
     expect(html).toContain('<source src="/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4" type="video/mp4"/>');
+    expect(html).toContain("当前浏览器无法播放该视频。");
     expect(html).toContain("感应灯演示");
     expect(html).toContain("FastMoss 达人");
     expect(html).toContain("18 秒");
-    expect(html).toContain("播放量：123456");
-    expect(html).toContain("带货销量：789");
+    expect(html).toContain("发布 2026-06-13");
+    expect(html).toContain("播放量 123,456");
+    expect(html).toContain("带货销量 212");
     expect(html).toContain("验证真实使用场景");
     expect(html).toContain("查看 FastMoss 来源");
     expect(html).not.toContain("autoplay");

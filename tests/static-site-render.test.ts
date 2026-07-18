@@ -99,7 +99,8 @@ it("plays a local FastMoss video with the static base path and escaped context",
       author: "达人 <A>",
       durationSeconds: 18,
       plays: 123456,
-      sales: 789,
+      sales: 212,
+      publishedAt: "2026-06-13",
       note: "场景 <真实> & 可核验",
       accessState: "available",
       direct: true,
@@ -110,11 +111,13 @@ it("plays a local FastMoss video with the static base path and escaped context",
   expect(html).toContain('<article class="media-video">');
   expect(html).toContain('<video controls preload="metadata" playsinline poster="https://cdn.example.com/poster.jpg?size=1&amp;crop=&lt;portrait&gt;">');
   expect(html).toContain('<source src="/mexico-product-radar/media/fastmoss-videos/2026-07-18/rechargeable-pir-light.mp4" type="video/mp4">');
+  expect(html).toContain("当前浏览器无法播放该视频。");
   expect(html).toContain("演示 &lt;灯具&gt;");
   expect(html).toContain("达人 &lt;A&gt;");
   expect(html).toContain("18 秒");
-  expect(html).toContain("播放量：123456");
-  expect(html).toContain("带货销量：789");
+  expect(html).toContain("发布 2026-06-13");
+  expect(html).toContain("播放量 123,456");
+  expect(html).toContain("带货销量 212");
   expect(html).toContain("场景 &lt;真实&gt; &amp; 可核验");
   expect(html).toContain('href="https://www.fastmoss.com/zh/media-source/video/123?label=&lt;source&gt;&amp;mode=&quot;full&quot;"');
   expect(html).toContain("查看 FastMoss 来源");

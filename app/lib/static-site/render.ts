@@ -111,11 +111,12 @@ function mediaCard(item: MediaLink, basePath: string): string {
     const poster = item.thumbnailUrl ? ` poster="${escapeHtml(item.thumbnailUrl)}"` : "";
     const author = item.author ? `<small>作者：${escapeHtml(item.author)}</small>` : "";
     const duration = item.durationSeconds !== undefined ? `<small>时长：${escapeHtml(item.durationSeconds)} 秒</small>` : "";
-    const plays = item.plays !== undefined ? `<small>播放量：${escapeHtml(item.plays)}</small>` : "";
-    const sales = item.sales !== undefined ? `<small>带货销量：${escapeHtml(item.sales)}</small>` : "";
+    const publishedAt = item.publishedAt ? `<small>发布 ${escapeHtml(item.publishedAt)}</small>` : "";
+    const plays = item.plays !== undefined ? `<small>播放量 ${escapeHtml(item.plays.toLocaleString("zh-CN"))}</small>` : "";
+    const sales = item.sales !== undefined ? `<small>带货销量 ${escapeHtml(item.sales.toLocaleString("zh-CN"))}</small>` : "";
     const note = item.note ? `<small>${escapeHtml(item.note)}</small>` : "";
     const source = item.sourceUrl ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noreferrer">查看 FastMoss 来源</a>` : "";
-    return `<article class="media-video"><video controls preload="metadata" playsinline${poster}><source src="${escapeHtml(siteHref(basePath, item.url))}" type="video/mp4"></video><div class="media-video__body"><strong>${escapeHtml(item.title)}</strong>${author}${duration}${plays}${sales}${note}${source}</div></article>`;
+    return `<article class="media-video"><video controls preload="metadata" playsinline${poster}><source src="${escapeHtml(siteHref(basePath, item.url))}" type="video/mp4">当前浏览器无法播放该视频。</video><div class="media-video__body"><strong>${escapeHtml(item.title)}</strong>${author}${duration}${publishedAt}${plays}${sales}${note}${source}</div></article>`;
   }
   if (!usable || item.type === "video") {
     const label = item.type === "video" ? "当前暂无可验证视频" : "当前暂无可验证图片";
