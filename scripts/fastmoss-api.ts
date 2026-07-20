@@ -237,7 +237,7 @@ export async function searchFastMossProducts(keywords: string, apiKey?: string):
   return (await post("/product/v1/search", {
     keywords: query,
     filter: { region: "MX" },
-    orderby: { field: "day7_units_sold", order: "desc" },
+    orderby: [{ field: "day7_units_sold", order: "desc" }],
     page: 1,
     pagesize: 10,
   }, apiKey)).map(mapProduct);

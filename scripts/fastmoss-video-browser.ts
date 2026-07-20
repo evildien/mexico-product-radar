@@ -1,6 +1,7 @@
 import { mkdir, open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import type { MediaLink } from "../app/lib/recommendations/types";
+import { FastMossApiError, listFastMossProductVideos, type FastMossApiVideo } from "./fastmoss-api";
 import {
   buildFastMossVideoPaths,
   parseFastMossVideoRow,
@@ -38,6 +39,7 @@ const DOWNLOAD_CONTROL_SCRIPT = `(() => {
 })()`;
 
 interface ProductMatch {
+  productId?: string;
   productUrl: string;
   sales7d: number;
 }
@@ -49,13 +51,17 @@ export interface CollectFastMossReferenceVideoOptions {
   productMatches: ProductMatch[];
   checkedAt: string;
   run: FastMossBrowserRunner;
+  apiKey?: string;
+  listVideos?: typeof listFastMossProductVideos;
 }
 
 function media(best: FastMossVideoCandidate, checkedAt: string, available: boolean, publicUrl?: string): MediaLink {
+  const embedded = !available && Boolean(best.tiktokUrl);
   return {
     type: "video",
     title: "FastMoss 最佳参考视频",
-    url: available ? publicUrl! : best.sourceUrl,
+    url: available ? publicUrl! : best.tiktokUrl ?? best.sourceUrl,
+    ...(best.tiktokUrl ? { tiktokUrl: best.tiktokUrl } : {}),
     ...(best.thumbnailUrl ? { thumbnailUrl: best.thumbnailUrl } : {}),
     sourceUrl: best.sourceUrl,
     ...(best.author ? { author: best.author } : {}),
@@ -64,13 +70,30 @@ function media(best: FastMossVideoCandidate, checkedAt: string, available: boole
     sales: best.sales,
     salesAmountMxn: best.salesAmountMxn,
     ...(best.publishedAt ? { publishedAt: best.publishedAt } : {}),
-    note: available
+    note: available || embedded
       ? "按带货销量优先、播放量辅助自动选择"
       : "已找到参考视频，但本次暂未下载；可打开 FastMoss 来源查看",
-    accessState: available ? "available" : "unverified",
-    direct: available,
+    accessState: available || embedded ? "available" : "unverified",
+    direct: available || embedded,
     checkedAt,
     sourceTitle: "FastMoss",
+  };
+}
+
+function videoCandidate(video: FastMossApiVideo): FastMossVideoCandidate {
+  const publishedAt = typeof video.createdAt === "string"
+    ? video.createdAt.slice(0, 10)
+    : new Date(video.createdAt < 10_000_000_000 ? video.createdAt * 1000 : video.createdAt).toISOString().slice(0, 10);
+  return {
+    sourceUrl: video.fastMossUrl,
+    tiktokUrl: video.tikTokUrl,
+    thumbnailUrl: video.coverUrl,
+    author: video.creatorId ? `@${video.creatorId.replace(/^@/, "")}` : undefined,
+    durationSeconds: video.durationSeconds,
+    plays: video.playCount,
+    sales: video.sales,
+    salesAmountMxn: video.gmvMxn,
+    ...(publishedAt ? { publishedAt } : {}),
   };
 }
 
@@ -188,9 +211,27 @@ export async function collectFastMossReferenceVideo({
   productMatches,
   checkedAt,
   run,
+  apiKey = process.env.FASTMOSS_API_KEY,
+  listVideos = listFastMossProductVideos,
 }: CollectFastMossReferenceVideoOptions): Promise<MediaLink | null> {
   const product = [...productMatches].sort((a, b) => b.sales7d - a.sales7d)[0];
   if (!product) return null;
+
+  if (apiKey && product.productId) {
+    try {
+      const bestApiVideo = selectBestFastMossVideo((await listVideos(product.productId, apiKey)).map(videoCandidate));
+      if (!bestApiVideo) return null;
+      const paths = buildFastMossVideoPaths(root, date, slug);
+      const sourcePath = `${paths.filePath}.source.json`;
+      if (await validMp4(paths.filePath) && await sourceMatches(sourcePath, bestApiVideo.sourceUrl)) {
+        return media(bestApiVideo, checkedAt, true, paths.publicUrl);
+      }
+      return media(bestApiVideo, checkedAt, false);
+    } catch (error) {
+      const reason = error instanceof FastMossApiError ? error.message : "unexpected error";
+      console.warn(`[FastMoss] OpenAPI video lookup failed (${reason}); using browser fallback.`);
+    }
+  }
 
   let best: FastMossVideoCandidate | null = null;
   let filePath = "";

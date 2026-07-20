@@ -1,4 +1,5 @@
 import type { MediaLink } from "../lib/recommendations/types";
+import { tiktokEmbedUrl } from "../lib/recommendations/tiktok";
 
 const LOCAL_FASTMOSS_VIDEO = /^\/media\/fastmoss-videos\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
 
@@ -27,6 +28,25 @@ export function MediaList({ media }: { media: MediaLink[] }) {
           {item.publishedAt && <small>发布 {item.publishedAt}</small>}
           {item.plays !== undefined && <small>播放量 {item.plays.toLocaleString("zh-CN")}</small>}
           {item.sales !== undefined && <small>带货销量 {item.sales.toLocaleString("zh-CN")}</small>}
+          {item.note && <small>{item.note}</small>}
+          {item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">查看 FastMoss 来源</a>}
+        </div>
+      </article>;
+    }
+    const embedUrl = usable ? tiktokEmbedUrl(item.tiktokUrl) : null;
+    if (item.type === "video" && embedUrl) {
+      return <article className="media-video" key={item.url}>
+        <iframe
+          className="media-video__player"
+          src={embedUrl}
+          title={item.title}
+          loading="lazy"
+          allow="fullscreen; encrypted-media; picture-in-picture"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+        <div className="media-video__body">
+          <strong>{item.title}</strong>
           {item.note && <small>{item.note}</small>}
           {item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noreferrer">查看 FastMoss 来源</a>}
         </div>

@@ -99,7 +99,7 @@ describe("searchFastMossProducts", () => {
     expect(JSON.parse(String(init?.body))).toEqual({
       keywords: "sensor light",
       filter: { region: "MX" },
-      orderby: { field: "day7_units_sold", order: "desc" },
+      orderby: [{ field: "day7_units_sold", order: "desc" }],
       page: 1,
       pagesize: 10,
     });

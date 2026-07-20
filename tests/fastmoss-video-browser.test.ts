@@ -68,6 +68,69 @@ function options(root: string, run: FastMossBrowserRunner) {
 }
 
 describe("collectFastMossReferenceVideo", () => {
+  it("uses the FastMoss API video metadata as an embeddable TikTok video", async () => {
+    const root = await tempRoot();
+    const result = await collectFastMossReferenceVideo({
+      ...options(root, async () => { throw new Error("browser should not run"); }),
+      productMatches: [{ productId: "123", productUrl: "https://www.fastmoss.com/zh/e-commerce/detail/123", sales7d: 30 }],
+      apiKey: "test-key",
+      listVideos: async () => [{
+        productId: "123",
+        videoId: "7523456789012345678",
+        creatorId: "creator",
+        sellerId: "seller",
+        isAd: false,
+        commentCount: 10,
+        diggCount: 100,
+        playCount: 5000,
+        shareCount: 5,
+        createdAt: "2026-07-19",
+        sales: 50,
+        gmvMxn: 14950,
+        region: "MX",
+        description: "Sensor light demo",
+        coverUrl: "https://s.500fd.com/video/cover.webp",
+        durationSeconds: 15,
+        fastMossUrl: "https://www.fastmoss.com/zh/media-source/video/7523456789012345678",
+        tikTokUrl: "https://www.tiktok.com/@creator/video/7523456789012345678",
+      }],
+    });
+
+    expect(result).toMatchObject({
+      url: "https://www.tiktok.com/@creator/video/7523456789012345678",
+      tiktokUrl: "https://www.tiktok.com/@creator/video/7523456789012345678",
+      accessState: "available",
+      direct: true,
+      sales: 50,
+      plays: 5000,
+    });
+  });
+
+  it("keeps millisecond API timestamps and stops on a valid empty video list", async () => {
+    const root = await tempRoot();
+    const browser = async () => { throw new Error("browser should not run"); };
+    const base = {
+      ...options(root, browser),
+      productMatches: [{ productId: "123", productUrl: "https://www.fastmoss.com/zh/e-commerce/detail/123", sales7d: 30 }],
+      apiKey: "test-key",
+    };
+
+    await expect(collectFastMossReferenceVideo({ ...base, listVideos: async () => [] })).resolves.toBeNull();
+
+    const result = await collectFastMossReferenceVideo({
+      ...base,
+      listVideos: async () => [{
+        productId: "123", videoId: "99", creatorId: "creator", sellerId: "seller", isAd: false,
+        commentCount: 0, diggCount: 0, playCount: 100, shareCount: 0,
+        createdAt: 1765024218000, sales: 1, gmvMxn: 299, region: "MX",
+        description: "demo", coverUrl: "https://s.500fd.com/video/cover.webp", durationSeconds: 10,
+        fastMossUrl: "https://www.fastmoss.com/zh/media-source/video/99",
+        tikTokUrl: "https://www.tiktok.com/@creator/video/99",
+      }],
+    });
+    expect(result?.publishedAt).toBe("2025-12-06");
+  });
+
   it("downloads one best video through the visible official control", async () => {
     const root = await tempRoot();
     const calls: Array<{ args: string[]; input?: string }> = [];

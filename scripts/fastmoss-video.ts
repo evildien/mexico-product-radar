@@ -23,6 +23,7 @@ export interface RawFastMossVideoRow {
 
 export interface FastMossVideoCandidate {
   sourceUrl: string;
+  tiktokUrl?: string;
   thumbnailUrl?: string;
   author?: string;
   durationSeconds?: number;

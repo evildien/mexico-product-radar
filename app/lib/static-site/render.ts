@@ -1,4 +1,5 @@
 import type { MediaLink, RecommendationReport, SourceLink, Verdict } from "../recommendations/types";
+import { tiktokEmbedUrl } from "../recommendations/tiktok";
 import { assessEvidenceQuality } from "../recommendations/evidence-quality";
 import type { DailyPlatformBrief, PlatformRecommendation } from "../daily-briefs/types";
 import { calculateMonthlyRevenueUsd, formatUsdRange } from "../recommendations/monthly-revenue";
@@ -117,6 +118,12 @@ function mediaCard(item: MediaLink, basePath: string): string {
     const note = item.note ? `<small>${escapeHtml(item.note)}</small>` : "";
     const source = item.sourceUrl ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noreferrer">查看 FastMoss 来源</a>` : "";
     return `<article class="media-video"><video controls preload="metadata" playsinline${poster}><source src="${escapeHtml(siteHref(basePath, item.url))}" type="video/mp4">当前浏览器无法播放该视频。</video><div class="media-video__body"><strong>${escapeHtml(item.title)}</strong>${author}${duration}${publishedAt}${plays}${sales}${note}${source}</div></article>`;
+  }
+  const embedUrl = usable ? tiktokEmbedUrl(item.tiktokUrl) : null;
+  if (item.type === "video" && embedUrl) {
+    const note = item.note ? `<small>${escapeHtml(item.note)}</small>` : "";
+    const source = item.sourceUrl ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noreferrer">查看 FastMoss 来源</a>` : "";
+    return `<article class="media-video"><iframe class="media-video__player" src="${escapeHtml(embedUrl)}" title="${escapeHtml(item.title)}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="media-video__body"><strong>${escapeHtml(item.title)}</strong>${note}${source}</div></article>`;
   }
   if (!usable || item.type === "video") {
     const label = item.type === "video" ? "当前暂无可验证视频" : "当前暂无可验证图片";

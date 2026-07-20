@@ -1,4 +1,5 @@
 import { isPlatform, type RecommendationReport, type SourceLink } from "./types";
+import { tiktokVideoId } from "./tiktok";
 
 const LOCAL_FASTMOSS_VIDEO = /^\/media\/fastmoss-videos\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
 
@@ -154,6 +155,9 @@ export function validateReport(value: unknown): RecommendationReport {
       requireHttps(item.url, `素材${index + 1}链接`);
     }
     if (item.thumbnailUrl !== undefined) requireHttps(item.thumbnailUrl, `素材${index + 1}缩略图`);
+    if (item.tiktokUrl !== undefined && !tiktokVideoId(item.tiktokUrl as string)) {
+      throw new Error(`素材${index + 1} TikTok 视频链接无效`);
+    }
     if (item.sourceUrl !== undefined) {
       requireHttps(item.sourceUrl, `素材${index + 1} FastMoss 来源链接`);
       const sourceUrl = new URL(item.sourceUrl as string);

@@ -5,6 +5,7 @@ import { homedir } from "node:os";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mergeFastMossVideo } from "./fastmoss-video";
+import { FastMossApiError, searchFastMossProducts, type FastMossApiProduct } from "./fastmoss-api";
 import { collectFastMossReferenceVideo, type FastMossBrowserRunner } from "./fastmoss-video-browser";
 import { titleMatchesFastMossProfile, validateWebResearchPackage, type FastMossMatchProfile, type WebResearchCandidate } from "./import-web-research";
 
@@ -15,6 +16,7 @@ export interface RawFastMossRow {
 }
 
 export interface FastMossProductMatch {
+  productId?: string;
   title: string;
   productUrl: string;
   storeName: string;
@@ -197,7 +199,7 @@ export async function ensureFastMossSearchPage(run: FastMossBrowserRunner = runB
   throw new Error("FastMoss 自动登录后仍未进入商品搜索页；可能需要人工确认、账号验证或页面结构已变化。");
 }
 
-async function queryFastMoss(query: string): Promise<FastMossProductMatch[]> {
+async function queryFastMossBrowser(query: string): Promise<FastMossProductMatch[]> {
   await ensureFastMossSearchPage();
   await runBrowser(["eval", "--stdin"], `document.querySelector(".ant-modal-close")?.click(); document.querySelector("input.ant-radio-button-input[value='MX']")?.click(); true`);
   let mexicoSelected = false;
@@ -236,6 +238,45 @@ export async function validateFastMossCandidate(candidate: WebResearchCandidate)
       matches,
     },
   };
+}
+
+export interface FastMossQueryDependencies {
+  apiKey?: string;
+  apiSearch?: typeof searchFastMossProducts;
+  browserSearch?: (query: string) => Promise<FastMossProductMatch[]>;
+}
+
+function apiProductMatch(product: FastMossApiProduct): FastMossProductMatch {
+  return {
+    productId: product.productId,
+    title: product.title,
+    productUrl: `https://www.fastmoss.com/zh/e-commerce/detail/${product.productId}`,
+    storeName: product.shop.name,
+    storeUrl: `https://www.fastmoss.com/zh/shop-marketing/detail/${product.shop.sellerId}`,
+    priceMxn: product.priceMxn,
+    rating: null,
+    creatorOrderRate: null,
+    sales7d: product.sales7d,
+    gmv7dMxn: product.gmv7dMxn,
+    totalSales: product.totalSales,
+    totalGmvMxn: product.totalGmvMxn,
+    relatedCreators: product.relatedCreators,
+  };
+}
+
+export async function queryFastMoss(query: string, dependencies: FastMossQueryDependencies = {}): Promise<FastMossProductMatch[]> {
+  const apiKey = dependencies.apiKey ?? process.env.FASTMOSS_API_KEY;
+  const apiSearch = dependencies.apiSearch ?? searchFastMossProducts;
+  const browserSearch = dependencies.browserSearch ?? queryFastMossBrowser;
+  if (apiKey) {
+    try {
+      return (await apiSearch(query, apiKey)).map(apiProductMatch);
+    } catch (error) {
+      const reason = error instanceof FastMossApiError ? error.message : "unexpected error";
+      console.warn(`[FastMoss] OpenAPI product search failed (${reason}); using browser fallback.`);
+    }
+  }
+  return browserSearch(query);
 }
 
 export interface FastMossPackageDependencies {

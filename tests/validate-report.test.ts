@@ -3,6 +3,41 @@ import { validateReport } from "../app/lib/recommendations/validate";
 import { makeReport } from "./fixtures/report";
 
 describe("validateReport", () => {
+  it("accepts a verified TikTok video URL", () => {
+    const report = makeReport({
+      media: [{
+        type: "video",
+        title: "FastMoss reference video",
+        url: "https://www.tiktok.com/@seller/video/7523456789012345678",
+        tiktokUrl: "https://www.tiktok.com/@seller/video/7523456789012345678",
+        sourceUrl: "https://www.fastmoss.com/zh/media-source/video/123",
+        accessState: "available",
+        direct: true,
+        checkedAt: "2026-07-20T10:00:00.000Z",
+        sourceTitle: "FastMoss",
+      }],
+    });
+
+    expect(() => validateReport(report)).not.toThrow();
+  });
+
+  it.each([
+    "https://evil.example/@seller/video/7523456789012345678",
+    "https://www.tiktok.com/@seller/video/not-a-number",
+    "https://www.tiktok.com/player/v1/7523456789012345678",
+  ])("rejects an unsafe TikTok embed source: %s", (tiktokUrl) => {
+    const report = makeReport({
+      media: [{
+        type: "video",
+        title: "Unsafe TikTok video",
+        url: tiktokUrl,
+        tiktokUrl,
+      }],
+    });
+
+    expect(() => validateReport(report)).toThrow(/TikTok/);
+  });
+
   it("accepts a complete report", () => {
     expect(validateReport(makeReport()).slug).toBe("mini-thermal-printer");
   });

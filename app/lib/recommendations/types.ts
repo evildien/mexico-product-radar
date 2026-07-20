@@ -57,6 +57,7 @@ export interface MediaLink {
   title: string;
   url: string;
   thumbnailUrl?: string;
+  tiktokUrl?: string;
   sourceUrl?: string;
   author?: string;
   durationSeconds?: number;

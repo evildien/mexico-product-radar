@@ -20,6 +20,7 @@
     "data:import-web": "tsx scripts/import-web-research.ts",
     "data:validate-fastmoss": "tsx scripts/validate-fastmoss.ts",
     "fastmoss:setup-auth": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-fastmoss-auth.ps1",
+    "fastmoss:setup-api": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-fastmoss-api.ps1",
     "fastmoss:sync-history": "tsx scripts/sync-fastmoss-history.ts",
     "send:feishu": "tsx scripts/send-feishu.ts",
     "send:daily-feishu": "tsx scripts/send-daily-feishu.ts",

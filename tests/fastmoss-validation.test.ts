@@ -2,13 +2,14 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   assessFastMossMatches,
   defaultDependencies,
   ensureFastMossSearchPage,
   filterFastMossMatches,
   parseFastMossRow,
+  queryFastMoss,
   validateFastMossCandidate,
   validateFastMossPackage,
 } from "../scripts/validate-fastmoss";
@@ -42,6 +43,47 @@ const row = {
 };
 
 describe("FastMoss candidate validation", () => {
+  it("uses OpenAPI results without opening the browser", async () => {
+    const browserSearch = async () => { throw new Error("browser should not run"); };
+    const matches = await queryFastMoss("sensor light", {
+      apiKey: "test-key",
+      apiSearch: async () => [{
+        productId: "123",
+        title: "USB-C sensor light",
+        region: "MX",
+        categories: ["Home"],
+        commissionRate: 10,
+        priceMxn: 299,
+        sales7d: 350,
+        gmv7dMxn: 104650,
+        totalSales: 1200,
+        totalGmvMxn: 358800,
+        relatedCreators: 42,
+        shop: { sellerId: "shop-1", name: "Lighting MX" },
+      }],
+      browserSearch,
+    });
+
+    expect(matches).toMatchObject([{
+      productId: "123",
+      productUrl: "https://www.fastmoss.com/zh/e-commerce/detail/123",
+      storeUrl: "https://www.fastmoss.com/zh/shop-marketing/detail/shop-1",
+      sales7d: 350,
+    }]);
+  });
+
+  it("falls back to browser search when OpenAPI fails", async () => {
+    const browserMatches = [parseFastMossRow(row)];
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    await expect(queryFastMoss("sensor light", {
+      apiKey: "test-key",
+      apiSearch: async () => { throw new Error("quota"); },
+      browserSearch: async () => browserMatches,
+    })).resolves.toEqual(browserMatches);
+    expect(warning).toHaveBeenCalledWith(expect.stringMatching(/OpenAPI.*browser fallback/i));
+    warning.mockRestore();
+  });
+
   it("uses the real validation and video collection functions by default", () => {
     expect(defaultDependencies).toEqual({
       validateCandidate: validateFastMossCandidate,
