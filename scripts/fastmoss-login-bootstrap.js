@@ -50,6 +50,8 @@
     const passwordLogin = exactText("span", "\u5bc6\u7801\u767b\u5f55");
     const loginButton = exactText("button", "\u767b\u5f55");
     const noticeButton = exactText("button, div, span", "\u660e\u767d\u4e86");
+    const standaloneLoginEntry = Boolean(loginEntryVisible && !phoneTab && !passwordLogin && !loginButton && !noticeButton);
+    stableLoggedOutTicks = standaloneLoginEntry ? stableLoggedOutTicks + 1 : 0;
 
     if (noticeButton) {
       stableLoggedInTicks = 0;
@@ -73,16 +75,14 @@
       passwordLogin.click();
       return;
     }
-    if (!phoneTab && !passwordLogin && loginEntryVisible) {
+    if (standaloneLoginEntry) {
       stableLoggedInTicks = 0;
-      stableLoggedOutTicks += 1;
       if (stableLoggedOutTicks < 4) return;
       stableLoggedOutTicks = 0;
       phoneLoginSelected = false;
       clickExactText("div, span", "\u767b\u5f55/\u6ce8\u518c");
       return;
     }
-    stableLoggedOutTicks = 0;
     if (guestVisible || phoneTab || passwordLogin || loginButton) {
       stableLoggedInTicks = 0;
       return;

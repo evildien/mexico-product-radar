@@ -573,6 +573,49 @@ describe("FastMoss candidate validation", () => {
     expect(cleared).toBe(true);
   });
 
+  it("requires consecutive login-entry ticks before opening login", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    let tick: (() => void) | undefined;
+    let mode: "entry" | "phone" = "entry";
+    let loginClicks = 0;
+    const loginEntry = {
+      textContent: "登录/注册",
+      getClientRects: () => [{}],
+      click: () => { loginClicks += 1; },
+    };
+    const phoneTab = {
+      textContent: "手机号登录/注册",
+      getClientRects: () => [{}],
+      click: () => {},
+    };
+    runInNewContext(source, {
+      window: {},
+      document: {
+        body: { innerText: "" },
+        querySelector: () => null,
+        querySelectorAll: (selector: string) => {
+          if (selector === "div, span" && mode === "entry") return [loginEntry];
+          if (selector === "[role='tab']" && mode === "phone") return [phoneTab];
+          return [];
+        },
+      },
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => {},
+    });
+
+    tick?.();
+    tick?.();
+    mode = "phone";
+    tick?.();
+    mode = "entry";
+    tick?.();
+    tick?.();
+    expect(loginClicks).toBe(0);
+    tick?.();
+    tick?.();
+    expect(loginClicks).toBe(1);
+  });
+
   it("ignores hidden login entries but still clicks a visible entry", async () => {
     const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
     const runEntry = (visible: boolean) => {
