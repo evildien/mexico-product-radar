@@ -507,7 +507,7 @@ describe("FastMoss candidate validation", () => {
       clearInterval: () => {},
     });
 
-    tick?.();
+    for (let count = 0; count < 4; count += 1) tick?.();
     expect(clicks).toBe(1);
   });
 
@@ -541,6 +541,38 @@ describe("FastMoss candidate validation", () => {
     expect(clicks).toBe(0);
   });
 
+  it("does not open login for a transient login entry while the authenticated page hydrates", async () => {
+    const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
+    let tick: (() => void) | undefined;
+    let hydrated = false;
+    let clicks = 0;
+    let cleared = false;
+    const loginEntry = {
+      textContent: "登录/注册",
+      getClientRects: () => [{}],
+      click: () => { clicks += 1; },
+    };
+    runInNewContext(source, {
+      window: {},
+      document: {
+        body: { innerText: "" },
+        querySelector: (selector: string) => hydrated && selector === "input.ant-input[role='combobox']" ? {} : null,
+        querySelectorAll: (selector: string) => !hydrated && selector === "div, span" ? [loginEntry] : [],
+      },
+      setInterval: (callback: () => void) => { tick = callback; return 1; },
+      clearInterval: () => { cleared = true; },
+    });
+
+    tick?.();
+    tick?.();
+    tick?.();
+    hydrated = true;
+    for (let count = 0; count < 8; count += 1) tick?.();
+
+    expect(clicks).toBe(0);
+    expect(cleared).toBe(true);
+  });
+
   it("ignores hidden login entries but still clicks a visible entry", async () => {
     const source = await readFile(join(process.cwd(), "scripts/fastmoss-login-bootstrap.js"), "utf8");
     const runEntry = (visible: boolean) => {
@@ -572,7 +604,7 @@ describe("FastMoss candidate validation", () => {
     expect(hidden.result()).toEqual({ clicks: 0, cleared: true });
 
     const visible = runEntry(true);
-    visible.tick();
+    for (let count = 0; count < 4; count += 1) visible.tick();
     expect(visible.result()).toEqual({ clicks: 1, cleared: false });
   });
 

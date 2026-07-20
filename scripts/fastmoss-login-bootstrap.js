@@ -15,6 +15,7 @@
   };
 
   let stableLoggedInTicks = 0;
+  let stableLoggedOutTicks = 0;
   let phoneLoginSelected = false;
   let totalTicks = 0;
   let timer;
@@ -38,6 +39,7 @@
       typeof passwordInput.getClientRects !== "function" || passwordInput.getClientRects().length > 0);
     if (passwordVisible) {
       stableLoggedInTicks = 0;
+      stableLoggedOutTicks = 0;
       return;
     }
 
@@ -73,10 +75,14 @@
     }
     if (!phoneTab && !passwordLogin && loginEntryVisible) {
       stableLoggedInTicks = 0;
+      stableLoggedOutTicks += 1;
+      if (stableLoggedOutTicks < 4) return;
+      stableLoggedOutTicks = 0;
       phoneLoginSelected = false;
       clickExactText("div, span", "\u767b\u5f55/\u6ce8\u518c");
       return;
     }
+    stableLoggedOutTicks = 0;
     if (guestVisible || phoneTab || passwordLogin || loginButton) {
       stableLoggedInTicks = 0;
       return;
