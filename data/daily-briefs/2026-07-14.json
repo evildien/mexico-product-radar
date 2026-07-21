@@ -182,7 +182,7 @@
         "category": "旅行电子配件",
         "scenarios": ["机场出发前称重", "返程采购后复称", "包裹与户外装备称重"],
         "audience": ["国际旅行者", "留学生和商务出差者", "经常托运行李的家庭"],
-        "platforms": ["MKD"],
+        "platforms": ["ML"],
         "metrics": { "price": null, "currency": "USD", "sold": null, "rating": null, "reviews": null, "discount": null },
         "monthlyRevenueEstimate": { "status": "unavailable", "sourceProductUrl": null, "period": null, "estimatedMonthlyUnitsMin": null, "estimatedMonthlyUnitsMax": null, "unitPrice": null, "unitPriceCurrency": null, "mxnPerUsd": null, "fxCapturedAt": null, "fxSourceUrl": null, "fxPublisher": null, "method": null, "confidence": null, "sourceUrls": [], "unavailableReason": "可访问的是类目结果页，具体商品页受限且没有可复核的近30天单链接销量，不能严谨估算月销售额。" },
         "trend": {

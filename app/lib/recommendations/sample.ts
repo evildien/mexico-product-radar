@@ -7,8 +7,8 @@ export const SAMPLE_REPORT: RecommendationReport = {
   category: "便携打印设备",
   scenarios: ["学习笔记", "手账贴纸", "家庭收纳", "小商家标签"],
   audience: ["学生", "年轻女性", "手账用户", "微型商家"],
-  platforms: ["MKD", "TK", "TM"],
-  metrics: { price: 283.10, currency: "MXN", sold: null, rating: 4.8, reviews: null, discount: 5 },
+  platforms: ["ML", "TK", "TM"],
+  metrics: { price: 283.10, averageSellingPrice: 283.10, currency: "MXN", sold: null, rating: 4.8, reviews: null, discount: 5 },
   trend: {
     status: "hot", label: "稳定热卖",
     evidence: [

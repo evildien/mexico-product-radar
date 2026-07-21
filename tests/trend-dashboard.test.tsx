@@ -17,12 +17,12 @@ const batch: FastMossHomepageBatch = {
 describe("TrendDashboard", () => {
   it("shows verified snapshots and warns when history is too short for a trend curve", () => {
     const reports = [
-      makeReport({ date: "2026-07-17", slug: "motion-light", product: { zh: "人体感应灯", es: "Lámpara", keywords: ["sensor"] }, platforms: ["TK", "MKD"], category: "智能家居电器", trend: { status: "rising", label: "上升", evidence: [] } }),
+      makeReport({ date: "2026-07-17", slug: "motion-light", product: { zh: "人体感应灯", es: "Lámpara", keywords: ["sensor"] }, platforms: ["TK", "ML"], category: "智能家居电器", trend: { status: "rising", label: "上升", evidence: [] } }),
       makeReport({ date: "2026-07-14", slug: "luggage-scale", product: { zh: "便携行李秤", es: "Báscula", keywords: ["bascula"] }, platforms: ["TM"], category: "旅行电子配件" }),
     ];
     const html = renderToStaticMarkup(<TrendDashboard reports={reports} fastMossBatch={batch} />);
 
-    expect(html).toContain("趋势与信号");
+    expect(html).toContain("趋势看板");
     expect(html).toContain("暂不生成长期趋势曲线");
     expect(html).toContain("近7日真实销量快照");
     expect(html).toContain("USB-C充电式PIR人体感应灯");

@@ -117,7 +117,7 @@ export function validateReport(value: unknown): RecommendationReport {
   requireStringArray(value.audience, "目标人群");
 
   if (!Array.isArray(value.platforms) || value.platforms.length === 0 || value.platforms.some((item) => typeof item !== "string" || !isPlatform(item))) {
-    throw new Error("平台必须从 TK、MKD、TM 中选择至少一项");
+    throw new Error("平台必须从 TK、ML、TM 中选择至少一项");
   }
   if (!isObject(value.metrics)) throw new Error("基础数据不能为空");
   requireString(value.metrics.currency, "价格币种");

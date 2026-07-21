@@ -42,9 +42,10 @@ export function makeReport(overrides: Partial<RecommendationReport> = {}): Recom
     category: "便携打印设备",
     scenarios: ["学习笔记", "手账贴纸", "小商家标签"],
     audience: ["学生", "手账用户", "微型商家"],
-    platforms: ["MKD", "TK", "TM"],
+    platforms: ["ML", "TK", "TM"],
     metrics: {
       price: 278.91,
+      averageSellingPrice: 278.91,
       currency: "MXN",
       sold: 5000,
       rating: 4.8,

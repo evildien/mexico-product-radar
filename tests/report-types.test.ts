@@ -15,9 +15,10 @@ describe("RecommendationReport", () => {
       category: "便携打印设备",
       scenarios: ["学习笔记"],
       audience: ["学生"],
-      platforms: ["MKD", "TK"],
+      platforms: ["ML", "TK"],
       metrics: {
         price: 278.91,
+        averageSellingPrice: 278.91,
         currency: "MXN",
         sold: 5000,
         rating: 4.8,
@@ -44,7 +45,7 @@ describe("RecommendationReport", () => {
       sources: [],
     };
 
-    expect(report.platforms).toContain("MKD");
+    expect(report.platforms).toContain("ML");
     expect(isPlatform("TM")).toBe(true);
     expect(isPlatform("Amazon")).toBe(false);
   });

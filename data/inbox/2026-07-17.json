@@ -31,7 +31,7 @@
           "关注卫生的办公室和商户",
           "偏好免接触体验的人群"
         ],
-        "platforms": ["TK", "MKD", "TM"],
+        "platforms": ["TK", "ML", "TM"],
         "metrics": {
           "price": 228.8,
           "currency": "MXN",
@@ -200,7 +200,7 @@
           "需要免布线照明的人群",
           "想要低价改善收纳照明的用户"
         ],
-        "platforms": ["TK", "MKD", "TM"],
+        "platforms": ["TK", "ML", "TM"],
         "metrics": {
           "price": 129.35,
           "currency": "MXN",
@@ -369,7 +369,7 @@
           "低成本尝试智能家居的人群",
           "需要远程定时控制的人群"
         ],
-        "platforms": ["TK", "MKD", "TM"],
+        "platforms": ["TK", "ML", "TM"],
         "metrics": {
           "price": 163.77,
           "currency": "MXN",

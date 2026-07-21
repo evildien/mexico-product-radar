@@ -5,7 +5,7 @@ import { filterRecommendations } from "../lib/recommendations/filter";
 import type { RecommendationReport } from "../lib/recommendations/types";
 import { HistoryCard } from "./history-card";
 
-const PLATFORM_OPTIONS = ["TK", "MKD", "TM", "AMZ"] as const;
+const PLATFORM_OPTIONS = ["TK", "ML", "TM", "AMZ"] as const;
 
 export function ArchiveFilters({ items }: { items: RecommendationReport[] }) {
   const [q, setQ] = useState("");

@@ -1,6 +1,6 @@
 import type { Platform, RecommendationReport } from "../recommendations/types";
 
-const TREND_PLATFORMS = ["TK", "MKD", "TM"] as const satisfies readonly Platform[];
+const TREND_PLATFORMS = ["TK", "ML", "TM"] as const satisfies readonly Platform[];
 
 export function buildTrendSummary(reports: RecommendationReport[]) {
   const dates = [...new Set(reports.map((report) => report.date))].sort((left, right) => right.localeCompare(left));

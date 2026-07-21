@@ -11,7 +11,7 @@
         "category": "感应式个人与家居清洁电器",
         "scenarios": ["厨房洗手免接触出液", "卫生间泡沫洗手", "办公室公共区域卫生管理"],
         "audience": ["有儿童的家庭", "重视厨房卫生的人群", "小型办公室和商铺"],
-        "platforms": ["TK", "MKD", "TM"],
+        "platforms": ["TK", "ML", "TM"],
         "metrics": { "price": 219, "currency": "MXN", "sold": null, "rating": 4.4, "reviews": null, "discount": null },
         "monthlyRevenueEstimate": { "status": "unavailable", "sourceProductUrl": null, "period": null, "estimatedMonthlyUnitsMin": null, "estimatedMonthlyUnitsMax": null, "unitPrice": null, "unitPriceCurrency": null, "mxnPerUsd": null, "fxCapturedAt": null, "fxSourceUrl": null, "fxPublisher": null, "method": null, "confidence": null, "sourceUrls": [], "unavailableReason": "公开结果页没有同一商品可复核的近30天销量和成交均价，不能严谨估算月销售额。" },
         "trend": {
@@ -47,7 +47,7 @@
         "category": "感应照明电器",
         "scenarios": ["衣柜开门和靠近照明", "走廊与楼梯夜间照明", "厨房橱柜和储物间补光"],
         "audience": ["租房家庭", "有老人和儿童的家庭", "需要免布线照明的用户"],
-        "platforms": ["TK", "MKD", "TM"],
+        "platforms": ["TK", "ML", "TM"],
         "metrics": { "price": 69.99, "currency": "MXN", "sold": null, "rating": 4.4, "reviews": 17, "discount": null },
         "monthlyRevenueEstimate": { "status": "unavailable", "sourceProductUrl": null, "period": null, "estimatedMonthlyUnitsMin": null, "estimatedMonthlyUnitsMax": null, "unitPrice": null, "unitPriceCurrency": null, "mxnPerUsd": null, "fxCapturedAt": null, "fxSourceUrl": null, "fxPublisher": null, "method": null, "confidence": null, "sourceUrls": [], "unavailableReason": "公开页面没有可复核的近30天单链接销量，评分和累计评价不能替代月销量。" },
         "trend": {
@@ -83,7 +83,7 @@
         "category": "智能家居电器",
         "scenarios": ["远程开关灯具和小家电", "定时控制风扇或咖啡机", "离家后检查设备断电"],
         "audience": ["Alexa和Google Home用户", "租房家庭", "希望低成本入门智能家居的人群"],
-        "platforms": ["TK", "MKD", "TM"],
+        "platforms": ["TK", "ML", "TM"],
         "metrics": { "price": 229, "currency": "MXN", "sold": null, "rating": 4.8, "reviews": null, "discount": 23 },
         "monthlyRevenueEstimate": { "status": "unavailable", "sourceProductUrl": null, "period": null, "estimatedMonthlyUnitsMin": null, "estimatedMonthlyUnitsMax": null, "unitPrice": null, "unitPriceCurrency": null, "mxnPerUsd": null, "fxCapturedAt": null, "fxSourceUrl": null, "fxPublisher": null, "method": null, "confidence": null, "sourceUrls": [], "unavailableReason": "公开结果页没有同一商品可复核的近30天销量，不能根据类目排名估算单链接月销售额。" },
         "trend": {

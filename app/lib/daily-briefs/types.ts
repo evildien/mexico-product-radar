@@ -51,5 +51,5 @@ export interface DailyPlatformBrief {
 export const CHANNEL_PLATFORM = {
   "tiktok-mx": "TK",
   "temu-mx": "TM",
-  "mercado-libre-mx": "MKD",
+  "mercado-libre-mx": "ML",
 } as const;

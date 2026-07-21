@@ -1,4 +1,4 @@
-export const PLATFORMS = ["TK", "AMZ", "MKD", "TM"] as const;
+export const PLATFORMS = ["TK", "AMZ", "ML", "TM"] as const;
 
 export type Platform = (typeof PLATFORMS)[number];
 export type Verdict = "recommend" | "watch" | "reject";
@@ -86,6 +86,7 @@ export interface RecommendationReport {
   platforms: Platform[];
   metrics: {
     price: number | null;
+    averageSellingPrice: number | null;
     currency: string;
     sold: number | null;
     rating: number | null;

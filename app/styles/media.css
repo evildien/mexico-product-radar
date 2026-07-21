@@ -1,0 +1,234 @@
+.media-list,
+.source-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.media-list a,
+.source-list a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.media-list div,
+.source-list a {
+  flex: 1;
+}
+
+.media-list strong,
+.source-list strong {
+  display: block;
+  font-size: 12px;
+}
+
+.media-list small,
+.source-list span,
+.source-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.media-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #123136;
+  color: var(--teal);
+}
+
+.platform-analysis .source-list {
+  margin-top: 14px;
+}
+
+.source-card {
+  align-items: stretch !important;
+}
+
+.source-card--blocked,
+.source-card--invalid,
+.source-card--login-restricted,
+.source-card--unverified {
+  border-color: #5b3540 !important;
+  opacity: 0.82;
+}
+
+.source-badges {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.source-badges b {
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid #31565c;
+  color: var(--teal);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.source-card--blocked .source-badges b,
+.source-card--invalid .source-badges b,
+.source-card--login-restricted .source-badges b,
+.source-card--unverified .source-badges b {
+  border-color: #693647;
+  color: #fda4af;
+}
+
+.media-card img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.media-unavailable {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px dashed #603142;
+  background: #211622;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.media-unavailable strong {
+  display: block;
+  font-size: 12px;
+  color: #fda4af;
+}
+
+.media-unavailable small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.media-video {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 16px;
+  align-items: start;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.media-video video {
+  width: 100%;
+  max-height: 680px;
+  aspect-ratio: 9/16;
+  object-fit: contain;
+  border-radius: 9px;
+  background: #05080e;
+}
+
+.media-video__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.media-video__body > a {
+  display: inline !important;
+  align-self: flex-start;
+  border: 0 !important;
+  background: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: var(--teal);
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .media-video {
+    grid-template-columns: 1fr;
+  }
+  .media-video video {
+    max-height: 72vh;
+  }
+}
+
+.media-video__player {
+  width: 100%;
+  max-height: 680px;
+  aspect-ratio: 9/16;
+  border: 0;
+  border-radius: 9px;
+  background: #05080e;
+}
+
+@media (max-width: 600px) {
+  .media-video__player {
+    max-height: 72vh;
+  }
+}
+
+.media-card--clickable {
+  cursor: pointer;
+  border: none;
+  background: var(--panel);
+  text-align: left;
+}
+
+.media-card--clickable:hover {
+  box-shadow: 0 0 0 1px var(--teal);
+}
+
+.media-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.media-actions a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--teal);
+  text-decoration: none;
+}
+
+.media-actions a:hover {
+  border-color: var(--teal);
+}
+
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.92);
+  padding: 24px;
+  border: none;
+  width: 100%;
+  cursor: zoom-out;
+}
+
+.media-lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}

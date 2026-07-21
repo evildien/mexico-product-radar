@@ -32,6 +32,7 @@ function sharedRules(): string {
 export interface PromptFields {
   title: string;
   priceMxn: number | null;
+  averageSellingPrice: number | null;
   rating: number | null;
   creatorOrderRate: number | null;
   sales7d: number;
@@ -47,17 +48,19 @@ function buildTikTokPrompt(f: PromptFields): string {
     "你是 TikTok Shop 墨西哥市场的商品选品专家。根据以下产品信息，给出 150-250 字的平台专项分析建议：",
     "",
     `- 产品名称：${f.title}`,
-    `- 售价：${fmt(f.priceMxn, " MXN")}`,
+    `- 当前售价：${fmt(f.priceMxn, " MXN")}`,
+    `- 客单价/成交单价：${fmt(f.averageSellingPrice, " MXN")}（基于 GMV/销量估算）`,
     `- 店铺：${f.storeName}`,
     `- 评分：${fmt(f.rating, "/5")}`,
     `- 达人带货率：${fmt(f.creatorOrderRate, "%")}`,
     `- 近7天销量：${fmt(f.sales7d)}，GMV：${fmt(f.gmv7dMxn, " MXN")}`,
+    `- 累计销量：${fmt(f.totalSales)}，累计GMV：${fmt(f.totalGmvMxn, " MXN")}`,
     `- 关联达人：${fmt(f.relatedCreators)}`,
     "",
     "请围绕以下方面分析：",
     "1. 该产品在 TikTok 上的短视频传播潜力",
     "2. 目标用户画像和痛点匹配度",
-    "3. 采购成本与定价建议",
+    "3. 采购成本、当前售价与客单价之间的利润空间分析",
     "4. 达人合作与投流策略",
     "5. 近期的市场信号和增长机会",
     "",
@@ -70,7 +73,8 @@ function buildMLPrompt(f: PromptFields): string {
     "你是 Mercado Libre 墨西哥市场的商品选品专家。根据以下产品信息，给出 150-250 字的平台专项分析建议：",
     "",
     `- 产品名称：${f.title}`,
-    `- 售价：${fmt(f.priceMxn, " MXN")}`,
+    `- 当前售价：${fmt(f.priceMxn, " MXN")}`,
+    `- 客单价/成交单价：${fmt(f.averageSellingPrice, " MXN")}（基于 GMV/销量估算）`,
     `- 店铺：${f.storeName}`,
     `- 评分：${fmt(f.rating, "/5")}`,
     `- 近7天销量：${fmt(f.sales7d)}，GMV：${fmt(f.gmv7dMxn, " MXN")}`,
@@ -78,7 +82,7 @@ function buildMLPrompt(f: PromptFields): string {
     "",
     "请围绕以下方面分析：",
     "1. 墨西哥本地消费者的实际需求与购买场景",
-    "2. 价格敏感度和价格带竞争力",
+    "2. 价格敏感度、客单价与当前售价的竞争力",
     "3. 平台搜索热度和竞争格局",
     "4. 物流适配与售后风险",
     "5. 站内推广机会（优惠券、套装、本地化标题）",
@@ -92,7 +96,8 @@ function buildTemuPrompt(f: PromptFields): string {
     "你是 Temu 墨西哥市场的商品选品专家。根据以下产品信息，给出 150-250 字的平台专项分析建议：",
     "",
     `- 产品名称：${f.title}`,
-    `- 售价：${fmt(f.priceMxn, " MXN")}`,
+    `- 当前售价：${fmt(f.priceMxn, " MXN")}`,
+    `- 客单价/成交单价：${fmt(f.averageSellingPrice, " MXN")}（基于 GMV/销量估算）`,
     `- 店铺：${f.storeName}`,
     `- 评分：${fmt(f.rating, "/5")}`,
     `- 近7天销量：${fmt(f.sales7d)}，GMV：${fmt(f.gmv7dMxn, " MXN")}`,
@@ -100,7 +105,7 @@ function buildTemuPrompt(f: PromptFields): string {
     "",
     "请围绕以下方面分析：",
     "1. 低价定位与 Temu 用户匹配度",
-    "2. 供应链优势与出厂价评估",
+    "2. 供应链优势、出厂价与当前售价的利润空间",
     "3. 同类竞品在 Temu 上的价格和销量表现",
     "4. 包邮策略下的利润空间",
     "5. 标题优化和主图吸引力的提升方向",

@@ -71,7 +71,7 @@ describe("RecommendationReport", () => {
       category: "便携打印设备",
       scenarios: ["学习笔记"],
       audience: ["学生"],
-      platforms: ["MKD", "TK"],
+      platforms: ["ML", "TK"],
       metrics: { price: 278.91, currency: "MXN", sold: 5000, rating: 4.8, reviews: 947, discount: 47 },
       trend: { status: "hot", label: "稳定热卖", evidence: [] },
       reasons: ["已有公开销量验证"],
@@ -83,7 +83,7 @@ describe("RecommendationReport", () => {
       media: [],
       sources: [],
     };
-    expect(report.platforms).toContain("MKD");
+    expect(report.platforms).toContain("ML");
   });
 });
 ```
@@ -96,7 +96,7 @@ Expected: FAIL because `app/lib/recommendations/types.ts` does not exist.
 
 - [ ] **Step 4: Add the shared types and database migration**
 
-Define exact unions `Platform = "TK" | "MKD" | "TM"`, `Verdict = "recommend" | "watch" | "reject"`, `TrendStatus = "hot" | "rising" | "stable"`, and the nested fields used in Step 2. Create one SQL migration with table columns `id`, `date`, `slug`, `product_zh`, `product_es`, `keywords`, `category`, `platforms`, `price`, `currency`, `trend_status`, `verdict`, `report_json`, `feishu_status`, `feishu_error`, `feishu_pushed_at`, and `created_at`; add unique indexes for `slug` and `date`.
+Define exact unions `Platform = "TK" | "ML" | "TM"`, `Verdict = "recommend" | "watch" | "reject"`, `TrendStatus = "hot" | "rising" | "stable"`, and the nested fields used in Step 2. Create one SQL migration with table columns `id`, `date`, `slug`, `product_zh`, `product_es`, `keywords`, `category`, `platforms`, `price`, `currency`, `trend_status`, `verdict`, `report_json`, `feishu_status`, `feishu_error`, `feishu_pushed_at`, and `created_at`; add unique indexes for `slug` and `date`.
 
 - [ ] **Step 5: Run tests and commit**
 

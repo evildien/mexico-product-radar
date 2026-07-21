@@ -233,7 +233,7 @@
         "category": "汽车应急与便携工具",
         "scenarios": ["汽车轮胎应急补气", "摩托车和自行车充气", "球类与户外用品充气"],
         "audience": ["墨西哥汽车车主", "摩托车和自行车用户", "长途出行家庭"],
-        "platforms": ["MKD"],
+        "platforms": ["ML"],
         "metrics": { "price": null, "currency": "MXN", "sold": null, "rating": null, "reviews": null, "discount": null },
         "trend": {
           "status": "stable",

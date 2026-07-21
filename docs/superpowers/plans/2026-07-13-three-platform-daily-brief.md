@@ -35,7 +35,7 @@
 - Produces: `DailyChannel`, `OpportunityScores`, `PlatformRecommendation`, `DailyRankingItem`, `DailyPlatformBrief`, and `validateDailyBrief(value: unknown): DailyPlatformBrief`.
 - Consumes: `RecommendationReport` from `app/lib/recommendations/types.ts`.
 
-Extend the legacy platform enum with `AMZ` and its user-facing label while preserving `TK`, `MKD`, and `TM`. Daily channels map to `TK`, `AMZ`, and `MKD`; Temu remains available for historical reports and archive filters but is not one of the three daily channels.
+Extend the legacy platform enum with `AMZ` and its user-facing label while preserving `TK`, `ML`, and `TM`. Daily channels map to `TK`, `AMZ`, and `ML`; Temu remains available for historical reports and archive filters but is not one of the three daily channels.
 
 - [ ] **Step 1: Write the failing validation tests**
 

@@ -1,8 +1,9 @@
-import { env } from "cloudflare:workers";
 import { createIngestionHandler } from "../../lib/ingestion";
 import { filterRecommendations } from "../../lib/recommendations/filter";
 import { type D1DatabaseLike } from "../../lib/recommendations/repository";
 import { getAllReports } from "../../lib/recommendations/server";
+
+export const dynamic = "force-static";
 
 type RuntimeEnv = {
   DB: D1DatabaseLike;
@@ -12,7 +13,12 @@ type RuntimeEnv = {
   PUBLIC_SITE_ORIGIN?: string;
 };
 
-function runtime(): RuntimeEnv {
+async function runtime(): Promise<RuntimeEnv> {
+  // cloudflare:workers is only available in the Workers runtime; dynamic import keeps
+  // local/static builds from failing when the module cannot be resolved.
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore
+  const { env } = await import("cloudflare:workers");
   return env as unknown as RuntimeEnv;
 }
 
@@ -32,7 +38,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const values = runtime();
+  const values = await runtime();
   if (!values.INGEST_TOKEN) {
     return Response.json({ code: "NOT_CONFIGURED", error: "写入服务尚未配置" }, { status: 503 });
   }

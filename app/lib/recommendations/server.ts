@@ -1,4 +1,3 @@
-import { env } from "cloudflare:workers";
 import { getRecommendation, listRecommendations, type D1DatabaseLike } from "./repository";
 import { STATIC_REPORTS } from "./static-data";
 import type { RecommendationReport } from "./types";
@@ -10,12 +9,19 @@ function allStaticReports(): RecommendationReport[] {
   return mergeStaticReports(STATIC_REPORTS, STATIC_DAILY_BRIEFS, STATIC_FASTMOSS_REPORTS);
 }
 
-function runtimeDb(): D1DatabaseLike | null {
-  try { return (env as unknown as { DB?: D1DatabaseLike }).DB ?? null; } catch { return null; }
+async function runtimeDb(): Promise<D1DatabaseLike | null> {
+  try {
+    // cloudflare:workers is only available in the Workers runtime; dynamic import keeps
+    // local/static builds from failing when the module cannot be resolved.
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
+    const { env } = await import("cloudflare:workers");
+    return (env as unknown as { DB?: D1DatabaseLike }).DB ?? null;
+  } catch { return null; }
 }
 
 export async function getAllReports(): Promise<RecommendationReport[]> {
-  const db = runtimeDb();
+  const db = await runtimeDb();
   const staticReports = allStaticReports();
   if (!db) return staticReports;
   try {
@@ -27,7 +33,7 @@ export async function getAllReports(): Promise<RecommendationReport[]> {
 export async function getReport(slug: string): Promise<RecommendationReport | null> {
   const fastMossReport = STATIC_FASTMOSS_REPORTS.find((report) => report.slug === slug);
   if (fastMossReport) return fastMossReport;
-  const db = runtimeDb();
+  const db = await runtimeDb();
   if (db) { try { const report = await getRecommendation(db, slug); if (report) return report; } catch { /* sample is available until migration */ } }
   return allStaticReports().find((report) => report.slug === slug) ?? null;
 }

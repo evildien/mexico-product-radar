@@ -1,118 +1,124 @@
-# vinext-starter
+# 墨西哥选品雷达（Mexico Product Radar）
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+每天为墨西哥三大电商平台（TikTok Shop / Mercado Libre / Temu）各推荐一款「带电或带芯片」的潜力新品，并给出「打样 / 观察 / 跳过」的决策建议。
 
-## Prerequisites
+---
 
-- Node.js `>=22.13.0`
+## 核心价值
 
-## Quick Start
+- **自动化采集**：每日抓取三平台公开 listing、价格、说明书、视频
+- **市场验证**：通过 FastMoss 真实销量与 GMV 数据交叉验证需求
+- **AI 决策支持**：自动生成推荐理由、风险清单、下一步行动
+- **决策看板**：一屏看清今日三平台结论与完整证据链
+- **历史归档**：可检索往期推荐与趋势变化
+
+> 目标用户：面向墨西哥市场的电商运营、采购与决策团队。
+
+---
+
+## 数据源
+
+| 平台 | 数据来源 | 说明 |
+|---|---|---|
+| TikTok Shop México | FastMoss API | 真实 7 日销量、GMV、头部商品 |
+| Mercado Libre México | 公开搜索页 + 说明书 | 本地定价、评论、电压/认证信息 |
+| Temu México | 公开搜索页 + 说明书 | 低价策略、规格、供应链线索 |
+| 交叉验证 | FastMoss 外部市场信号 | 对 ML / Temu 提供外部需求验证信号 |
+
+---
+
+## 核心流程
+
+```
+每日公开采集
+    ↓
+候选产品筛选（带电 / 带芯片 / 墨西哥本地适配）
+    ↓
+FastMoss 市场验证（销量、GMV、相关性）
+    ↓
+AI 运营分析（推荐理由 / 风险 / 下一步）
+    ↓
+三平台决策看板 + 单品详情页
+    ↓
+静态站点导出（GitHub Pages / Cloudflare Pages）
+```
+
+---
+
+## 页面说明
+
+| 路由 | 用途 |
+|---|---|
+| `/` | 今日三平台新品决策看板 |
+| `/recommendations/:slug` | 单个产品完整分析（市场验证、AI 建议、供应链、风险） |
+| `/archive` | 历史推荐检索与筛选 |
+| `/trends` | 品类与平台趋势看板 |
+
+---
+
+## 本地开发
 
 ```bash
-npm install
-npm run build
-npm run db:setup:local
-npm run dev
+# 安装依赖
+pnpm install
+
+# 启动开发服务器
+pnpm dev
+
+# 运行测试
+pnpm test
+
+# 类型检查
+pnpm typecheck
+
+# 构建静态站点
+pnpm pages:build
 ```
 
-The local app runs at `http://localhost:3000/`. Port `5173` may be used by a
-different project on the same machine. Run `npm run db:setup:local` after a
-fresh local database is created so the recommendation API has its table.
-Local recommendation writes use the ignored `.dev.vars` file with
-`INGEST_TOKEN=local-dev-token`; Feishu is intentionally disabled for now.
+---
 
-To check whether the URLs recorded in the reports are reachable, run
-`npm run data:verify`. This command validates the report JSON first, then sends
-one bounded HTTP request per unique source/media URL. `reachable` means only
-that the URL returned a successful HTTP response and did not end on an obvious
-login, captcha, or account-verification path; it does not prove price,
-sales, demand, or trend claims. Sources already marked `blocked`, `invalid`, or
-`unverified` remain audit results and do not make the command fail. Use
-`npm run data:verify -- --strict` as a release gate; it fails when a source
-marked `available` cannot be reached.
-Use `npm run data:verify -- --json --out work/source-verification/latest.json` to
-save a structured audit file. The output path is created when needed; without
-`--out`, no audit file is written.
+## 常用脚本
 
-This starter does not use `wrangler.jsonc`.
+| 脚本 | 说明 |
+|---|---|
+| `pnpm data:validate-fastmoss` | 用 FastMoss API 验证候选产品 |
+| `pnpm data:import-web` | 导入验证后的数据到站点 |
+| `pnpm data:verify-sources` | 校验产品来源与证据链 |
+| `pnpm sync:fastmoss` | 同步 FastMoss 历史数据 |
+| `pnpm pages:deploy` | 部署到静态托管 |
 
-## Included Shape
+---
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+## 环境变量
 
-## Workspace Auth Headers
+复制 `.env.example` 为 `.env`，并填写：
 
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
+```bash
+# FastMoss API
+FASTMOSS_API_KEY=your_fastmoss_api_key
 
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+# 可选：Cloudflare D1 / Workers
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_DATABASE_ID=
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+---
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+## 项目结构
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+```
+app/                  # Next.js 应用与页面
+  components/         # 可复用组件
+  lib/                # 业务逻辑、类型、AI 生成
+  recommendations/    # 单品详情页
+data/                 # 每日采集与验证数据
+scripts/              # 数据采集与同步脚本
+tests/                # 测试套件
+docs/                 # 设计文档与规划
+```
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+---
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+## 许可证
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+内部项目，暂不开放外部使用。

@@ -1,4 +1,11 @@
-import { getReport } from "../../../lib/recommendations/server";
+import { getAllReports, getReport } from "../../../lib/recommendations/server";
+
+export const dynamic = "force-static";
+
+export async function generateStaticParams() {
+  const reports = await getAllReports();
+  return reports.map((report) => ({ slug: report.slug }));
+}
 
 export async function GET(
   _request: Request,

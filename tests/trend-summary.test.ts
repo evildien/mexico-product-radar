@@ -5,7 +5,7 @@ import { makeReport } from "./fixtures/report";
 describe("buildTrendSummary", () => {
   it("summarizes only recorded dates and evidence without extrapolation", () => {
     const reports = [
-      makeReport({ date: "2026-07-17", slug: "motion-light", category: "智能家居电器", platforms: ["TK", "MKD"], verdict: "recommend", trend: { status: "rising", label: "上升", evidence: [] } }),
+      makeReport({ date: "2026-07-17", slug: "motion-light", category: "智能家居电器", platforms: ["TK", "ML"], verdict: "recommend", trend: { status: "rising", label: "上升", evidence: [] } }),
       makeReport({ date: "2026-07-17", slug: "smart-plug", category: "智能家居电器", platforms: ["TK"], verdict: "watch" }),
       makeReport({ date: "2026-07-14", slug: "luggage-scale", category: "旅行电子配件", platforms: ["TM"], verdict: "recommend", trend: { status: "stable", label: "稳定", evidence: [] } }),
     ];
@@ -24,7 +24,7 @@ describe("buildTrendSummary", () => {
     });
     expect(summary.platforms).toEqual([
       { platform: "TK", count: 2 },
-      { platform: "MKD", count: 1 },
+      { platform: "ML", count: 1 },
       { platform: "TM", count: 1 },
     ]);
     expect(summary.categories).toEqual([

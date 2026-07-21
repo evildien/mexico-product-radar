@@ -12,7 +12,7 @@ describe("archive filters", () => {
   });
 
   it("filters by platform and verdict", () => {
-    expect(filterRecommendations(items, { platform: "MKD", verdict: "recommend" })).toHaveLength(1);
+    expect(filterRecommendations(items, { platform: "ML", verdict: "recommend" })).toHaveLength(1);
     expect(filterRecommendations(items, { platform: "TK", verdict: "watch" })).toHaveLength(0);
   });
 

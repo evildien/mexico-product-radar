@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { MediaLink } from "../app/lib/recommendations/types";
+import type { MediaLink, MonthlyRevenueEstimate, RecommendationReport } from "../app/lib/recommendations/types";
 import { generateIntelligence as defaultGenerateIntelligence, type PromptFields } from "../app/lib/intelligence/generate";
 import type { PlatformKey } from "../app/lib/intelligence/types";
 import { mergeFastMossVideo } from "./fastmoss-video";
@@ -299,16 +299,25 @@ export const defaultDependencies: FastMossPackageDependencies = {
 function platformToKey(platform: string): PlatformKey | null {
   switch (platform) {
     case "TK": return "tiktok-mx";
-    case "MKD": return "mercado-libre-mx";
+    case "ML": return "mercado-libre-mx";
     case "TM": return "temu-mx";
     default: return null;
   }
+}
+
+function averageSellingPriceMxn(match: FastMossProductMatch): number | null {
+  if (match.sales7d > 0 && match.gmv7dMxn > 0) {
+    const value = match.gmv7dMxn / match.sales7d;
+    if (Number.isFinite(value)) return Math.round(value * 100) / 100;
+  }
+  return null;
 }
 
 function toPromptFields(match: FastMossProductMatch): PromptFields {
   return {
     title: match.title,
     priceMxn: match.priceMxn,
+    averageSellingPrice: averageSellingPriceMxn(match),
     rating: match.rating,
     creatorOrderRate: match.creatorOrderRate,
     sales7d: match.sales7d,
@@ -317,6 +326,53 @@ function toPromptFields(match: FastMossProductMatch): PromptFields {
     totalGmvMxn: match.totalGmvMxn,
     relatedCreators: match.relatedCreators,
     storeName: match.storeName,
+  };
+}
+
+function buildFastMossMonthlyRevenueEstimate(match: FastMossProductMatch, reportDate: string): MonthlyRevenueEstimate {
+  const dailyAvg = match.sales7d > 0 ? match.sales7d / 7 : 0;
+  const monthlyMin = Math.round(dailyAvg * 28);
+  const monthlyMax = Math.round(dailyAvg * 31);
+  const period = reportDate.slice(0, 7);
+  return {
+    status: "available",
+    sourceProductUrl: match.productUrl ?? null,
+    period,
+    estimatedMonthlyUnitsMin: monthlyMin,
+    estimatedMonthlyUnitsMax: monthlyMax,
+    unitPrice: match.priceMxn ?? averageSellingPriceMxn(match),
+    unitPriceCurrency: "MXN",
+    mxnPerUsd: 17.5,
+    fxCapturedAt: reportDate,
+    fxSourceUrl: match.productUrl ?? null,
+    fxPublisher: "FastMoss",
+    method: `基于 FastMoss 墨西哥站近 7 天销量 ${match.sales7d} 件外推月销量，单价 ${match.priceMxn ?? averageSellingPriceMxn(match)} MXN，汇率 1 USD = 17.5 MXN。`,
+    confidence: match.sales7d >= 100 ? "medium" : "low",
+    sourceUrls: match.productUrl ? [match.productUrl] : [],
+    unavailableReason: null,
+  };
+}
+
+function mergeFastMossMetrics(report: RecommendationReport, match: FastMossProductMatch): RecommendationReport {
+  const hasPrice = match.priceMxn !== null && match.priceMxn !== undefined;
+  const monthlyRevenueEstimate = hasPrice || averageSellingPriceMxn(match) !== null
+    ? buildFastMossMonthlyRevenueEstimate(match, report.date)
+    : report.monthlyRevenueEstimate;
+  return {
+    ...report,
+    metrics: {
+      ...report.metrics,
+      price: match.priceMxn ?? averageSellingPriceMxn(match) ?? report.metrics.price,
+      currency: "MXN",
+      sold: match.totalSales ?? report.metrics.sold ?? match.sales7d,
+      averageSellingPrice: averageSellingPriceMxn(match),
+    },
+    supplyChain: {
+      ...report.supplyChain,
+      retailMxnMin: match.priceMxn ?? averageSellingPriceMxn(match) ?? report.supplyChain.retailMxnMin,
+      retailMxnMax: match.priceMxn ?? averageSellingPriceMxn(match) ?? report.supplyChain.retailMxnMax,
+    },
+    monthlyRevenueEstimate,
   };
 }
 
@@ -355,6 +411,8 @@ export async function validateFastMossPackage(
   const candidates = [];
   for (const candidate of pkg.candidates) {
     const validated = await dependencies.validateCandidate(candidate);
+    const match = validated.fastMossValidation.matches[0];
+    const reportWithMetrics = match ? mergeFastMossMetrics(validated.report, match) : validated.report;
     const video = await dependencies.collectVideo({
       root,
       date: candidate.report.date,
@@ -364,25 +422,29 @@ export async function validateFastMossPackage(
       run: runBrowser,
     });
     const mediaWithProductImage = mergeFastMossProductImage(
-      validated.report.media,
+      reportWithMetrics.media,
       validated.fastMossValidation.matches[0],
       validated.fastMossValidation.checkedAt,
     );
     const media = video === null ? mediaWithProductImage : mergeFastMossVideo(mediaWithProductImage, video);
 
     let intelligence: string | undefined;
-    const match = validated.fastMossValidation.matches[0];
     const generateIntel = dependencies.generateIntelligence ?? defaultGenerateIntelligence;
     if (match && generateIntel) {
       const primaryPlatform = candidate.report.platforms[0];
       const key = platformToKey(primaryPlatform);
       if (key) {
-        const result = await generateIntel(toPromptFields(match), key);
-        intelligence = result?.text ?? undefined;
+        try {
+          const result = await generateIntel(toPromptFields(match), key);
+          intelligence = result?.text ?? undefined;
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          console.error(`[intelligence] ${candidate.report.slug} 生成失败：${msg}`);
+        }
       }
     }
 
-    candidates.push({ ...validated, report: { ...validated.report, media, intelligence } });
+    candidates.push({ ...validated, report: { ...reportWithMetrics, media, intelligence } });
   }
   const validatedPackage = validateWebResearchPackage({ candidates });
   await mkdir(dirname(outputPath), { recursive: true });

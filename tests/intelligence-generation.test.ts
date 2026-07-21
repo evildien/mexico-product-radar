@@ -4,6 +4,7 @@ import { generateIntelligence, type PromptFields } from "../app/lib/intelligence
 const validFields: PromptFields = {
   title: "Mini impresora termica portatil",
   priceMxn: 278,
+  averageSellingPrice: 278,
   rating: 4.8,
   creatorOrderRate: 12,
   sales7d: 52,

@@ -75,7 +75,7 @@ describe("evidence quality assessment", () => {
   it("requires two usable publishers and Mexico evidence for hot or rising claims", () => {
     const onlyOne = source({ publisher: "One Publisher", geo: "GLOBAL" });
     const report = auditedReport({
-      metrics: { price: null, currency: "MXN", sold: null, rating: null, reviews: null, discount: null },
+      metrics: { price: null, averageSellingPrice: null, currency: "MXN", sold: null, rating: null, reviews: null, discount: null },
       trend: { status: "rising", label: "待复核", evidence: [
         { ...onlyOne, signal: "全球趋势" },
         { ...onlyOne, url: "https://example.com/second", signal: "同发布方信号" },

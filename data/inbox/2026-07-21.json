@@ -1,0 +1,481 @@
+{
+  "candidates": [
+    {
+      "slug": "niimbot-d11-label-maker-mx-2026-07-21",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "niimbot d11",
+        "requiredTitleGroups": [["niimbot"], ["d11"], ["label", "impresora", "etiqueta"]],
+        "excludedTitleTerms": ["d101", "b21", "b1", "b3s"]
+      },
+      "report": {
+        "date": "2026-07-21",
+        "slug": "niimbot-d11-label-maker-mx-2026-07-21",
+        "product": {
+          "zh": "NIIMBOT D11-H 蓝牙热敏标签打印机",
+          "es": "Impresora termica de etiquetas NIIMBOT D11-H por Bluetooth",
+          "keywords": [
+            "niimbot d11",
+            "impresora termica bluetooth",
+            "mini impresora etiquetas"
+          ]
+        },
+        "category": "便携标签打印小电器",
+        "scenarios": [
+          "家庭收纳和厨房调味标签",
+          "跨境卖家发货与仓位整理",
+          "短视频展示即打即贴和模板玩法"
+        ],
+        "audience": [
+          "家庭整理和手帐用户",
+          "小商家与个体卖家",
+          "喜欢低门槛桌面效率工具的人群"
+        ],
+        "platforms": ["TK", "ML", "TM"],
+        "metrics": {
+          "price": 525.3,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.8,
+          "reviews": null,
+          "discount": null
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "2026-07-21 可访问公开页面未提供可核验的单 SKU 30 天销量口径。"
+        },
+        "trend": {
+          "status": "rising",
+          "label": "Mercado Libre 墨西哥仍可见 D11 和便携热敏打印机结果，NIIMBOT 官方页面明确给出 1500mAh 电池、Bluetooth 4.0 和 USB-C 充电，满足带电带芯片门槛。",
+          "evidence": [
+            {
+              "signal": "2026-07-21 的搜索结果摘要仍显示 NIIMBOT D11 便携热敏打印机在墨西哥有明确商品位和价格信号，说明该品类仍在本地平台持续供给。",
+              "title": "Impresora Portatil Bluetooth | MercadoLibre",
+              "url": "https://listado.mercadolibre.com.mx/impresora-portatil-bluetooth",
+              "capturedAt": "2026-07-21",
+              "note": "搜索引擎摘要展示了 AIYIN D11 等蓝牙热敏打印机标题与 MXN 价格；直接打开 Mercado Libre 列表页在 Codex 浏览中返回 403，因此保留为阻断来源而非记为零需求。",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "blocked",
+              "supports": ["demand", "trend", "price", "rating"],
+              "geo": "MX",
+              "timeWindow": "2026-07-21 search result snippet",
+              "checkedAt": "2026-07-21T10:55:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "NIIMBOT 官方商品页明确写出 D11-H 的 1500mAh 电池、Bluetooth 4.0、10 米无线距离和 USB-C 充电口，是直接的带电与通信芯片证据。",
+              "title": "Niimbot D11 Label Maker",
+              "url": "https://www.niimbotlabel.com/products/niimbot-d11-label-maker",
+              "capturedAt": "2026-07-21",
+              "note": "官方页 Product Details 与 Specification 区块明确给出 Battery 1500mAh、Connection Bluetooth 4.0、Charging Port USB-C。",
+              "publisher": "Niimbot Label Maker",
+              "grade": "B",
+              "sourceType": "manufacturer-spec",
+              "accessState": "available",
+              "supports": ["specification"],
+              "geo": "GLOBAL",
+              "timeWindow": "page reviewed on 2026-07-21",
+              "checkedAt": "2026-07-21T10:58:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "即连即打的演示效果非常适合短视频带货。",
+          "1500mAh 电池、USB-C 充电和 Bluetooth 4.0 让带电带芯片门槛证据充分。",
+          "标签耗材可复购，若 FastMoss 短期成交成立则有持续消耗品空间。"
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "需要继续核对打印头寿命、标签兼容性、App 稳定性和耗材复购质量。"
+        },
+        "electronics": {
+          "battery": "NIIMBOT 官方页面在规格区明确写出 Battery 1500mAh。",
+          "charging": "同一规格区明确写出 Charging Port USB-C，属于可充电便携设备。",
+          "chip": "官方规格明确写出 Connection 为 Bluetooth 4.0，并配套手机 App 连接，这是明确的无线通信模组证据。"
+        },
+        "risks": [
+          "App 权限和连接稳定性会直接影响差评。",
+          "低价替代品多，品牌溢价和耗材锁定需要继续验证。",
+          "如果 FastMoss 近 7 日成交偏弱，则不适合直接放大测试。"
+        ],
+        "nextAction": "先用 FastMoss 验证墨西哥近 7 日真实成交，再决定是否比较标签耗材、打印清晰度和复购率。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "title": "Impresora Portatil Bluetooth | MercadoLibre",
+            "url": "https://listado.mercadolibre.com.mx/impresora-portatil-bluetooth",
+            "capturedAt": "2026-07-21",
+            "note": "搜索结果摘要显示 AIYIN D11 蓝牙热敏打印机与价格信号；Mercado Libre 直连列表页在 Codex 中返回 403。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "blocked",
+            "supports": ["demand", "price", "trend", "rating"],
+            "geo": "MX",
+            "timeWindow": "2026-07-21 search result snippet",
+            "checkedAt": "2026-07-21T10:55:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Niimbot D11 Label Maker",
+            "url": "https://www.niimbotlabel.com/products/niimbot-d11-label-maker",
+            "capturedAt": "2026-07-21",
+            "note": "官方规格页明确写出 1500mAh 电池、Bluetooth 4.0、10M 无线距离与 USB-C 充电。",
+            "publisher": "Niimbot Label Maker",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": ["specification"],
+            "geo": "GLOBAL",
+            "timeWindow": "page reviewed on 2026-07-21",
+            "checkedAt": "2026-07-21T10:58:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-smart-led-strip-mx-2026-07-21",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "tira led wifi alexa",
+        "requiredTitleGroups": [["tira"], ["led"], ["wifi"], ["alexa", "google"]],
+        "excludedTitleTerms": ["auto", "carro", "usb", "neon"]
+      },
+      "report": {
+        "date": "2026-07-21",
+        "slug": "wifi-smart-led-strip-mx-2026-07-21",
+        "product": {
+          "zh": "Wi‑Fi 智能 LED 灯带套装",
+          "es": "Tira de luces LED inteligente Wi-Fi compatible con Alexa y Google Home",
+          "keywords": [
+            "tira led wifi",
+            "tira led alexa",
+            "luces led app control"
+          ]
+        },
+        "category": "智能氛围照明",
+        "scenarios": [
+          "卧室和电竞房氛围灯改造",
+          "节日派对和彩光音乐同步",
+          "语音控制和定时开关演示"
+        ],
+        "audience": [
+          "租房和宿舍场景用户",
+          "游戏和直播房间布光用户",
+          "首次尝试智能家居的低客单人群"
+        ],
+        "platforms": ["TK", "ML", "TM"],
+        "metrics": {
+          "price": 146.15,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.5,
+          "reviews": 4045,
+          "discount": null
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "2026-07-21 可访问公开页面未提供可核验的单 SKU 30 天销量口径。"
+        },
+        "trend": {
+          "status": "hot",
+          "label": "Mercado Libre 墨西哥搜索摘要仍显示多款 Wi‑Fi 灯带带有 Alexa/Google Home、4.5 评分和高评论量，WB5 控制器手册又直接确认 Wi‑Fi 2.4GHz、Bluetooth 和 APP/语音控制，是强带电控制器品类。",
+          "evidence": [
+            {
+              "signal": "2026-07-21 的搜索结果摘要展示了多款 Wi‑Fi LED 灯带，含 Alexa/Google Home 文案、约 146 MXN 的价格与 4,045 条评论，说明品类在墨西哥仍具备高曝光和高供给。",
+              "title": "Led | MercadoLibre",
+              "url": "https://listado.mercadolibre.com.mx/led",
+              "capturedAt": "2026-07-21",
+              "note": "搜索引擎摘要直接展示了 Bylifity Wi‑Fi 灯带的标题、价格、评分与评论量；Mercado Libre 直连列表页在 Codex 中通常受限，保留为平台需求线索。",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "unverified",
+              "supports": ["demand", "trend", "price", "rating", "reviews"],
+              "geo": "MX",
+              "timeWindow": "2026-07-21 search result snippet",
+              "checkedAt": "2026-07-21T11:03:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "WB5 官方手册明确写出 WiFi Smart LED Products、Bluetooth wireless control、third-party voice control support 和 WiFi-IEEE 802.11b/g/n 2.4GHz，是直接的控制板和通信模组证据。",
+              "title": "WB5 (UL Certified) User Manual",
+              "url": "https://www.iskydance.com/uploads/goods_file/WB5%28UL%20Certified%29.pdf",
+              "capturedAt": "2026-07-21",
+              "note": "Skydance 官方 PDF 明确给出 WB5 的 Wi‑Fi 2.4GHz、Bluetooth、Tuya Smart APP 与第三方语音控制能力。",
+              "publisher": "Skydance",
+              "grade": "B",
+              "sourceType": "manufacturer-spec",
+              "accessState": "available",
+              "supports": ["specification"],
+              "geo": "GLOBAL",
+              "timeWindow": "manual reviewed on 2026-07-21",
+              "checkedAt": "2026-07-21T11:06:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "灯效前后对比和音乐律动很适合短视频转化。",
+          "外接电源加 Wi‑Fi/Bluetooth 控制板，带电带控制器证据清晰。",
+          "评分和评论量显示该类目竞争激烈但仍有明确需求池。"
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "还需核对灯珠密度、电源适配器规格、胶背耐久和 App 配网稳定性。"
+        },
+        "electronics": {
+          "battery": "该品类通常通过外接直流电源持续供电，不依赖电池；WB5 手册明确为 DC12V~24V 输入。",
+          "charging": "WB5 官方手册明确写出 Input Voltage 为 DC12V~24V，并通过外接适配器供电。",
+          "chip": "同一手册明确写出 Communication Mode: WiFi-IEEE 802.11b/g/n 2.4GHz，且支持 Bluetooth wireless control 与第三方语音控制，是直接的控制板与通信模组证据。"
+        },
+        "risks": [
+          "低价灯带常见粘胶脱落和色差问题。",
+          "配网失败和 App 兼容问题会直接拉低评分。",
+          "如果 FastMoss 成交弱，则说明强展示未必能转成真实下单。"
+        ],
+        "nextAction": "先看 FastMoss 近 7 日成交，再决定是否比较灯珠密度、控制器稳定性和适配器安全性。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "title": "Led | MercadoLibre",
+            "url": "https://listado.mercadolibre.com.mx/led",
+            "capturedAt": "2026-07-21",
+            "note": "搜索摘要展示了 Wi‑Fi 灯带价格、4.5 评分和 4,045 条评论，可作为墨西哥本地供给与热度线索。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "unverified",
+            "supports": ["demand", "trend", "price", "rating", "reviews"],
+            "geo": "MX",
+            "timeWindow": "2026-07-21 search result snippet",
+            "checkedAt": "2026-07-21T11:03:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "WB5 (UL Certified) User Manual",
+            "url": "https://www.iskydance.com/uploads/goods_file/WB5%28UL%20Certified%29.pdf",
+            "capturedAt": "2026-07-21",
+            "note": "官方 PDF 明确给出 Wi‑Fi 2.4GHz、Bluetooth、第三方语音控制和 Tuya Smart APP。",
+            "publisher": "Skydance",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": ["specification"],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-21",
+            "checkedAt": "2026-07-21T11:06:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-light-bulb-camera-mx-2026-07-21",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "camara foco wifi",
+        "requiredTitleGroups": [["camara"], ["foco", "bombilla"], ["wifi"]],
+        "excludedTitleTerms": ["auto", "vehiculo", "dashcam", "socket"]
+      },
+      "report": {
+        "date": "2026-07-21",
+        "slug": "wifi-light-bulb-camera-mx-2026-07-21",
+        "product": {
+          "zh": "Wi‑Fi 灯泡摄像头",
+          "es": "Camara de seguridad tipo foco con Wi-Fi",
+          "keywords": [
+            "camara foco wifi",
+            "camara bombilla wifi",
+            "camara 360 tipo foco"
+          ]
+        },
+        "category": "智能安防小电器",
+        "scenarios": [
+          "出租屋和小店门口的低门槛安防",
+          "手机 App 远程查看和运动告警",
+          "夜视与 360 度画面展示"
+        ],
+        "audience": [
+          "预算敏感的家庭安防用户",
+          "想要免布线安装的租房人群",
+          "小店和仓库基础监控需求用户"
+        ],
+        "platforms": ["TK", "ML", "TM"],
+        "metrics": {
+          "price": 277.69,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.5,
+          "reviews": 1873,
+          "discount": 23
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "2026-07-21 可访问公开页面未提供可核验的单 SKU 30 天销量口径。"
+        },
+        "trend": {
+          "status": "rising",
+          "label": "Mercado Libre 墨西哥对灯泡摄像头仍有明显搜索结果、评分与折扣露出，公开说明页又直接确认其为灯座供电、仅支持 2.4GHz Wi‑Fi，并带 CMOS 图像传感器和运动检测场景。",
+          "evidence": [
+            {
+              "signal": "2026-07-21 的搜索结果摘要显示多款灯泡摄像头在墨西哥有 4.5 分、1,873 条评论和 23% 折扣，说明该品类仍在平台上高密度供给。",
+              "title": "Camara 360 Grados Tipo Foco | MercadoLibre",
+              "url": "https://listado.mercadolibre.com.mx/camara-360-grados-tipo-foco",
+              "capturedAt": "2026-07-21",
+              "note": "搜索引擎摘要展示了多款 2.4G/5G 灯泡摄像头标题、价格、评分与评论；直接打开 Mercado Libre 列表页在 Codex 中返回 403。",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "blocked",
+              "supports": ["demand", "trend", "price", "rating", "reviews", "discount"],
+              "geo": "MX",
+              "timeWindow": "2026-07-21 search result snippet",
+              "checkedAt": "2026-07-21T11:11:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "公开的灯泡摄像头说明页明确写出产品不是电池供电、必须拧入带电灯座，并且仅支持 2.4GHz Wi‑Fi；另一个公开手册明确给出 1/2.7 英寸 CMOS 图像传感器和红外夜视，是直接的供电与传感器证据。",
+              "title": "4MP Light Bulb Camera - Quick Start Guide",
+              "url": "https://m.media-amazon.com/images/I/A1hv1J-YdLL.pdf",
+              "capturedAt": "2026-07-21",
+              "note": "公开 PDF 明确写出 Light bulb camera is not battery-powered，且 only work with 2.4 GHz WiFi；可与 FCC 手册中的 CMOS 传感器规格交叉核对。",
+              "publisher": "Amazon-hosted manual",
+              "grade": "B",
+              "sourceType": "manufacturer-spec",
+              "accessState": "available",
+              "supports": ["specification"],
+              "geo": "GLOBAL",
+              "timeWindow": "manual reviewed on 2026-07-21",
+              "checkedAt": "2026-07-21T11:14:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "360 度安防和夜视演示具备明显的短视频展示性。",
+          "灯座供电、2.4GHz Wi‑Fi、CMOS 传感器和运动检测逻辑使带电带传感器门槛明确成立。",
+          "墨西哥平台搜索结果仍有高评论商品，适合交给 FastMoss 判断最近成交是否真实。"
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "还需核对 App 隐私权限、图像清晰度、夜视稳定性、告警误报和售后换货负担。"
+        },
+        "electronics": {
+          "battery": "公开 quick start guide 明确写出 Light bulb camera is not battery-powered，必须安装在带电灯座中使用。",
+          "charging": "该品类不是充电设备，而是通过灯座持续取电；公开规格给出 E26 bulb socket / type 和通电安装方式。",
+          "chip": "公开资料明确写出 only work with 2.4GHz Wi‑Fi；FCC 手册同时给出 Image sensor: 1/2.7\" Progressive scan CMOS 和红外夜视，这些都是明确的通信与传感器证据。"
+        },
+        "risks": [
+          "安防类目售后与隐私风险高于普通小家电。",
+          "弱网、误报和夜视不稳定会快速导致差评。",
+          "如果 FastMoss 成交不足，说明高曝光未必转成可放大的真实需求。"
+        ],
+        "nextAction": "先验证 FastMoss 近 7 日成交，再决定是否继续比对清晰度、告警误报、App 稳定性和售后负担。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "title": "Camara 360 Grados Tipo Foco | MercadoLibre",
+            "url": "https://listado.mercadolibre.com.mx/camara-360-grados-tipo-foco",
+            "capturedAt": "2026-07-21",
+            "note": "搜索摘要展示了 2.4G/5G 灯泡摄像头价格、评分和评论量；Mercado Libre 直连列表页在 Codex 中返回 403。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "blocked",
+            "supports": ["demand", "trend", "price", "rating", "reviews", "discount"],
+            "geo": "MX",
+            "timeWindow": "2026-07-21 search result snippet",
+            "checkedAt": "2026-07-21T11:11:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "4MP Light Bulb Camera - Quick Start Guide",
+            "url": "https://m.media-amazon.com/images/I/A1hv1J-YdLL.pdf",
+            "capturedAt": "2026-07-21",
+            "note": "公开 PDF 明确写出非电池供电、需要带电灯座、仅支持 2.4GHz Wi‑Fi；与公开 FCC 手册的 CMOS 传感器规格相互印证。",
+            "publisher": "Amazon-hosted manual",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": ["specification"],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-21",
+            "checkedAt": "2026-07-21T11:14:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Snap AS02-PAR38NAE26 LED Bulb User Manual",
+            "url": "https://fcc.report/FCC-ID/2agn8as02par38/3605629.pdf",
+            "capturedAt": "2026-07-21",
+            "note": "公开 FCC 手册明确给出 Image sensor 1/2.7 Progressive scan CMOS、850nm 红外夜视和 E26 灯座规格。",
+            "publisher": "FCC Report",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": ["specification"],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-21",
+            "checkedAt": "2026-07-21T11:16:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    }
+  ]
+}

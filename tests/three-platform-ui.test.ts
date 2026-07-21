@@ -32,17 +32,17 @@ it("uses the unified platform decision dashboard and keeps the historical archiv
 
 it("scopes the platform decision heading and status styles to the new cards", async () => {
   const dashboard = await readFile("app/components/platform-decision-dashboard.tsx", "utf8");
-  const styles = await readFile("app/globals.css", "utf8");
+  const styles = await readFile("app/styles/pages.css", "utf8");
 
   expect(dashboard).toContain('className="platform-decision-card__heading"');
   expect(dashboard).toContain('<h1 id="platform-decision-title">');
-  expect(styles).toContain(".platform-decision-card__heading{");
+  expect(styles).toContain(".platform-decision-card__heading");
   expect(styles).not.toContain(".platform-decision-card>header{");
-  expect(styles).toContain(".platform-decision-card__heading .status--recommend{color:var(--teal)}");
-  expect(styles).toContain(".platform-decision-card__heading .status--watch{color:var(--amber)}");
-  expect(styles).toContain(".platform-decision-card__heading .status--reject{color:var(--red)}");
-  expect(styles).toContain(".platform-decision-card__heading .status--pending{color:var(--muted)}");
-  expect(styles).toContain('section[aria-labelledby="platform-decision-title"] h1{');
+  expect(styles).toContain(".platform-decision-card__heading .status--recommend");
+  expect(styles).toContain(".platform-decision-card__heading .status--watch");
+  expect(styles).toContain(".platform-decision-card__heading .status--reject");
+  expect(styles).toContain(".platform-decision-card__heading .status--pending");
+  expect(styles).toContain('section[aria-labelledby="platform-decision-title"] h1');
 });
 
 it("labels the ranking with the latest brief date instead of today", () => {

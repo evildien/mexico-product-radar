@@ -1,0 +1,632 @@
+{
+  "candidates": [
+    {
+      "slug": "rechargeable-pir-motion-light-mx-2026-07-20",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "lampara sensor movimiento",
+        "requiredTitleGroups": [
+          [
+            "lampara",
+            "luz"
+          ],
+          [
+            "sensor"
+          ],
+          [
+            "recargable",
+            "usb"
+          ]
+        ],
+        "excludedTitleTerms": [
+          "solar",
+          "exterior",
+          "frontal",
+          "senderismo",
+          "ciclismo",
+          "cabeza"
+        ]
+      },
+      "report": {
+        "date": "2026-07-20",
+        "slug": "rechargeable-pir-motion-light-mx-2026-07-20",
+        "product": {
+          "zh": "USB-C 充电 PIR 感应灯",
+          "es": "Lampara LED recargable USB con sensor de movimiento PIR",
+          "keywords": [
+            "lampara sensor movimiento",
+            "luz led recargable sensor",
+            "lampara closet usb c"
+          ]
+        },
+        "category": "感应照明小家电",
+        "scenarios": [
+          "衣柜和橱柜夜间补光",
+          "楼梯和走廊自动亮灯",
+          "磁吸免布线照明"
+        ],
+        "audience": [
+          "租房家庭",
+          "需要免布线照明的人群",
+          "希望低成本改善收纳照明的用户"
+        ],
+        "platforms": [
+          "TK",
+          "ML",
+          "TM"
+        ],
+        "metrics": {
+          "price": 129.35,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.4,
+          "reviews": 58,
+          "discount": 35
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "2026-07-20 审核的公开页面未披露可验证的墨西哥单一 SKU 30 天销量。"
+        },
+        "trend": {
+          "status": "stable",
+          "label": "可充电人体感应灯在 Mercado Libre 墨西哥站供应面仍广，且公开手册继续提供 Type-C 充电与 PIR 控制的直接证据。",
+          "evidence": [
+            {
+              "signal": "2026-07-20 Mercado Libre 墨西哥站搜索“可充电人体感应灯”返回 529 条结果，头部 listing 显示墨西哥比索定价、折扣和可见评分，说明本地供应活跃，并非过气小众市场。",
+              "title": "Mercado Libre Mexico: lampara led sensor de movimiento recargable",
+              "url": "https://listado.mercadolibre.com.mx/lampara-led-sensor-de-movimiento-recargable",
+              "capturedAt": "2026-07-20",
+              "note": "类别级证据，说明墨西哥供应活跃、价格区间、评分与折扣深度；不作为近期销量证明。",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": [
+                "demand",
+                "trend",
+                "price",
+                "rating",
+                "reviews",
+                "discount"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 search results",
+              "checkedAt": "2026-07-20T09:08:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "公开的用户手册明确展示了 Type-C 充电口、PIR 传感器、0-3 米感应距离、自动点亮模式和 5V 充电参数，这是电池与传感器控制板的直接证据。",
+              "title": "LED Motion Sensor Cabinet Light User Manual",
+              "url": "https://m.media-amazon.com/images/I/814OJcZZ0SL.pdf",
+              "capturedAt": "2026-07-20",
+              "note": "说明书证据，证明 Type-C 充电、PIR 感应、自动点亮模式与 5V 输入。",
+              "publisher": "Amazon-hosted manual",
+              "grade": "B",
+              "sourceType": "manufacturer-spec",
+              "accessState": "available",
+              "supports": [
+                "specification"
+              ],
+              "geo": "GLOBAL",
+              "timeWindow": "manual reviewed on 2026-07-20",
+              "checkedAt": "2026-07-20T09:09:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "人体感应灯容易通过短视频直观演示。",
+          "可充电电池+PIR 感应，满足“带电+有芯片”的选品门槛。",
+          "单价低、可多件组合展示，契合社交电商的冲动消费场景，待 FastMoss 需求验证。"
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "推广前需确认电池容量一致性、感应角度、延时时间、背胶质量和磁铁吸附力。"
+        },
+        "electronics": {
+          "battery": "查看的说明书描述了一款可充电 LED 人体感应灯，并提示长期不使用时保持电池满电存放。",
+          "charging": "同一份说明书明确展示了 Type-C 充电口，并说明可通过任意 5V USB 端口充电。",
+          "chip": "说明书明确描述了 PIR 传感器、0-3 米感应距离以及由动作触发的自动点亮模式，这是传感器与控制板的直接证据。"
+        },
+        "risks": [
+          "误触发或漏触发会迅速拉低评价。",
+          "低价 listing 的续航宣称可能参差不齐。",
+          "背胶和磁铁耐久度差可能导致退货。"
+        ],
+        "nextAction": "先确认 FastMoss 近 7 日销量；再对比感应距离、灭灯延时、充电时间和安装牢固度。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "signal": "2026-07-20 Mercado Libre 墨西哥站搜索“可充电人体感应灯”返回 529 条结果，头部 listing 显示墨西哥比索定价、折扣和可见评分，说明本地供应活跃，并非过气 niche。",
+            "title": "Mercado Libre Mexico: lampara led sensor de movimiento recargable",
+            "url": "https://listado.mercadolibre.com.mx/lampara-led-sensor-de-movimiento-recargable",
+            "capturedAt": "2026-07-20",
+            "note": "类别级证据，说明墨西哥供应活跃、价格区间、评分与折扣深度；不作为近期销量证明。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "demand",
+              "trend",
+              "price",
+              "rating",
+              "reviews",
+              "discount"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 search results",
+            "checkedAt": "2026-07-20T09:08:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico product page: luz led sensor de movimiento interior 3 pzs frio + calido",
+            "url": "https://articulo.mercadolibre.com.mx/MLM-3524913554-luz-led-sensor-de-movimiento-interior-3-pzs-frio-calido-_JM",
+            "capturedAt": "2026-07-20",
+            "note": "今日 Codex 浏览未能确认该产品页面，因此保留该 listing URL 为未验证状态，不代表无需求或零销量。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "unverified",
+            "supports": [
+              "specification",
+              "demand",
+              "price"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 product URL check",
+            "checkedAt": "2026-07-20T09:09:30+08:00",
+            "isEstimated": false
+          },
+          {
+            "signal": "公开的用户手册明确展示了 Type-C 充电口、PIR 传感器、0-3 米感应距离、自动点亮模式和 5V 充电参数，这是电池与传感器控制板的直接证据。",
+            "title": "LED Motion Sensor Cabinet Light User Manual",
+            "url": "https://m.media-amazon.com/images/I/814OJcZZ0SL.pdf",
+            "capturedAt": "2026-07-20",
+            "note": "说明书证据，证明 Type-C 充电、PIR 感应、自动点亮模式与 5V 输入。",
+            "publisher": "Amazon-hosted manual",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": [
+              "specification"
+            ],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-20",
+            "checkedAt": "2026-07-20T09:09:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-smart-plug-pack-mx-2026-07-20",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "enchufe inteligente wifi",
+        "requiredTitleGroups": [
+          [
+            "enchufe",
+            "contacto",
+            "tomacorrientes"
+          ],
+          [
+            "inteligente",
+            "wifi"
+          ],
+          [
+            "alexa",
+            "google home"
+          ]
+        ],
+        "excludedTitleTerms": [
+          "regleta",
+          "extensor"
+        ]
+      },
+      "report": {
+        "date": "2026-07-20",
+        "slug": "wifi-smart-plug-pack-mx-2026-07-20",
+        "product": {
+          "zh": "Alexa/Google Home 兼容 Wi-Fi 智能插座套装",
+          "es": "Paquete de enchufes inteligentes Wi-Fi compatibles con Alexa y Google Home",
+          "keywords": [
+            "enchufe inteligente wifi",
+            "smart plug alexa mexico",
+            "contacto wifi google home"
+          ]
+        },
+        "category": "智能家居电器",
+        "scenarios": [
+          "远程开关小家电",
+          "定时控制灯具和风扇",
+          "语音控制家居插座"
+        ],
+        "audience": [
+          "Alexa 或 Google Home 用户",
+          "低成本尝试智能家居的人群",
+          "需要远程定时控制的人群"
+        ],
+        "platforms": [
+          "TK",
+          "ML",
+          "TM"
+        ],
+        "metrics": {
+          "price": 147.5,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.7,
+          "reviews": 1302,
+          "discount": 50
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "2026-07-20 审核的公开页面未披露可验证的单一 SKU 30 天销售记录。"
+        },
+        "trend": {
+          "status": "rising",
+          "label": "Wi-Fi 智能插座在墨西哥仍有大量铺货，Mercado Libre listing 密度高，且官方手册明确提到 Wi-Fi 控制与 MCU BL602。",
+          "evidence": [
+            {
+              "signal": "2026-07-20 Mercado Libre 墨西哥站搜索 Google Home 智能插座返回 245 条结果，头部 Vanance 组合 listing 显示 1,302 条评分 4.7/5，售价 147.50 MXN，说明价格竞争激烈、可见需求强劲。",
+              "title": "Mercado Libre Mexico: enchufe inteligente google home",
+              "url": "https://listado.mercadolibre.com.mx/enchufe-inteligente-google-home",
+              "capturedAt": "2026-07-20",
+              "note": "类别级证据，说明供应密度、可见评分与价格区间；不作为近期销量证明。",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": [
+                "demand",
+                "trend",
+                "price",
+                "rating",
+                "reviews",
+                "discount"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 search results",
+              "checkedAt": "2026-07-20T09:04:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "SONOFF S40 官方手册明确描述了远程控制、电量监测、定时、AI 语音控制、Wi-Fi IEEE 802.11 b/g/n 2.4GHz 连接和 MCU BL602，这是通信模组与控制器的直接证据。",
+              "title": "SONOFF Wi-Fi 智能插座用户手册",
+              "url": "https://support.sonoff.tech/s40-usermanual/",
+              "capturedAt": "2026-07-20",
+              "note": "官方手册证据，证明 Wi-Fi 控制、App 定时、AI 语音控制与 MCU BL602。",
+              "publisher": "SONOFF",
+              "grade": "B",
+              "sourceType": "manufacturer-spec",
+              "accessState": "available",
+              "supports": [
+                "specification"
+              ],
+              "geo": "GLOBAL",
+              "timeWindow": "manual reviewed on 2026-07-20",
+              "checkedAt": "2026-07-20T09:05:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "远程控制、定时和语音控制的价值点一目了然。",
+          "Wi-Fi 模组加继电器/控制板，明显满足“带电+有控制器”的选品门槛。",
+          "市场覆盖度说明认知度已较广，FastMoss 可进一步判断当前 TikTok 联动动销是否足够强劲。"
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "推广前必须确认墨西哥插头标准、阻燃外壳、继电器规格、浪涌表现、App 隐私条款和安全标识。"
+        },
+        "electronics": {
+          "battery": "这是市电供电产品而非电池供电设备；“带电”门槛由市电直供满足。",
+          "charging": "官方手册标明 120V~ 60Hz 输入，产品不依赖充电。",
+          "chip": "The official manual explicitly lists Wi-Fi IEEE 802.11 b/g/n 2.4GHz connectivity and MCU BL602, alongside remote control and AI voice control, which is direct module and controller evidence."
+        },
+        "risks": [
+          "电气安全与合规风险明显高于低压小电器。",
+          "App 稳定性或云故障可能集中引发售后问题。",
+          "若 FastMoss 需求偏弱，该品类可能竞争过强，不适合新入场。"
+        ],
+        "nextAction": "先用 FastMoss 验证短期销量；若需求真实，再审查安全标识、继电器温升、App 权限和售后负担。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "signal": "2026-07-20 Mercado Libre 墨西哥站搜索 Google Home 智能插座返回 245 条结果，头部 Vanance 组合 listing 显示 1,302 条评分 4.7/5，售价 147.50 MXN，说明价格竞争激烈、可见需求强劲。",
+            "title": "Mercado Libre Mexico: enchufe inteligente google home",
+            "url": "https://listado.mercadolibre.com.mx/enchufe-inteligente-google-home",
+            "capturedAt": "2026-07-20",
+            "note": "类别级证据，说明供应密度、可见评分与价格区间；不作为近期销量证明。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "demand",
+              "trend",
+              "price",
+              "rating",
+              "reviews",
+              "discount"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 search results",
+            "checkedAt": "2026-07-20T09:04:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre 墨西哥：Vanance 2 只装智能 WiFi 插座 Alexa Google Home 110/220V 10A",
+            "url": "https://www.mercadolibre.com.mx/vanance-2-enchufes-inteligentes-wifi-contacto-alexa-google-home-smart-plug-110220v-10a-interruptor-inteligente-tomacorrientes-surplife-app-remoto-control-de-temporizador-seguro-enchufes-electricos/p/MLM29687612",
+            "capturedAt": "2026-07-20",
+            "note": "今日 Mercado Libre 结果中头部 Vanance 套装的直接产品页 URL，用作当前命名/规格定位证据。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "specification",
+              "demand",
+              "price"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 product page",
+            "checkedAt": "2026-07-20T09:04:30+08:00",
+            "isEstimated": false
+          },
+          {
+            "signal": "SONOFF S40 官方手册明确描述了远程控制、电量监测、定时、AI 语音控制、Wi-Fi IEEE 802.11 b/g/n 2.4GHz 连接和 MCU BL602，这是通信模组与控制器的直接证据。",
+            "title": "SONOFF Wi-Fi 智能插座用户手册",
+            "url": "https://support.sonoff.tech/s40-usermanual/",
+            "capturedAt": "2026-07-20",
+            "note": "官方手册证据，证明 Wi-Fi 控制、App 定时、AI 语音控制与 MCU BL602。",
+            "publisher": "SONOFF",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": [
+              "specification"
+            ],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-20",
+            "checkedAt": "2026-07-20T09:05:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-security-camera-mx-2026-07-20",
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "camara seguridad wifi",
+        "requiredTitleGroups": [
+          [
+            "camara"
+          ],
+          [
+            "wifi"
+          ],
+          [
+            "seguridad",
+            "vigilancia"
+          ]
+        ],
+        "excludedTitleTerms": [
+          "auto",
+          "coche",
+          "vehiculo",
+          "dash",
+          "webcam",
+          "reversa",
+          "bebe"
+        ]
+      },
+      "report": {
+        "date": "2026-07-20",
+        "slug": "wifi-security-camera-mx-2026-07-20",
+        "product": {
+          "zh": "Wi-Fi 云台安防摄像头（移动侦测 + 夜视）",
+          "es": "Camara de seguridad Wi-Fi PTZ con deteccion de movimiento y vision nocturna",
+          "keywords": [
+            "camara seguridad wifi",
+            "camara wifi movimiento",
+            "camara vigilancia app"
+          ]
+        },
+        "category": "智能安防摄像头",
+        "scenarios": [
+          "家庭入口和庭院远程看护",
+          "宠物与老人居家查看",
+          "店铺夜间移动告警和巡航"
+        ],
+        "audience": [
+          "需要远程查看住宅的家庭用户",
+          "小型店铺经营者",
+          "关注移动告警和夜视功能的用户"
+        ],
+        "platforms": [
+          "TK",
+          "ML",
+          "TM"
+        ],
+        "metrics": {
+          "price": 291.45,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.5,
+          "reviews": 17698,
+          "discount": 22
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "2026-07-20 审核的公开页面未披露可验证的单一 SKU 30 天销售记录。"
+        },
+        "trend": {
+          "status": "hot",
+          "label": "Wi-Fi 安防摄像头在墨西哥仍显示出强劲的可见需求，当前 Mercado Libre 产品页直接证实了移动告警、Wi-Fi 控制与外接电源。",
+          "evidence": [
+            {
+              "signal": "2026-07-20 Codex 浏览 Mercado Libre camara wifi 分类页时返回 HTTP 403，因此无法从该页判断整体品类需求，标记为“被屏蔽”而非“零需求”。",
+              "title": "Mercado Libre Mexico: camara wifi",
+              "url": "https://listado.mercadolibre.com.mx/camara-wifi",
+              "capturedAt": "2026-07-20",
+              "note": "分类页获取失败被保留为“被屏蔽”的需求证据，而非解读为市场无活动。",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "blocked",
+              "supports": [
+                "demand",
+                "trend",
+                "price"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 category page fetch",
+              "checkedAt": "2026-07-20T09:02:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "当前 Mercado Libre 产品页显示已售 10 万+、17,698 条评价 4.5/5，支持 Wi-Fi 连接、移动传感器、手机告警、云台转动、App 与远程控制，并注明该摄像头无电池、必须持续供电。",
+              "title": "Mercado Libre Mexico: Camara De Seguridad 2nlf Wifi Exterior Con Led Alarma",
+              "url": "https://articulo.mercadolibre.com.mx/MLM-1335334262-camara-de-seguridad-2nlf-wifi-exterior-con-led-alarma-_JM?hide_psmb=true",
+              "capturedAt": "2026-07-20",
+              "note": "直接产品页证据，证明可见销量、Wi-Fi 连接、移动侦测、夜视、App 告警和外接电源需求。",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": [
+                "demand",
+                "trend",
+                "price",
+                "rating",
+                "reviews",
+                "specification"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 product page",
+              "checkedAt": "2026-07-20T09:03:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "移动侦测、夜视和云台转动适合用短视频直接演示。",
+          "商品明确包含 Wi-Fi、移动传感器和 PTZ 控制，符合带电带芯片范围。",
+          "墨西哥本地已有大量成交评价，FastMoss 近 7 日销量可用于继续验证需求。"
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "打样前需确认电源适配器、夜视清晰度、云台寿命、App 稳定性和隐私设置。"
+        },
+        "electronics": {
+          "battery": "这是市电供电的 Wi-Fi 安防摄像头，而非电池供电设备。",
+          "charging": "同一页面说明摄像头使用前必须连接电源，并配有有线电源适配器。",
+          "chip": "产品页明确列出 Wi-Fi 连接、移动传感器、手机告警、App 与远程控制、云台转动和音频功能，这是传感器与电子控制的直接证据，而非臆测芯片型号。"
+        },
+        "risks": [
+          "隐私安全和第三方 App 稳定性可能引发退货。",
+          "低价机型的夜视、移动告警和云台寿命差异较大。",
+          "需结合 FastMoss 近 7 日销量与样品测试，避免只看历史累计销量。"
+        ],
+        "nextAction": "先核对 FastMoss 近 7 日销量，再测试移动侦测、夜视、云台稳定性和 App 隐私设置。",
+        "verdict": "watch",
+        "media": [],
+        "sources": [
+          {
+            "title": "Mercado Libre Mexico: camara wifi",
+            "url": "https://listado.mercadolibre.com.mx/camara-wifi",
+            "capturedAt": "2026-07-20",
+            "note": "今日 Codex 浏览分类页返回 HTTP 403，因此将该失败查找保留为“被屏蔽”而非“零需求”。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "blocked",
+            "supports": [
+              "demand",
+              "trend",
+              "price"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 category page fetch",
+            "checkedAt": "2026-07-20T09:02:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico: Camara De Seguridad 2nlf Wifi Exterior Con Led Alarma",
+            "url": "https://articulo.mercadolibre.com.mx/MLM-1335334262-camara-de-seguridad-2nlf-wifi-exterior-con-led-alarma-_JM?hide_psmb=true",
+            "capturedAt": "2026-07-20",
+            "note": "当前产品页确认已售 10 万+、17,698 条评价 4.5/5，支持 Wi-Fi 连接、移动侦测、App 告警、云台控制和外接电源。",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "demand",
+              "price",
+              "rating",
+              "reviews",
+              "specification"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 product page",
+            "checkedAt": "2026-07-20T09:03:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      }
+    }
+  ]
+}
