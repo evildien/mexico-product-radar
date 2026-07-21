@@ -87,10 +87,11 @@ describe("FastMoss candidate validation", () => {
   });
 
   it("uses the real validation and video collection functions by default", () => {
-    expect(defaultDependencies).toEqual({
+    expect(defaultDependencies).toMatchObject({
       validateCandidate: validateFastMossCandidate,
       collectVideo: collectFastMossReferenceVideo,
     });
+    expect(defaultDependencies.generateIntelligence).toBeDefined();
   });
 
   it("attaches one complete FastMoss video after validating a candidate", async () => {
@@ -170,6 +171,11 @@ describe("FastMoss candidate validation", () => {
         });
         return video;
       },
+      generateIntelligence: async (fields) => {
+        expect(fields.title).toBe(match.title);
+        expect(fields.storeName).toBe("Top Finds");
+        return { platform: "tiktok-mx", text: "基于平台数据的分析建议", tokensUsed: 15 };
+      },
     });
 
     const saved = JSON.parse(await readFile(output, "utf8"));
@@ -187,6 +193,7 @@ describe("FastMoss candidate validation", () => {
     expect(saved.candidates[0].report.media).toEqual([expectedImage, candidate.report.media[0], video]);
     expect(saved.candidates[0].report.media.filter((item: typeof video) => item.type === "video" && item.sourceTitle === "FastMoss")).toHaveLength(1);
     expect(saved.candidates[0].report.media.filter((item: typeof video) => item.type === "image" && item.sourceTitle === "FastMoss 商品")).toHaveLength(1);
+    expect(saved.candidates[0].report.intelligence).toBe("基于平台数据的分析建议");
   });
 
   it("uses the original candidate identity for video paths", async () => {

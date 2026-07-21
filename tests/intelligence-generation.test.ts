@@ -1,9 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import type { FastMossProductMatch } from "../scripts/validate-fastmoss";
-import { generateIntelligence } from "../app/lib/intelligence/generate";
+import { generateIntelligence, type PromptFields } from "../app/lib/intelligence/generate";
 
-const validMatch: FastMossProductMatch = {
-  productId: "prod-1",
+const validFields: PromptFields = {
   title: "Mini impresora termica portatil",
   priceMxn: 278,
   rating: 4.8,
@@ -14,8 +12,6 @@ const validMatch: FastMossProductMatch = {
   totalGmvMxn: 63_106,
   relatedCreators: 16,
   storeName: "Top Finds",
-  storeUrl: "https://www.fastmoss.com/zh/shop-marketing/detail/test",
-  productUrl: "https://www.fastmoss.com/zh/e-commerce/detail/test",
 };
 
 const validChatResponse = {
@@ -35,7 +31,7 @@ afterEach(() => {
 describe("intelligence generation", () => {
   it("returns null when API key is missing", async () => {
     vi.stubEnv("APIBEST_API_KEY", "");
-    const result = await generateIntelligence(validMatch, "tiktok-mx");
+    const result = await generateIntelligence(validFields, "tiktok-mx");
     expect(result).toBeNull();
   });
 
@@ -47,7 +43,7 @@ describe("intelligence generation", () => {
       json: async () => validChatResponse,
     } as Response);
 
-    const result = await generateIntelligence(validMatch, "tiktok-mx");
+    const result = await generateIntelligence(validFields, "tiktok-mx");
     expect(result).not.toBeNull();
     expect(result!.platform).toBe("tiktok-mx");
     expect(result!.text).toContain("平台专项分析");
@@ -62,7 +58,7 @@ describe("intelligence generation", () => {
       return { ok: false, status: 401, json: async () => ({}) } as Response;
     });
 
-    const result = await generateIntelligence(validMatch, "mercado-libre-mx");
+    const result = await generateIntelligence(validFields, "mercado-libre-mx");
     expect(result).toBeNull();
     expect(callCount).toBe(1);
   });
@@ -75,7 +71,7 @@ describe("intelligence generation", () => {
       return { ok: false, status: 500, json: async () => ({}) } as Response;
     });
 
-    const result = await generateIntelligence(validMatch, "tiktok-mx");
+    const result = await generateIntelligence(validFields, "tiktok-mx");
     expect(result).toBeNull();
     expect(callCount).toBe(2);
   });
@@ -89,7 +85,7 @@ describe("intelligence generation", () => {
       throw err;
     });
 
-    const result = await generateIntelligence(validMatch, "tiktok-mx");
+    const result = await generateIntelligence(validFields, "tiktok-mx");
     expect(result).toBeNull();
     expect(callCount).toBe(2);
   });

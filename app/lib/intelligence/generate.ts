@@ -7,7 +7,6 @@
  * Prompt 模板内联（绕过 vitest 跨文件函数引用问题）。
  */
 
-import type { FastMossProductMatch } from "../../scripts/validate-fastmoss";
 import type { IntelligenceResult, PlatformKey } from "./types";
 
 const APIBEST_BASE = "https://apibest.ai/v1/chat/completions";
@@ -30,7 +29,7 @@ function sharedRules(): string {
   ].join("\n");
 }
 
-interface PromptFields {
+export interface PromptFields {
   title: string;
   priceMxn: number | null;
   rating: number | null;
@@ -113,24 +112,11 @@ function buildTemuPrompt(f: PromptFields): string {
 // ---- Public API ----
 
 export async function generateIntelligence(
-  match: FastMossProductMatch,
+  fields: PromptFields,
   platform: PlatformKey,
 ): Promise<IntelligenceResult | null> {
   const apiKey = process.env.APIBEST_API_KEY;
   if (!apiKey) return null;
-
-  const fields: PromptFields = {
-    title: match.title,
-    priceMxn: match.priceMxn,
-    rating: match.rating,
-    creatorOrderRate: match.creatorOrderRate,
-    sales7d: match.sales7d,
-    gmv7dMxn: match.gmv7dMxn,
-    totalSales: match.totalSales,
-    totalGmvMxn: match.totalGmvMxn,
-    relatedCreators: match.relatedCreators,
-    storeName: match.storeName,
-  };
 
   let prompt: string;
   switch (platform) {

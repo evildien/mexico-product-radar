@@ -124,6 +124,7 @@ export interface RecommendationReport {
     topProductUrl?: string;
   };
   media: MediaLink[];
+  intelligence?: string;
   sources: SourceLink[];
 }
 

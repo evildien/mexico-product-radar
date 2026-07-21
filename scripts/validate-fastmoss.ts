@@ -5,6 +5,8 @@ import { homedir } from "node:os";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { MediaLink } from "../app/lib/recommendations/types";
+import { generateIntelligence as defaultGenerateIntelligence, type PromptFields } from "../app/lib/intelligence/generate";
+import type { PlatformKey } from "../app/lib/intelligence/types";
 import { mergeFastMossVideo } from "./fastmoss-video";
 import { FastMossApiError, searchFastMossProducts, type FastMossApiProduct } from "./fastmoss-api";
 import { collectFastMossReferenceVideo, type FastMossBrowserRunner } from "./fastmoss-video-browser";
@@ -285,12 +287,38 @@ export async function queryFastMoss(query: string, dependencies: FastMossQueryDe
 export interface FastMossPackageDependencies {
   validateCandidate: typeof validateFastMossCandidate;
   collectVideo: typeof collectFastMossReferenceVideo;
+  generateIntelligence?: typeof defaultGenerateIntelligence;
 }
 
 export const defaultDependencies: FastMossPackageDependencies = {
   validateCandidate: validateFastMossCandidate,
   collectVideo: collectFastMossReferenceVideo,
+  generateIntelligence: defaultGenerateIntelligence,
 };
+
+function platformToKey(platform: string): PlatformKey | null {
+  switch (platform) {
+    case "TK": return "tiktok-mx";
+    case "MKD": return "mercado-libre-mx";
+    case "TM": return "temu-mx";
+    default: return null;
+  }
+}
+
+function toPromptFields(match: FastMossProductMatch): PromptFields {
+  return {
+    title: match.title,
+    priceMxn: match.priceMxn,
+    rating: match.rating,
+    creatorOrderRate: match.creatorOrderRate,
+    sales7d: match.sales7d,
+    gmv7dMxn: match.gmv7dMxn,
+    totalSales: match.totalSales,
+    totalGmvMxn: match.totalGmvMxn,
+    relatedCreators: match.relatedCreators,
+    storeName: match.storeName,
+  };
+}
 
 function mergeFastMossProductImage(
   media: MediaLink[],
@@ -341,7 +369,20 @@ export async function validateFastMossPackage(
       validated.fastMossValidation.checkedAt,
     );
     const media = video === null ? mediaWithProductImage : mergeFastMossVideo(mediaWithProductImage, video);
-    candidates.push({ ...validated, report: { ...validated.report, media } });
+
+    let intelligence: string | undefined;
+    const match = validated.fastMossValidation.matches[0];
+    const generateIntel = dependencies.generateIntelligence ?? defaultGenerateIntelligence;
+    if (match && generateIntel) {
+      const primaryPlatform = candidate.report.platforms[0];
+      const key = platformToKey(primaryPlatform);
+      if (key) {
+        const result = await generateIntel(toPromptFields(match), key);
+        intelligence = result?.text ?? undefined;
+      }
+    }
+
+    candidates.push({ ...validated, report: { ...validated.report, media, intelligence } });
   }
   const validatedPackage = validateWebResearchPackage({ candidates });
   await mkdir(dirname(outputPath), { recursive: true });
