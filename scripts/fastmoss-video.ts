@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import type { MediaLink } from "../app/lib/recommendations/types";
 
 const LOCAL_FASTMOSS_VIDEO = /^\/media\/fastmoss-videos\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
+const FASTMOSS_VIDEO_PATH = /^\/(?:zh\/)?media-source\/video\/[A-Za-z0-9_-]+\/?$/;
 
 export function isFastMossVideo(item: MediaLink): boolean {
   if (item.type !== "video") return false;
@@ -9,7 +10,7 @@ export function isFastMossVideo(item: MediaLink): boolean {
   if (!item.sourceUrl) return false;
   try {
     const sourceUrl = new URL(item.sourceUrl);
-    return sourceUrl.hostname === "www.fastmoss.com" && sourceUrl.pathname.startsWith("/zh/media-source/video/");
+    return sourceUrl.hostname === "www.fastmoss.com" && FASTMOSS_VIDEO_PATH.test(sourceUrl.pathname);
   } catch {
     return false;
   }

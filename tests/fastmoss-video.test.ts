@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { MediaLink } from "../app/lib/recommendations/types";
 import {
   buildFastMossVideoPaths,
+  isFastMossVideo,
   mergeFastMossVideo,
   parseFastMossVideoRow,
   selectBestFastMossVideo,
@@ -10,6 +11,27 @@ import {
 } from "../scripts/fastmoss-video";
 
 describe("FastMoss video parsing", () => {
+  it("recognizes the non-localized FastMoss API video path", () => {
+    expect(isFastMossVideo({
+      type: "video",
+      title: "API video",
+      url: "https://www.tiktok.com/@seller/video/123",
+      sourceUrl: "https://www.fastmoss.com/media-source/video/123",
+    })).toBe(true);
+  });
+
+  it.each([
+    "https://www.fastmoss.com/media-source/video/",
+    "https://www.fastmoss.com/media-source/video/123/anything",
+  ])("rejects an incomplete or extended FastMoss video path: %s", (sourceUrl) => {
+    expect(isFastMossVideo({
+      type: "video",
+      title: "Invalid API video",
+      url: "https://www.tiktok.com/@seller/video/123",
+      sourceUrl,
+    })).toBe(false);
+  });
+
   it("parses a FastMoss video row", () => {
     expect(parseFastMossVideoRow({
       sourceUrl: "https://www.fastmoss.com/zh/media-source/video/1",

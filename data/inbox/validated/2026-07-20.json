@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-07-20",
+  "importedAt": "2026-07-21T01:20:47.149Z",
+  "collectedBy": "codex-web",
+  "candidates": [
+    {
+      "slug": "rechargeable-pir-motion-light-mx-2026-07-20",
+      "report": {
+        "date": "2026-07-20",
+        "slug": "rechargeable-pir-motion-light-mx-2026-07-20",
+        "product": {
+          "zh": "USB-C 充电 PIR 感应灯",
+          "es": "Lampara LED recargable USB con sensor de movimiento PIR",
+          "keywords": [
+            "lampara sensor movimiento",
+            "luz led recargable sensor",
+            "lampara closet usb c"
+          ]
+        },
+        "category": "感应照明小家电",
+        "scenarios": [
+          "衣柜和橱柜夜间补光",
+          "楼梯和走廊自动亮灯",
+          "磁吸免布线照明"
+        ],
+        "audience": [
+          "租房家庭",
+          "需要免布线照明的人群",
+          "希望低成本改善收纳照明的用户"
+        ],
+        "platforms": [
+          "TK",
+          "MKD",
+          "TM"
+        ],
+        "metrics": {
+          "price": 129.35,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.4,
+          "reviews": 58,
+          "discount": 35
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "Reviewed public pages on 2026-07-20 did not expose verifiable 30-day unit sales for a single Mexico SKU."
+        },
+        "trend": {
+          "status": "stable",
+          "label": "Rechargeable motion-sensor lights still show broad Mexico supply on Mercado Libre, and the accessible manual continues to provide direct Type-C charging and PIR-control evidence.",
+          "evidence": [
+            {
+              "signal": "Mercado Libre Mexico search results on 2026-07-20 show 529 results for rechargeable motion-sensor lights, with top listings showing MXN pricing, discounts and visible ratings, indicating active local supply rather than a stale niche.",
+              "title": "Mercado Libre Mexico: lampara led sensor de movimiento recargable",
+              "url": "https://listado.mercadolibre.com.mx/lampara-led-sensor-de-movimiento-recargable",
+              "capturedAt": "2026-07-20",
+              "note": "Category-level evidence for active Mexico supply, price range, ratings and discount depth; not treated as recent sales proof.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": [
+                "demand",
+                "trend",
+                "price",
+                "rating",
+                "reviews",
+                "discount"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 search results",
+              "checkedAt": "2026-07-20T09:08:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "The accessible user manual explicitly shows a Type-C charging port, PIR sensor, 0-3 meter detection range, auto-on modes and 5V charging, which is direct battery and sensor-controller evidence.",
+              "title": "LED Motion Sensor Cabinet Light User Manual",
+              "url": "https://m.media-amazon.com/images/I/814OJcZZ0SL.pdf",
+              "capturedAt": "2026-07-20",
+              "note": "Manual evidence for Type-C charging, PIR sensing, auto-on modes and 5V power input.",
+              "publisher": "Amazon-hosted manual",
+              "grade": "B",
+              "sourceType": "manufacturer-spec",
+              "accessState": "available",
+              "supports": [
+                "specification"
+              ],
+              "geo": "GLOBAL",
+              "timeWindow": "manual reviewed on 2026-07-20",
+              "checkedAt": "2026-07-20T09:09:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "Motion-triggered lighting is easy to demonstrate visually.",
+          "Rechargeable battery plus PIR sensing clearly meets the powered-and-sensor gate.",
+          "Low unit price and multi-pack presentation fit impulse-friendly social commerce, pending FastMoss demand confirmation."
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "Need to confirm battery capacity consistency, sensor angle, delay timing, adhesive quality and magnet retention before promotion."
+        },
+        "electronics": {
+          "battery": "The reviewed manual describes a rechargeable LED motion sensor light and instructs storing the battery fully charged when not in use for long periods.",
+          "charging": "The same manual explicitly shows a Type-C charging port and states charging from any 5V USB port.",
+          "chip": "The manual explicitly describes a PIR sensor, 0-3 meter detection range and auto-on modes triggered by motion, which is direct sensor and control-board evidence."
+        },
+        "risks": [
+          "False triggers or missed triggers can quickly damage reviews.",
+          "Battery life claims may vary across low-cost listings.",
+          "Adhesive and magnet durability can drive returns."
+        ],
+        "nextAction": "Confirm 7-day FastMoss sales first; only then compare sensor range, timeout behavior, charging time and mounting reliability.",
+        "verdict": "watch",
+        "media": [
+          {
+            "type": "video",
+            "title": "FastMoss 最佳参考视频",
+            "url": "https://www.tiktok.com/@ka6lqb85/video/7650855220246842632",
+            "tiktokUrl": "https://www.tiktok.com/@ka6lqb85/video/7650855220246842632",
+            "thumbnailUrl": "https://s.500fd.com/tt_video/osYBABLitiZrxM8a5AIlBAiT1vAlEAGyhiAoA~tplv-photomode-zoomcover:480:480.jpeg",
+            "sourceUrl": "https://www.fastmoss.com/media-source/video/7650855220246842632",
+            "author": "@7586187025805673483",
+            "durationSeconds": 10,
+            "plays": 78367,
+            "sales": 232,
+            "salesAmountMxn": 14939,
+            "publishedAt": "2026-06-13",
+            "note": "按带货销量优先、播放量辅助自动选择",
+            "accessState": "available",
+            "direct": true,
+            "checkedAt": "2026-07-21T01:11:58.209Z",
+            "sourceTitle": "FastMoss"
+          }
+        ],
+        "sources": [
+          {
+            "signal": "Mercado Libre Mexico search results on 2026-07-20 show 529 results for rechargeable motion-sensor lights, with top listings showing MXN pricing, discounts and visible ratings, indicating active local supply rather than a stale niche.",
+            "title": "Mercado Libre Mexico: lampara led sensor de movimiento recargable",
+            "url": "https://listado.mercadolibre.com.mx/lampara-led-sensor-de-movimiento-recargable",
+            "capturedAt": "2026-07-20",
+            "note": "Category-level evidence for active Mexico supply, price range, ratings and discount depth; not treated as recent sales proof.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "demand",
+              "trend",
+              "price",
+              "rating",
+              "reviews",
+              "discount"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 search results",
+            "checkedAt": "2026-07-20T09:08:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico product page: luz led sensor de movimiento interior 3 pzs frio + calido",
+            "url": "https://articulo.mercadolibre.com.mx/MLM-3524913554-luz-led-sensor-de-movimiento-interior-3-pzs-frio-calido-_JM",
+            "capturedAt": "2026-07-20",
+            "note": "Direct product page lookup was not confirmed in Codex browsing for today, so this listing URL is preserved as unverified rather than treated as missing demand or zero sales.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "unverified",
+            "supports": [
+              "specification",
+              "demand",
+              "price"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 product URL check",
+            "checkedAt": "2026-07-20T09:09:30+08:00",
+            "isEstimated": false
+          },
+          {
+            "signal": "The accessible user manual explicitly shows a Type-C charging port, PIR sensor, 0-3 meter detection range, auto-on modes and 5V charging, which is direct battery and sensor-controller evidence.",
+            "title": "LED Motion Sensor Cabinet Light User Manual",
+            "url": "https://m.media-amazon.com/images/I/814OJcZZ0SL.pdf",
+            "capturedAt": "2026-07-20",
+            "note": "Manual evidence for Type-C charging, PIR sensing, auto-on modes and 5V power input.",
+            "publisher": "Amazon-hosted manual",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": [
+              "specification"
+            ],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-20",
+            "checkedAt": "2026-07-20T09:09:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      },
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "lampara sensor movimiento",
+        "requiredTitleGroups": [
+          [
+            "lampara",
+            "luz"
+          ],
+          [
+            "sensor"
+          ],
+          [
+            "recargable",
+            "usb"
+          ]
+        ],
+        "excludedTitleTerms": [
+          "solar",
+          "exterior",
+          "frontal",
+          "senderismo",
+          "ciclismo",
+          "cabeza"
+        ]
+      },
+      "fastMossValidation": {
+        "source": "fastmoss",
+        "market": "MX",
+        "query": "lampara sensor movimiento",
+        "checkedAt": "2026-07-21T01:11:58.209Z",
+        "sourceUrl": "https://www.fastmoss.com/zh/e-commerce/search",
+        "verdict": "recommend",
+        "reason": "墨西哥站同类商品近7天销量达到测试门槛，有真实成交支撑。",
+        "sales7dTotal": 423,
+        "topSales7d": 253,
+        "matches": [
+          {
+            "productId": "1735890385581802637",
+            "title": "1 Pieza Lampara Con Sensor Movimiento Luz Led Recargable USB Inalambrica Adhesiva Luz Calida Neutra Fria Para Cocina Closet Pasillo Habitacion Oficina Hogar Escritorio Facil Instalacion Regalo Cumpleaños Navidad",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1735890385581802637",
+            "storeName": "Puning Mx",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7496138669054396557",
+            "priceMxn": 68,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 253,
+            "gmv7dMxn": 16765,
+            "totalSales": 831,
+            "totalGmvMxn": 54797,
+            "relatedCreators": 40
+          },
+          {
+            "productId": "1734197819490273108",
+            "title": "Lámpara LED SHINE PAL con Sensor de Movimiento 20cm - Batería 1500mAh Recargable, Brillo Regulable e Instalación Magnética para Pasillo y Alacena",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1734197819490273108",
+            "storeName": "Casa-Méx Todo",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494356882982668116",
+            "priceMxn": 126,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 91,
+            "gmv7dMxn": 12021.4,
+            "totalSales": 953,
+            "totalGmvMxn": 143227,
+            "relatedCreators": 58
+          },
+          {
+            "productId": "1736142362731185305",
+            "title": "Juego de luces blancas de pared con sensor de movimiento, lámpara ambiental LED de doble fuente de luz, recargable por USB, regulable multicolor, luz nocturna para dormitorio/luz decorativa de interior para sala de estar",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1736142362731185305",
+            "storeName": "NAMASAKU 69",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494616205225198745",
+            "priceMxn": 51.53,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 79,
+            "gmv7dMxn": 4076.22,
+            "totalSales": 143,
+            "totalGmvMxn": 7886,
+            "relatedCreators": 3
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-smart-plug-pack-mx-2026-07-20",
+      "report": {
+        "date": "2026-07-20",
+        "slug": "wifi-smart-plug-pack-mx-2026-07-20",
+        "product": {
+          "zh": "Alexa/Google Home 兼容 Wi-Fi 智能插座套装",
+          "es": "Paquete de enchufes inteligentes Wi-Fi compatibles con Alexa y Google Home",
+          "keywords": [
+            "enchufe inteligente wifi",
+            "smart plug alexa mexico",
+            "contacto wifi google home"
+          ]
+        },
+        "category": "智能家居电器",
+        "scenarios": [
+          "远程开关小家电",
+          "定时控制灯具和风扇",
+          "语音控制家居插座"
+        ],
+        "audience": [
+          "Alexa 或 Google Home 用户",
+          "低成本尝试智能家居的人群",
+          "需要远程定时控制的人群"
+        ],
+        "platforms": [
+          "TK",
+          "MKD",
+          "TM"
+        ],
+        "metrics": {
+          "price": 147.5,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.7,
+          "reviews": 1302,
+          "discount": 50
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "Reviewed public pages on 2026-07-20 did not expose a verifiable single-SKU 30-day sales history."
+        },
+        "trend": {
+          "status": "rising",
+          "label": "Wi-Fi smart plugs remain broadly merchandised in Mexico, with Mercado Libre listing density and an official manual that explicitly names Wi-Fi control and MCU BL602.",
+          "evidence": [
+            {
+              "signal": "Mercado Libre Mexico search results on 2026-07-20 show 245 results for Google Home smart plugs, and the top Vanance pack listing shows 4.7/5 from 1,302 ratings at MXN 147.50, indicating active price competition and strong visible demand.",
+              "title": "Mercado Libre Mexico: enchufe inteligente google home",
+              "url": "https://listado.mercadolibre.com.mx/enchufe-inteligente-google-home",
+              "capturedAt": "2026-07-20",
+              "note": "Category-level evidence for supply density, visible ratings and price range rather than recent sales proof.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": [
+                "demand",
+                "trend",
+                "price",
+                "rating",
+                "reviews",
+                "discount"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 search results",
+              "checkedAt": "2026-07-20T09:04:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "The official SONOFF S40 manual explicitly describes remote control, power monitoring, timers, AI voice control, Wi-Fi IEEE 802.11 b/g/n 2.4GHz connectivity and MCU BL602, which is direct communication-module and controller evidence.",
+              "title": "SONOFF Wi-Fi Smart Plug User Manual",
+              "url": "https://support.sonoff.tech/s40-usermanual/",
+              "capturedAt": "2026-07-20",
+              "note": "Official manual evidence for Wi-Fi control, app scheduling, AI voice control and MCU BL602.",
+              "publisher": "SONOFF",
+              "grade": "B",
+              "sourceType": "manufacturer-spec",
+              "accessState": "available",
+              "supports": [
+                "specification"
+              ],
+              "geo": "GLOBAL",
+              "timeWindow": "manual reviewed on 2026-07-20",
+              "checkedAt": "2026-07-20T09:05:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "Remote control, timer and voice-control value propositions are immediately understandable.",
+          "A Wi-Fi module plus relay or control board clearly satisfies the powered-and-controller gate.",
+          "Marketplace breadth suggests broad awareness, while FastMoss can determine whether current TikTok-linked sell-through is strong enough."
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "Must confirm Mexico plug standard, flame-retardant housing, relay spec, surge behavior, app privacy terms and safety labeling before any push."
+        },
+        "electronics": {
+          "battery": "This is a mains-powered product rather than a battery-powered device; the powered gate is satisfied by direct AC input.",
+          "charging": "The official manual specifies 120V~ 60Hz input and the product does not rely on charging.",
+          "chip": "The official manual explicitly lists Wi-Fi IEEE 802.11 b/g/n 2.4GHz connectivity and MCU BL602, alongside remote control and AI voice control, which is direct module and controller evidence."
+        },
+        "risks": [
+          "Electrical safety and compliance risk is materially higher than for low-voltage gadgets.",
+          "App reliability or cloud outages can generate concentrated support issues.",
+          "If FastMoss demand is weak, the category may be too competitive for a fresh push."
+        ],
+        "nextAction": "Use FastMoss to verify short-term sales first; if demand is real, then review safety labeling, relay thermals, app permissions and after-sales burden.",
+        "verdict": "watch",
+        "media": [
+          {
+            "type": "video",
+            "title": "FastMoss 最佳参考视频",
+            "url": "https://www.tiktok.com/@cbawue1/video/7630048883313675540",
+            "tiktokUrl": "https://www.tiktok.com/@cbawue1/video/7630048883313675540",
+            "thumbnailUrl": "https://s.500fd.com/tt_video/okzFTCCHEoVpDCAp3f3TjI2epKAYLDkv4AEgAB~tplv-photomode-zoomcover:480:480.jpeg",
+            "sourceUrl": "https://www.fastmoss.com/media-source/video/7630048883313675540",
+            "author": "@7579086087278019596",
+            "durationSeconds": 15,
+            "plays": 22500,
+            "sales": 44,
+            "salesAmountMxn": 4719.49,
+            "publishedAt": "2026-04-18",
+            "note": "按带货销量优先、播放量辅助自动选择",
+            "accessState": "available",
+            "direct": true,
+            "checkedAt": "2026-07-21T01:11:58.396Z",
+            "sourceTitle": "FastMoss"
+          }
+        ],
+        "sources": [
+          {
+            "signal": "Mercado Libre Mexico search results on 2026-07-20 show 245 results for Google Home smart plugs, and the top Vanance pack listing shows 4.7/5 from 1,302 ratings at MXN 147.50, indicating active price competition and strong visible demand.",
+            "title": "Mercado Libre Mexico: enchufe inteligente google home",
+            "url": "https://listado.mercadolibre.com.mx/enchufe-inteligente-google-home",
+            "capturedAt": "2026-07-20",
+            "note": "Category-level evidence for supply density, visible ratings and price range rather than recent sales proof.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "demand",
+              "trend",
+              "price",
+              "rating",
+              "reviews",
+              "discount"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 search results",
+            "checkedAt": "2026-07-20T09:04:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico: Vanance 2 Enchufes Inteligentes Wifi Contacto Alexa Google Home Smart Plug 110/220v 10a",
+            "url": "https://www.mercadolibre.com.mx/vanance-2-enchufes-inteligentes-wifi-contacto-alexa-google-home-smart-plug-110220v-10a-interruptor-inteligente-tomacorrientes-surplife-app-remoto-control-de-temporizador-seguro-enchufes-electricos/p/MLM29687612",
+            "capturedAt": "2026-07-20",
+            "note": "Direct product page URL for the top Vanance pack surfaced from today's Mercado Libre results and used as current naming/spec positioning evidence.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "specification",
+              "demand",
+              "price"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 product page",
+            "checkedAt": "2026-07-20T09:04:30+08:00",
+            "isEstimated": false
+          },
+          {
+            "signal": "The official SONOFF S40 manual explicitly describes remote control, power monitoring, timers, AI voice control, Wi-Fi IEEE 802.11 b/g/n 2.4GHz connectivity and MCU BL602, which is direct communication-module and controller evidence.",
+            "title": "SONOFF Wi-Fi Smart Plug User Manual",
+            "url": "https://support.sonoff.tech/s40-usermanual/",
+            "capturedAt": "2026-07-20",
+            "note": "Official manual evidence for Wi-Fi control, app scheduling, AI voice control and MCU BL602.",
+            "publisher": "SONOFF",
+            "grade": "B",
+            "sourceType": "manufacturer-spec",
+            "accessState": "available",
+            "supports": [
+              "specification"
+            ],
+            "geo": "GLOBAL",
+            "timeWindow": "manual reviewed on 2026-07-20",
+            "checkedAt": "2026-07-20T09:05:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      },
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "enchufe inteligente wifi",
+        "requiredTitleGroups": [
+          [
+            "enchufe",
+            "contacto",
+            "tomacorrientes"
+          ],
+          [
+            "inteligente",
+            "wifi"
+          ],
+          [
+            "alexa",
+            "google home"
+          ]
+        ],
+        "excludedTitleTerms": [
+          "regleta",
+          "extensor"
+        ]
+      },
+      "fastMossValidation": {
+        "source": "fastmoss",
+        "market": "MX",
+        "query": "enchufe inteligente wifi",
+        "checkedAt": "2026-07-21T01:11:58.396Z",
+        "sourceUrl": "https://www.fastmoss.com/zh/e-commerce/search",
+        "verdict": "watch",
+        "reason": "已找到真实成交，但近7天销量尚未达到强推荐门槛。",
+        "sales7dTotal": 114,
+        "topSales7d": 37,
+        "matches": [
+          {
+            "productId": "1734837979879868009",
+            "title": "Inteligente Contacto Wifi Alexa Google Home Smart Plug Interruptor Inteligente 110/220V 10A Tomacorrientes Surplife App Remoto Control De Temporizador Seguro  Electricos,solo WiFi de 2,4 GHz enchufe tv",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1734837979879868009",
+            "storeName": "Briturn Vida",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494147808634898025",
+            "priceMxn": 109,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 37,
+            "gmv7dMxn": 4063.54,
+            "totalSales": 428,
+            "totalGmvMxn": 45607,
+            "relatedCreators": 36
+          },
+          {
+            "productId": "1732628219059013225",
+            "title": "Enchufe inteligente, toma de corriente WiFi para casa inteligente compatible con Alexa y Google Home, enchufe inteligente con control remoto y función de temporizador, solo WiFi de 2,4 GHz, 4 unidades",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1732628219059013225",
+            "storeName": "Briturn Vida",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494147808634898025",
+            "priceMxn": 315.56,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 31,
+            "gmv7dMxn": 8659.34,
+            "totalSales": 638,
+            "totalGmvMxn": 156330,
+            "relatedCreators": 25
+          },
+          {
+            "productId": "1733185462204728937",
+            "title": "Enchufe inteligente, toma de corriente WiFi para casa inteligente compatible con Alexa y Google Home, enchufe inteligente con control remoto y función de temporizador, solo WiFi de 2,4 GHz, 2 unidades",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1733185462204728937",
+            "storeName": "Briturn Vida",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494147808634898025",
+            "priceMxn": 151.57,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 24,
+            "gmv7dMxn": 3715.76,
+            "totalSales": 234,
+            "totalGmvMxn": 35550,
+            "relatedCreators": 7
+          },
+          {
+            "productId": "1734626298831013481",
+            "title": "smart switch,Interruptor Inteligente WiFi, Mini Módulo de Relé para Casa Inteligente - Compatible con Alexa y Google Home, Funciona con App Briturn, Control de Luces 2.4Ghz WiFi, Fácil Instalación DIY enchufe tv",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1734626298831013481",
+            "storeName": "Briturn Vida",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494147808634898025",
+            "priceMxn": 119,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 16,
+            "gmv7dMxn": 1985.86,
+            "totalSales": 181,
+            "totalGmvMxn": 21310,
+            "relatedCreators": 3
+          },
+          {
+            "productId": "1732667985351116115",
+            "title": "Interruptor Fnbrli Inteligente WiFi Táctil 1 Botón y Enchufe 16A Negro Alexa",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1732667985351116115",
+            "storeName": "YAYARODRIZ",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494098935445292371",
+            "priceMxn": 961.7,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 3,
+            "gmv7dMxn": 2880.3,
+            "totalSales": 3,
+            "totalGmvMxn": 2880,
+            "relatedCreators": 0
+          },
+          {
+            "productId": "1731828616612185119",
+            "title": "Enchufe Inteligente WiFi con Control por Voz Compatible con Alexa y Google Home Multicontacto de Pared con 2 USB Smart Life App",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1731828616612185119",
+            "storeName": "LIDREYSAI",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7496215183326808095",
+            "priceMxn": 208,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 1,
+            "gmv7dMxn": 197,
+            "totalSales": 11,
+            "totalGmvMxn": 2150,
+            "relatedCreators": 1
+          },
+          {
+            "productId": "1733185251728393833",
+            "title": "Enchufe inteligente, toma de corriente WiFi para casa inteligente compatible con Alexa y Google Home, enchufe inteligente con control remoto y función de temporizador, solo WiFi de 2,4 GHz, 1 unidades",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1733185251728393833",
+            "storeName": "Briturn Vida",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494147808634898025",
+            "priceMxn": 114.97,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 1,
+            "gmv7dMxn": 108.42,
+            "totalSales": 93,
+            "totalGmvMxn": 10357,
+            "relatedCreators": 5
+          },
+          {
+            "productId": "1732890863983363142",
+            "title": "Enchufe Inteligente Wifi Smart Plug funciona Con Alexa, Google Home y IFTTT. Electrodomésticos de Control Remoto de Aplicaciones, Temporización, Apertura/Cierre",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1732890863983363142",
+            "storeName": "Lifedance MX",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7496217362459363398",
+            "priceMxn": 133.1,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 1,
+            "gmv7dMxn": 133.1,
+            "totalSales": 29,
+            "totalGmvMxn": 5515,
+            "relatedCreators": 2
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wifi-security-camera-mx-2026-07-20",
+      "report": {
+        "date": "2026-07-20",
+        "slug": "wifi-security-camera-mx-2026-07-20",
+        "product": {
+          "zh": "Wi-Fi 云台安防摄像头（移动侦测 + 夜视）",
+          "es": "Camara de seguridad Wi-Fi PTZ con deteccion de movimiento y vision nocturna",
+          "keywords": [
+            "camara seguridad wifi",
+            "camara wifi movimiento",
+            "camara vigilancia app"
+          ]
+        },
+        "category": "智能安防摄像头",
+        "scenarios": [
+          "家庭入口和庭院远程看护",
+          "宠物与老人居家查看",
+          "店铺夜间移动告警和巡航"
+        ],
+        "audience": [
+          "需要远程查看住宅的家庭用户",
+          "小型店铺经营者",
+          "关注移动告警和夜视功能的用户"
+        ],
+        "platforms": [
+          "TK",
+          "MKD",
+          "TM"
+        ],
+        "metrics": {
+          "price": 291.45,
+          "currency": "MXN",
+          "sold": null,
+          "rating": 4.5,
+          "reviews": 17698,
+          "discount": 22
+        },
+        "monthlyRevenueEstimate": {
+          "status": "unavailable",
+          "sourceProductUrl": null,
+          "period": null,
+          "estimatedMonthlyUnitsMin": null,
+          "estimatedMonthlyUnitsMax": null,
+          "unitPrice": null,
+          "unitPriceCurrency": null,
+          "mxnPerUsd": null,
+          "fxCapturedAt": null,
+          "fxSourceUrl": null,
+          "fxPublisher": null,
+          "method": null,
+          "confidence": null,
+          "sourceUrls": [],
+          "unavailableReason": "Reviewed public pages on 2026-07-20 did not expose a verifiable single-SKU 30-day sales history."
+        },
+        "trend": {
+          "status": "hot",
+          "label": "Wi-Fi security cameras still show strong visible demand in Mexico, and the current Mercado Libre product page directly confirms motion alerts, Wi-Fi control and external power.",
+          "evidence": [
+            {
+              "signal": "The Mercado Libre category page for camara wifi returned HTTP 403 in Codex browsing on 2026-07-20, so broad category demand remains unknown from that page and is preserved as blocked rather than treated as zero.",
+              "title": "Mercado Libre Mexico: camara wifi",
+              "url": "https://listado.mercadolibre.com.mx/camara-wifi",
+              "capturedAt": "2026-07-20",
+              "note": "Failed category fetch is preserved as blocked demand evidence rather than interpreted as zero market activity.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "blocked",
+              "supports": [
+                "demand",
+                "trend",
+                "price"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 category page fetch",
+              "checkedAt": "2026-07-20T09:02:00+08:00",
+              "isEstimated": false
+            },
+            {
+              "signal": "A current Mercado Libre product page shows +100mil vendidos, 4.5/5 from 17,698 opinions, Wi-Fi connectivity, motion sensor, mobile alerts, PTZ motorization, app and remote control, plus a note that the camera uses no battery and must stay connected to power.",
+              "title": "Mercado Libre Mexico: Camara De Seguridad 2nlf Wifi Exterior Con Led Alarma",
+              "url": "https://articulo.mercadolibre.com.mx/MLM-1335334262-camara-de-seguridad-2nlf-wifi-exterior-con-led-alarma-_JM?hide_psmb=true",
+              "capturedAt": "2026-07-20",
+              "note": "Direct product page evidence for visible sales volume, Wi-Fi connectivity, motion sensing, night vision, app alerts and external power requirement.",
+              "publisher": "Mercado Libre",
+              "grade": "A",
+              "sourceType": "official-platform",
+              "accessState": "available",
+              "supports": [
+                "demand",
+                "trend",
+                "price",
+                "rating",
+                "reviews",
+                "specification"
+              ],
+              "geo": "MX",
+              "timeWindow": "2026-07-20 product page",
+              "checkedAt": "2026-07-20T09:03:00+08:00",
+              "isEstimated": false
+            }
+          ]
+        },
+        "reasons": [
+          "移动侦测、夜视和云台转动适合用短视频直接演示。",
+          "商品明确包含 Wi-Fi、移动传感器和 PTZ 控制，符合带电带芯片范围。",
+          "墨西哥本地已有大量成交评价，FastMoss 近 7 日销量可用于继续验证需求。"
+        ],
+        "supplyChain": {
+          "purchaseUsdMin": null,
+          "purchaseUsdMax": null,
+          "retailMxnMin": null,
+          "retailMxnMax": null,
+          "logistics": "打样前需确认电源适配器、夜视清晰度、云台寿命、App 稳定性和隐私设置。"
+        },
+        "electronics": {
+          "battery": "This is a mains-powered Wi-Fi security camera rather than a battery-powered device.",
+          "charging": "The same page states the camera must stay connected to the power supply before use and includes a wired power adapter.",
+          "chip": "The product page explicitly lists Wi-Fi connectivity, motion sensor, mobile alerts, app and remote control, PTZ motorization and audio functions, which is direct sensor and electronic control evidence rather than a hypothetical chip claim."
+        },
+        "risks": [
+          "隐私安全和第三方 App 稳定性可能引发退货。",
+          "低价机型的夜视、移动告警和云台寿命差异较大。",
+          "需结合 FastMoss 近 7 日销量与样品测试，避免只看历史累计销量。"
+        ],
+        "nextAction": "先核对 FastMoss 近 7 日销量，再测试移动侦测、夜视、云台稳定性和 App 隐私设置。",
+        "verdict": "watch",
+        "media": [
+          {
+            "type": "video",
+            "title": "FastMoss 最佳参考视频",
+            "url": "https://www.tiktok.com/@zhouyes7/video/7624511323098844424",
+            "tiktokUrl": "https://www.tiktok.com/@zhouyes7/video/7624511323098844424",
+            "thumbnailUrl": "https://s.500fd.com/tt_video/osp5Bf4SCi5OIKtRNA0wiBCPEFI9AAhYDAUAFq~tplv-photomode-zoomcover:480:480.avif",
+            "sourceUrl": "https://www.fastmoss.com/media-source/video/7624511323098844424",
+            "author": "@7611378390670590992",
+            "durationSeconds": 31,
+            "plays": 866900,
+            "sales": 491,
+            "salesAmountMxn": 127393,
+            "publishedAt": "2026-04-03",
+            "note": "按带货销量优先、播放量辅助自动选择",
+            "accessState": "available",
+            "direct": true,
+            "checkedAt": "2026-07-21T01:11:58.582Z",
+            "sourceTitle": "FastMoss"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Mercado Libre Mexico: camara wifi",
+            "url": "https://listado.mercadolibre.com.mx/camara-wifi",
+            "capturedAt": "2026-07-20",
+            "note": "Category page returned HTTP 403 in Codex browsing today, so the failed lookup is preserved as blocked rather than zero demand.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "blocked",
+            "supports": [
+              "demand",
+              "trend",
+              "price"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 category page fetch",
+            "checkedAt": "2026-07-20T09:02:00+08:00",
+            "isEstimated": false
+          },
+          {
+            "title": "Mercado Libre Mexico: Camara De Seguridad 2nlf Wifi Exterior Con Led Alarma",
+            "url": "https://articulo.mercadolibre.com.mx/MLM-1335334262-camara-de-seguridad-2nlf-wifi-exterior-con-led-alarma-_JM?hide_psmb=true",
+            "capturedAt": "2026-07-20",
+            "note": "Current product page confirms +100mil vendidos, 4.5/5 from 17,698 opinions, Wi-Fi connectivity, motion sensing, app alerts, PTZ control and external power supply.",
+            "publisher": "Mercado Libre",
+            "grade": "A",
+            "sourceType": "official-platform",
+            "accessState": "available",
+            "supports": [
+              "demand",
+              "price",
+              "rating",
+              "reviews",
+              "specification"
+            ],
+            "geo": "MX",
+            "timeWindow": "2026-07-20 product page",
+            "checkedAt": "2026-07-20T09:03:00+08:00",
+            "isEstimated": false
+          }
+        ]
+      },
+      "collectedBy": "codex-web",
+      "fastMossMatch": {
+        "query": "camara seguridad wifi",
+        "requiredTitleGroups": [
+          [
+            "camara"
+          ],
+          [
+            "wifi"
+          ],
+          [
+            "seguridad",
+            "vigilancia"
+          ]
+        ],
+        "excludedTitleTerms": [
+          "auto",
+          "coche",
+          "vehiculo",
+          "dash",
+          "webcam",
+          "reversa",
+          "bebe"
+        ]
+      },
+      "fastMossValidation": {
+        "source": "fastmoss",
+        "market": "MX",
+        "query": "camara seguridad wifi",
+        "checkedAt": "2026-07-21T01:11:58.582Z",
+        "sourceUrl": "https://www.fastmoss.com/zh/e-commerce/search",
+        "verdict": "recommend",
+        "reason": "墨西哥站同类商品近7天销量达到测试门槛，有真实成交支撑。",
+        "sales7dTotal": 1639,
+        "topSales7d": 453,
+        "matches": [
+          {
+            "productId": "1732081626550405984",
+            "title": "ICSEE-AJ30 Cámara de Seguridad Exterior WiFi PTZ Full HD 4MP  360° con Detección de Movimiento | Resistente Agua IP65  Visión Nocturna en Color | Almacena en Nube o MicroSD  Funciona con Alexa y Google Home",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1732081626550405984",
+            "storeName": "ICSEE Cámara",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7496104596212779872",
+            "priceMxn": 268,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 453,
+            "gmv7dMxn": 124282,
+            "totalSales": 6006,
+            "totalGmvMxn": 1556768,
+            "relatedCreators": 237
+          },
+          {
+            "productId": "1735376983782425669",
+            "title": "[Nueva Versión Mejorada] CAM 720 Cámara de Vigilancia Doble Lente Monitoreo WiFi, Resistente al agua exterior, Audio bidireccional inteligente, Seguridad inalámbrica, Monitoreo remoto por APP, 1080P/4MP, Zoom digital 4x, Almacenamiento Micro SD/ Almacenamiento en nube Doble almacenamiento",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1735376983782425669",
+            "storeName": "KIREFLO",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494192132403725381",
+            "priceMxn": 183.96,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 281,
+            "gmv7dMxn": 50780.09,
+            "totalSales": 1167,
+            "totalGmvMxn": 224169,
+            "relatedCreators": 65
+          },
+          {
+            "productId": "1735342495774049340",
+            "title": "V380 Pro Cámara de Seguridad 1-2 pcs WiFi 360° Exterior – Lente Giratoria, Visión Nocturna en Color, IP66, Resolución Ultra Nítida",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1735342495774049340",
+            "storeName": "V380 Pro MX",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494206076316058684",
+            "priceMxn": 246,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 227,
+            "gmv7dMxn": 54054,
+            "totalSales": 2701,
+            "totalGmvMxn": 838444,
+            "relatedCreators": 108
+          },
+          {
+            "productId": "1735598412852594362",
+            "title": "Cámara de Seguridad Inteligente, Wifi de 2.4Ghz, Visión Nocturna a Todo Color, Voz Bidireccional, Detección de Movimiento, Vigilancia Interior/Exterior 1080P, Montaje en Pared, Almacenamiento Tf/Cloud, Ideal para el Hogar, Mascotas, Regalos Navideños",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1735598412852594362",
+            "storeName": "VIGILUX",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494176167629981370",
+            "priceMxn": 140.96,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 178,
+            "gmv7dMxn": 27964.83,
+            "totalSales": 340,
+            "totalGmvMxn": 58331,
+            "relatedCreators": 28
+          },
+          {
+            "productId": "1736307072108234079",
+            "title": "Cámara de Seguridad WiFi Tipo Foco 360° Visión Panorámica Visión Nocturna a Color Audio Bidireccional Detección de Movimiento Fácil Instalación E27",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1736307072108234079",
+            "storeName": "Economical",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494696058641286495",
+            "priceMxn": 167,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 131,
+            "gmv7dMxn": 20203,
+            "totalSales": 138,
+            "totalGmvMxn": 21654,
+            "relatedCreators": 5
+          },
+          {
+            "productId": "1731947670040840032",
+            "title": "ICAM365 Cámara WiFi de Seguridad Solar Exterior con Lente Dual y Batería 8000mAh - Modelo AJ19-WiFi, 8MP Ultra HD, 360° Panorámica, Visión Nocturna a Color, Alarma Sonora, Comunicación Bidireccional, Sin Mensualidad (Tarjeta SD/Gratis 7 Días), IP66, Fácil Instalación",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1731947670040840032",
+            "storeName": "ICSEE Cámara",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7496104596212779872",
+            "priceMxn": 1059,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 128,
+            "gmv7dMxn": 128364,
+            "totalSales": 3926,
+            "totalGmvMxn": 3962880,
+            "relatedCreators": 186
+          },
+          {
+            "productId": "1731260447987893496",
+            "title": "ICSEE Cámara de Seguridad Exterior WiFi PTZ Full HD 1080p, Detección de Movimiento 360°, IP66 Impermeable, Visión Nocturna a Color, Almacenamiento en Nube y Tarjeta SD, Compatible con Alexa y Google Home，Nueva embalaje",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1731260447987893496",
+            "storeName": "ICSEE Camera",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7496118413123815672",
+            "priceMxn": 279,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 122,
+            "gmv7dMxn": 32916,
+            "totalSales": 1203,
+            "totalGmvMxn": 345676,
+            "relatedCreators": 38
+          },
+          {
+            "productId": "1735953605944903364",
+            "title": "1-2 Piezas Cámara De Seguridad Wifi Hd 1080p Foco 360° Alarma Con Resolución 3mp Visión Nocturna Camaras De Vigilancia Inalambricas Exterior",
+            "productUrl": "https://www.fastmoss.com/zh/e-commerce/detail/1735953605944903364",
+            "storeName": "ANA SOLEDAD RODRIGUEZ VALLEJO",
+            "storeUrl": "https://www.fastmoss.com/zh/shop-marketing/detail/7494578824635713220",
+            "priceMxn": 237,
+            "rating": null,
+            "creatorOrderRate": null,
+            "sales7d": 119,
+            "gmv7dMxn": 26577,
+            "totalSales": 163,
+            "totalGmvMxn": 41290,
+            "relatedCreators": 3
+          }
+        ]
+      }
+    }
+  ],
+  "audit": {
+    "candidateCount": 3,
+    "sourceCount": 14,
+    "estimatedSourceCount": 0,
+    "sourceUrls": [
+      "https://listado.mercadolibre.com.mx/lampara-led-sensor-de-movimiento-recargable",
+      "https://articulo.mercadolibre.com.mx/MLM-3524913554-luz-led-sensor-de-movimiento-interior-3-pzs-frio-calido-_JM",
+      "https://m.media-amazon.com/images/I/814OJcZZ0SL.pdf",
+      "https://listado.mercadolibre.com.mx/enchufe-inteligente-google-home",
+      "https://www.mercadolibre.com.mx/vanance-2-enchufes-inteligentes-wifi-contacto-alexa-google-home-smart-plug-110220v-10a-interruptor-inteligente-tomacorrientes-surplife-app-remoto-control-de-temporizador-seguro-enchufes-electricos/p/MLM29687612",
+      "https://support.sonoff.tech/s40-usermanual/",
+      "https://listado.mercadolibre.com.mx/camara-wifi",
+      "https://articulo.mercadolibre.com.mx/MLM-1335334262-camara-de-seguridad-2nlf-wifi-exterior-con-led-alarma-_JM?hide_psmb=true"
+    ]
+  }
+}

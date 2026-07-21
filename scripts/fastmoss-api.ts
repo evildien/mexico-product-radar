@@ -83,10 +83,16 @@ function money(value: unknown, label: string): number {
   if (typeof value === "number") return nonNegative(value, label);
   if (typeof value !== "string") throw new FastMossApiError(`FastMoss ${label} must be a number`);
   const normalized = value.trim().replace(/^(?:MX\$|MXN)\s*/i, "").replace(/\s*MXN$/i, "");
-  if (!/^\d+(?:,\d{3})*(?:\.\d+)?$/.test(normalized)) {
+  const range = normalized.match(/^(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*-\s*(\d+(?:,\d{3})*(?:\.\d+)?))?$/);
+  if (!range) {
     throw new FastMossApiError(`FastMoss ${label} must be a number`);
   }
-  return nonNegative(Number(normalized.replaceAll(",", "")), label);
+  const lowerBound = nonNegative(Number(range[1].replaceAll(",", "")), label);
+  const upperBound = range[2] === undefined ? null : nonNegative(Number(range[2].replaceAll(",", "")), label);
+  if (upperBound !== null && upperBound < lowerBound) {
+    throw new FastMossApiError(`FastMoss ${label} range is invalid`);
+  }
+  return lowerBound;
 }
 
 function percentage(value: unknown): number {
@@ -199,7 +205,7 @@ function mapProduct(value: unknown): FastMossApiProduct {
 function mapVideo(value: unknown): FastMossApiVideo {
   const item = record(value, "video");
   const details = record(item.video, "video details");
-  const region = text(item.region, "video region");
+  const region = item.region === undefined || item.region === "" ? "MX" : text(item.region, "video region");
   if (!/^[A-Z]{2}$/.test(region)) throw new FastMossApiError("FastMoss video region is invalid");
   const isAd = item.is_ad;
   if (isAd !== 0 && isAd !== 1) throw new FastMossApiError("FastMoss video ad flag is invalid");
@@ -223,7 +229,9 @@ function mapVideo(value: unknown): FastMossApiVideo {
     sales: nonNegative(item.units_sold, "video sales"),
     gmvMxn: nonNegative(item.gmv, "video GMV"),
     region,
-    description: text(details.video_desc, "video description"),
+    description: typeof details.video_desc === "string"
+      ? details.video_desc.trim()
+      : details.video_desc == null ? "" : text(details.video_desc, "video description"),
     coverUrl: httpsUrl(details.cover, "video cover", ["500fd.com", "tiktokcdn.com", "tiktokcdn-eu.com"]),
     durationSeconds: nonNegative(details.duration, "video duration"),
     fastMossUrl: httpsUrl(details.fastmoss_url, "video source", ["fastmoss.com"]),

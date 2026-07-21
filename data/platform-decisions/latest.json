@@ -1,9 +1,9 @@
 {
-  "date": "2026-07-17",
+  "date": "2026-07-20",
   "decisions": [
     {
       "channel": "tiktok-mx",
-      "slug": "rechargeable-pir-motion-light-mx-2026-07-17",
+      "slug": "rechargeable-pir-motion-light-mx-2026-07-20",
       "productZh": "USB-C 充电 PIR 感应灯",
       "productEs": "Lámpara LED recargable USB con sensor de movimiento PIR",
       "whyRecommended": "感应亮灯效果容易用短视频演示，FastMoss 近 7 日同类销量已经达到测试门槛。",
@@ -13,7 +13,7 @@
     },
     {
       "channel": "temu-mx",
-      "slug": "wifi-smart-plug-pack-mx-2026-07-17",
+      "slug": "wifi-smart-plug-pack-mx-2026-07-20",
       "productZh": "Alexa/Google Home 兼容 Wi‑Fi 智能插座套装",
       "productEs": "Paquete de enchufes inteligentes Wi‑Fi compatibles con Alexa y Google Home",
       "whyRecommended": "标准化套装方便比较价格和功能，已有真实成交，但当前销量还不足以直接放大测试。",
@@ -23,12 +23,12 @@
     },
     {
       "channel": "mercado-libre-mx",
-      "slug": "automatic-infrared-soap-dispenser-mx-2026-07-17",
-      "productZh": "USB-C 红外感应自动洗手机",
-      "productEs": "Dispensador automático de jabón con sensor infrarrojo y USB-C",
-      "whyRecommended": "墨西哥本地平台已有同类商品和使用场景，但 FastMoss 近期成交仍弱，适合继续观察。",
-      "riskZh": "泵体堵塞和泡沫液兼容性可能导致退货，需要先做不同液体和连续出液测试。",
-      "nextAction": "先验证泵体、感应距离和液体兼容性，再评估是否进入 Mercado Libre 样品测试。",
+      "slug": "wifi-security-camera-mx-2026-07-20",
+      "productZh": "Wi-Fi 云台安防摄像头（移动侦测 + 夜视）",
+      "productEs": "Cámara de seguridad Wi-Fi PTZ con detección de movimiento y visión nocturna",
+      "whyRecommended": "墨西哥本地已有大量成交和评价，FastMoss 近 7 日同类销量达到测试门槛，且视频传播效果强，适合小批量测试。",
+      "riskZh": "隐私安全、App 稳定性、夜视效果和供电可靠性会直接影响退货与差评。",
+      "nextAction": "先验证 App 连接、移动侦测、夜视、云台稳定性和隐私设置，再安排小批量样品。",
       "validationSource": "fastmoss"
     }
   ]

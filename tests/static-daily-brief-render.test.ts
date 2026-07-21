@@ -35,7 +35,7 @@ it("renders the ranking date from the daily brief", () => {
 });
 
 it("renders one equal decision card for each platform without the old homepage ranking", () => {
-  const html = renderPlatformDecisionHome(STATIC_PLATFORM_DECISION_BATCH, [SAMPLE_REPORT], { basePath: "/mexico-product-radar" }, "2026-07-17");
+  const html = renderPlatformDecisionHome(STATIC_PLATFORM_DECISION_BATCH, [SAMPLE_REPORT], { basePath: "/mexico-product-radar" }, "2026-07-20");
   expect(html.match(/class="platform-decision-card"/g)).toHaveLength(3);
   for (const label of ["TikTok Mexico", "Temu Mexico", "Mercado Libre Mexico"]) expect(html).toContain(label);
   for (const decision of STATIC_PLATFORM_DECISION_BATCH.decisions) {
@@ -70,7 +70,7 @@ it("renders stale and pending data honestly and escapes decision copy", () => {
   };
   const html = renderPlatformDecisionHome(unsafeBatch, [SAMPLE_REPORT], { basePath: "/mexico-product-radar" }, "2026-07-18");
   expect(html).toContain("最近一期三平台新品建议");
-  expect(html).toContain("最近一次有效数据：2026-07-17");
+  expect(html).toContain("最近一次有效数据：2026-07-20");
   expect(html).toContain("等待数据验证");
   expect(html).toContain("FastMoss 尚未完成验证");
   expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");

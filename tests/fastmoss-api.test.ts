@@ -64,6 +64,26 @@ afterEach(() => {
 });
 
 describe("searchFastMossProducts", () => {
+  it("uses the lower bound when FastMoss returns an MXN price range", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => response({
+      code: 0,
+      data: { list: [{ ...product, price: "MX$68.00  - 103.00" }], total: 1 },
+    })));
+
+    await expect(searchFastMossProducts("sensor light", API_KEY))
+      .resolves.toMatchObject([{ priceMxn: 68 }]);
+  });
+
+  it("rejects an inverted FastMoss price range", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => response({
+      code: 0,
+      data: { list: [{ ...product, price: "MX$103.00 - 68.00" }], total: 1 },
+    })));
+
+    await expect(searchFastMossProducts("sensor light", API_KEY))
+      .rejects.toThrow(/price/);
+  });
+
   it("sends the documented Mexico search request and maps products", async () => {
     const fetchMock = vi.fn<(input: string | URL | Request, init?: RequestInit) => Promise<Response>>(
       async () => response({ code: 0, data: { list: [product], total: 1 } }),
@@ -119,6 +139,29 @@ describe("searchFastMossProducts", () => {
 });
 
 describe("listFastMossProductVideos", () => {
+  it("accepts a video with an omitted description", async () => {
+    const videoWithoutDescription = { ...video, video: { ...video.video, video_desc: undefined } };
+    vi.stubGlobal("fetch", vi.fn(async () => response({
+      code: 0,
+      data: { list: [videoWithoutDescription], total: 1 },
+    })));
+
+    await expect(listFastMossProductVideos("1729384756", API_KEY))
+      .resolves.toMatchObject([{ description: "" }]);
+  });
+
+  it("uses the project market when FastMoss omits the video region", async () => {
+    const videoWithoutRegion = { ...video } as Partial<typeof video>;
+    delete videoWithoutRegion.region;
+    vi.stubGlobal("fetch", vi.fn(async () => response({
+      code: 0,
+      data: { list: [videoWithoutRegion], total: 1 },
+    })));
+
+    await expect(listFastMossProductVideos("1729384756", API_KEY))
+      .resolves.toMatchObject([{ region: "MX" }]);
+  });
+
   it("sends the documented product filter and maps related videos", async () => {
     const fetchMock = vi.fn<(input: string | URL | Request, init?: RequestInit) => Promise<Response>>(
       async () => response({ code: 0, data: { list: [video], total: 1 } }),

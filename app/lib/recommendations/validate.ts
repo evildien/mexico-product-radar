@@ -2,6 +2,7 @@ import { isPlatform, type RecommendationReport, type SourceLink } from "./types"
 import { tiktokVideoId } from "./tiktok";
 
 const LOCAL_FASTMOSS_VIDEO = /^\/media\/fastmoss-videos\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\.mp4$/;
+const FASTMOSS_VIDEO_PATH = /^\/(?:zh\/)?media-source\/video\/[A-Za-z0-9_-]+\/?$/;
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -11,12 +12,14 @@ function requireString(value: unknown, label: string): asserts value is string {
   if (typeof value !== "string" || value.trim() === "") {
     throw new Error(`${label}不能为空`);
   }
+  if (/\?{3,}|\uFFFD/.test(value)) throw new Error(`${label}疑似乱码`);
 }
 
 function requireStringArray(value: unknown, label: string): asserts value is string[] {
   if (!Array.isArray(value) || value.length === 0 || value.some((item) => typeof item !== "string" || item.trim() === "")) {
     throw new Error(`${label}至少需要一项有效内容`);
   }
+  if (value.some((item) => /\?{3,}|\uFFFD/.test(item))) throw new Error(`${label}疑似乱码`);
 }
 
 function requireHttps(url: unknown, label: string): void {
@@ -161,7 +164,7 @@ export function validateReport(value: unknown): RecommendationReport {
     if (item.sourceUrl !== undefined) {
       requireHttps(item.sourceUrl, `素材${index + 1} FastMoss 来源链接`);
       const sourceUrl = new URL(item.sourceUrl as string);
-      if (sourceUrl.hostname !== "www.fastmoss.com" || !sourceUrl.pathname.startsWith("/zh/media-source/video/")) {
+      if (sourceUrl.hostname !== "www.fastmoss.com" || !FASTMOSS_VIDEO_PATH.test(sourceUrl.pathname)) {
         throw new Error(`素材${index + 1} FastMoss 来源链接无效`);
       }
     }

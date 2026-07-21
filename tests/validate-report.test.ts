@@ -10,7 +10,7 @@ describe("validateReport", () => {
         title: "FastMoss reference video",
         url: "https://www.tiktok.com/@seller/video/7523456789012345678",
         tiktokUrl: "https://www.tiktok.com/@seller/video/7523456789012345678",
-        sourceUrl: "https://www.fastmoss.com/zh/media-source/video/123",
+        sourceUrl: "https://www.fastmoss.com/media-source/video/123",
         accessState: "available",
         direct: true,
         checkedAt: "2026-07-20T10:00:00.000Z",
@@ -19,6 +19,23 @@ describe("validateReport", () => {
     });
 
     expect(() => validateReport(report)).not.toThrow();
+  });
+
+  it.each([
+    "https://www.fastmoss.com/media-source/video/",
+    "https://www.fastmoss.com/media-source/video/123/anything",
+  ])("rejects an invalid FastMoss video source path: %s", (sourceUrl) => {
+    const report = makeReport({
+      media: [{
+        type: "video",
+        title: "Invalid FastMoss video",
+        url: "https://www.tiktok.com/@seller/video/7523456789012345678",
+        tiktokUrl: "https://www.tiktok.com/@seller/video/7523456789012345678",
+        sourceUrl,
+      }],
+    });
+
+    expect(() => validateReport(report)).toThrow(/FastMoss/);
   });
 
   it.each([
@@ -40,6 +57,13 @@ describe("validateReport", () => {
 
   it("accepts a complete report", () => {
     expect(validateReport(makeReport()).slug).toBe("mini-thermal-printer");
+  });
+
+  it("rejects text damaged into repeated question marks", () => {
+    const report = makeReport();
+    report.product.zh = "Wi-Fi ????????????+???";
+
+    expect(() => validateReport(report)).toThrow(/中文产品名.*乱码/);
   });
 
   it("rejects a source without a capture date", () => {

@@ -31,18 +31,18 @@ describe("platform decision data", () => {
     }))).toEqual([
       {
         channel: "tiktok-mx",
-        slug: "rechargeable-pir-motion-light-mx-2026-07-17",
+        slug: "rechargeable-pir-motion-light-mx-2026-07-20",
         status: "recommend",
       },
       {
         channel: "temu-mx",
-        slug: "wifi-smart-plug-pack-mx-2026-07-17",
+        slug: "wifi-smart-plug-pack-mx-2026-07-20",
         status: "watch",
       },
       {
         channel: "mercado-libre-mx",
-        slug: "automatic-infrared-soap-dispenser-mx-2026-07-17",
-        status: "watch",
+        slug: "wifi-security-camera-mx-2026-07-20",
+        status: "recommend",
       },
     ]);
     for (const item of STATIC_PLATFORM_DECISION_BATCH.decisions) {
