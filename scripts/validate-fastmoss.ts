@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { MediaLink } from "../app/lib/recommendations/types";
 import { mergeFastMossVideo } from "./fastmoss-video";
 import { FastMossApiError, searchFastMossProducts, type FastMossApiProduct } from "./fastmoss-api";
 import { collectFastMossReferenceVideo, type FastMossBrowserRunner } from "./fastmoss-video-browser";
@@ -17,6 +18,7 @@ export interface RawFastMossRow {
 
 export interface FastMossProductMatch {
   productId?: string;
+  coverUrl?: string;
   title: string;
   productUrl: string;
   storeName: string;
@@ -249,6 +251,7 @@ export interface FastMossQueryDependencies {
 function apiProductMatch(product: FastMossApiProduct): FastMossProductMatch {
   return {
     productId: product.productId,
+    coverUrl: product.coverUrl,
     title: product.title,
     productUrl: `https://www.fastmoss.com/zh/e-commerce/detail/${product.productId}`,
     storeName: product.shop.name,
@@ -289,6 +292,26 @@ export const defaultDependencies: FastMossPackageDependencies = {
   collectVideo: collectFastMossReferenceVideo,
 };
 
+function mergeFastMossProductImage(
+  media: MediaLink[],
+  match: FastMossProductMatch | undefined,
+  checkedAt: string,
+): MediaLink[] {
+  const retained = media.filter((item) => !(item.type === "image" && item.sourceTitle === "FastMoss 商品"));
+  if (!match?.coverUrl) return retained;
+  return [{
+    type: "image",
+    title: "FastMoss 头部商品主图",
+    url: match.productUrl,
+    thumbnailUrl: match.coverUrl,
+    note: match.title,
+    accessState: "available",
+    direct: true,
+    checkedAt,
+    sourceTitle: "FastMoss 商品",
+  }, ...retained];
+}
+
 export async function validateFastMossPackage(
   root: string,
   inputFile: string,
@@ -312,10 +335,13 @@ export async function validateFastMossPackage(
       checkedAt: validated.fastMossValidation.checkedAt,
       run: runBrowser,
     });
-    candidates.push(video === null ? validated : {
-      ...validated,
-      report: { ...validated.report, media: mergeFastMossVideo(validated.report.media, video) },
-    });
+    const mediaWithProductImage = mergeFastMossProductImage(
+      validated.report.media,
+      validated.fastMossValidation.matches[0],
+      validated.fastMossValidation.checkedAt,
+    );
+    const media = video === null ? mediaWithProductImage : mergeFastMossVideo(mediaWithProductImage, video);
+    candidates.push({ ...validated, report: { ...validated.report, media } });
   }
   const validatedPackage = validateWebResearchPackage({ candidates });
   await mkdir(dirname(outputPath), { recursive: true });

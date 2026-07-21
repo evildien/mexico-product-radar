@@ -47,10 +47,11 @@ describe("FastMoss candidate validation", () => {
     const browserSearch = async () => { throw new Error("browser should not run"); };
     const matches = await queryFastMoss("sensor light", {
       apiKey: "test-key",
-      apiSearch: async () => [{
+        apiSearch: async () => [{
         productId: "123",
         title: "USB-C sensor light",
         region: "MX",
+        coverUrl: "https://s.500fd.com/product/light.webp",
         categories: ["Home"],
         commissionRate: 10,
         priceMxn: 299,
@@ -66,6 +67,7 @@ describe("FastMoss candidate validation", () => {
 
     expect(matches).toMatchObject([{
       productId: "123",
+      coverUrl: "https://s.500fd.com/product/light.webp",
       productUrl: "https://www.fastmoss.com/zh/e-commerce/detail/123",
       storeUrl: "https://www.fastmoss.com/zh/shop-marketing/detail/shop-1",
       sales7d: 350,
@@ -107,6 +109,7 @@ describe("FastMoss candidate validation", () => {
     };
     const match = {
       title: "Mini impresora termica portatil",
+      coverUrl: "https://s.500fd.com/product/printer.webp",
       productUrl: "https://www.fastmoss.com/zh/e-commerce/detail/1735529017550472848",
       storeName: "Top Finds",
       storeUrl: "https://www.fastmoss.com/zh/shop-marketing/detail/7494467968709133968",
@@ -170,8 +173,20 @@ describe("FastMoss candidate validation", () => {
     });
 
     const saved = JSON.parse(await readFile(output, "utf8"));
-    expect(saved.candidates[0].report.media).toEqual([candidate.report.media[0], video]);
+    const expectedImage = {
+      type: "image",
+      title: "FastMoss 头部商品主图",
+      url: match.productUrl,
+      thumbnailUrl: match.coverUrl,
+      note: match.title,
+      accessState: "available",
+      direct: true,
+      checkedAt,
+      sourceTitle: "FastMoss 商品",
+    };
+    expect(saved.candidates[0].report.media).toEqual([expectedImage, candidate.report.media[0], video]);
     expect(saved.candidates[0].report.media.filter((item: typeof video) => item.type === "video" && item.sourceTitle === "FastMoss")).toHaveLength(1);
+    expect(saved.candidates[0].report.media.filter((item: typeof video) => item.type === "image" && item.sourceTitle === "FastMoss 商品")).toHaveLength(1);
   });
 
   it("uses the original candidate identity for video paths", async () => {
